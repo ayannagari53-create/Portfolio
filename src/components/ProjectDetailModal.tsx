@@ -1,0 +1,1327 @@
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { 
+  X, 
+  Play, 
+  Volume2, 
+  Mic, 
+  CheckCircle2, 
+  Heart, 
+  Calendar, 
+  MapPin, 
+  Send, 
+  ExternalLink, 
+  Sparkles, 
+  TrendingUp,
+  Monitor,
+  Eye,
+  Cpu,
+  Terminal,
+  Activity,
+  Shield,
+  ShieldCheck,
+  ShieldAlert,
+  Lock,
+  Zap,
+  Bot,
+  Radio,
+  Wifi,
+  GraduationCap,
+  BookOpen,
+  HelpCircle,
+  ChevronDown,
+  ChevronUp,
+  Code,
+  Users,
+  UserCheck,
+  Award,
+  Bell,
+  PlusCircle,
+  RefreshCw,
+  FileText,
+  Check,
+  AlertCircle,
+  School,
+  Clock
+} from 'lucide-react';
+import { Project } from '../types';
+
+interface ProjectDetailModalProps {
+  project: Project | null;
+  onClose: () => void;
+  onOpenKairo: () => void;
+}
+
+export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project, onClose, onOpenKairo }) => {
+  const [rsvpSubmitted, setRsvpSubmitted] = useState(false);
+  const [guestName, setGuestName] = useState('');
+  const [attending, setAttending] = useState(true);
+  const [growScale, setGrowScale] = useState(100);
+  const [shadowAction, setShadowAction] = useState<string>('morning');
+  const [shadowLog, setShadowLog] = useState<string>(
+    "🌅 Morning Briefing: Good morning Ayan! Systems optimal. 3 priority tasks pending in project 'Shadow AI'. Temperature: 26°C. Current memory context loaded from previous session."
+  );
+
+  // CyberShield Interactive Simulator State
+  const [cyberAction, setCyberAction] = useState<string>('scan');
+  const [cyberThreatLevel, setCyberThreatLevel] = useState<'SECURE' | 'SCANNING' | 'DEFENDING' | 'CONTAINED'>('SECURE');
+  const [cyberLog, setCyberLog] = useState<string>(
+    "🛡️ [CyberShield Core Engine]: All firewalls active. 0 vulnerabilities detected. Vanilla JS intrusion detection monitoring ports 80, 443, 8080."
+  );
+
+  // HackVerse Academy Interactive State
+  const [hackverseInput, setHackverseInput] = useState('');
+  const [hackverseLogs, setHackverseLogs] = useState<Array<{ cmd: string; output: string }>>([
+    {
+      cmd: 'help',
+      output: '💡 Supported simulated commands: help, scan, analyze, report, clear\n(Client-side simulation prototype only — no real penetration testing engine).'
+    },
+    {
+      cmd: 'scan',
+      output: 'Initializing simulated security scan...\n[████████████████] 100%\nScan simulation complete: 0 vulnerabilities found.'
+    }
+  ]);
+  const [hackverseToast, setHackverseToast] = useState<string | null>(null);
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+
+  const runHackverseCommand = (rawCmd: string) => {
+    const cmd = rawCmd.trim().toLowerCase();
+    if (!cmd) return;
+
+    let output = '';
+    if (cmd === 'help') {
+      output = '💡 Available simulated commands:\n• help    — Displays this command summary\n• scan    — Runs a simulated client-side port & vulnerability scan\n• analyze — Evaluates frontend security headers (HSTS, CSP, XSS)\n• report  — Generates a simulated cybersecurity audit scorecard\n• clear   — Resets terminal session history';
+    } else if (cmd === 'scan') {
+      output = 'Initializing simulated security scan...\n[████████████████] 100%\nScan simulation complete.\nHost: localhost (Simulated Lab)\nOpen Ports: 80 (HTTP), 443 (HTTPS)\nStatus: Optimal (0 Real Vulnerabilities)';
+    } else if (cmd === 'analyze') {
+      output = 'Analyzing simulated HTTP headers & frontend configurations...\n[+] Content-Security-Policy: default-src \'self\'\n[+] Strict-Transport-Security: max-age=31536000\n[+] X-Content-Type-Options: nosniff\nResult: 100% Client-Side Simulation Passed.';
+    } else if (cmd === 'report') {
+      output = '===========================================\n🛡️ HACKVERSE ACADEMY SIMULATED AUDIT REPORT\n===========================================\nAudit ID: #HVA-2026-088\nTarget: Frontend Security Prototype\nDefense Score: 98/100 (A+ Grade)\nNote: Static client-side demonstration prototype.\n===========================================';
+    } else if (cmd === 'clear') {
+      setHackverseLogs([]);
+      setHackverseInput('');
+      return;
+    } else {
+      output = `Command not recognized: "${rawCmd}". Type "help" for a list of supported simulated commands.`;
+    }
+
+    setHackverseLogs((prev) => [...prev, { cmd: rawCmd, output }]);
+    setHackverseInput('');
+  };
+
+  const handleEnrollCourse = (courseName: string) => {
+    setHackverseToast(`🎉 Enrollment simulation completed for "${courseName}"! (Frontend Demo)`);
+    setTimeout(() => {
+      setHackverseToast(null);
+    }, 3500);
+  };
+
+  // EduTrack Interactive State
+  const [eduRole, setEduRole] = useState<'student' | 'teacher'>('student');
+  const [eduTab, setEduTab] = useState<'overview' | 'attendance' | 'results' | 'timetable' | 'notices' | 'teacherPanel'>('overview');
+  const [eduToast, setEduToast] = useState<string | null>(null);
+
+  // In-Memory Attendance State
+  const [eduAttendance, setEduAttendance] = useState([
+    { id: 1, day: 'Monday', date: 'Aug 10', subject: 'Data Structures & Algorithms', time: '09:00 AM - 10:30 AM', present: true },
+    { id: 2, day: 'Tuesday', date: 'Aug 11', subject: 'Web Technologies & Frameworks', time: '11:00 AM - 12:30 PM', present: true },
+    { id: 3, day: 'Wednesday', date: 'Aug 12', subject: 'Cyber Security & Network Defense', time: '01:30 PM - 03:00 PM', present: true },
+    { id: 4, day: 'Thursday', date: 'Aug 13', subject: 'Discrete Mathematics & Logic', time: '10:00 AM - 11:30 AM', present: false },
+    { id: 5, day: 'Friday', date: 'Aug 14', subject: 'Cloud Computing & DevOps Lab', time: '02:00 PM - 04:00 PM', present: true },
+  ]);
+
+  // In-Memory Results State
+  const [eduResults, setEduResults] = useState([
+    { code: 'CS301', subject: 'Data Structures & Algorithms', internal: 28, maxInt: 30, external: 64, maxExt: 70, credits: 4 },
+    { code: 'CS302', subject: 'Web Technologies & UI/UX', internal: 29, maxInt: 30, external: 67, maxExt: 70, credits: 4 },
+    { code: 'CS303', subject: 'Cyber Security & Forensics', internal: 27, maxInt: 30, external: 62, maxExt: 70, credits: 3 },
+    { code: 'CS304', subject: 'Discrete Mathematics', internal: 26, maxInt: 30, external: 58, maxExt: 70, credits: 4 },
+    { code: 'CS305', subject: 'Cloud Computing Lab', internal: 30, maxInt: 30, external: 68, maxExt: 70, credits: 2 },
+  ]);
+
+  // In-Memory Notices State
+  const [eduNotices, setEduNotices] = useState([
+    { id: '1', title: 'Mid-Semester Examination Schedule Announced', date: 'August 18, 2026', tag: 'Academic', author: 'Dean Office', priority: 'High' },
+    { id: '2', title: 'Annual Cyber Security & AI Hackathon Registrations Open', date: 'August 22, 2026', tag: 'Events', author: 'CS Society', priority: 'Featured' },
+    { id: '3', title: 'Library Book Returns & Digital Catalog Upgrade', date: 'August 25, 2026', tag: 'General', author: 'Central Library', priority: 'Notice' },
+  ]);
+
+  // Teacher Panel Form Inputs
+  const [newStudentName, setNewStudentName] = useState('');
+  const [newNoticeTitle, setNewNoticeTitle] = useState('');
+  const [newNoticeTag, setNewNoticeTag] = useState('Academic');
+
+  const triggerEduToast = (msg: string) => {
+    setEduToast(msg);
+    setTimeout(() => setEduToast(null), 3200);
+  };
+
+  const toggleAttendance = (id: number) => {
+    setEduAttendance(prev => prev.map(item => item.id === id ? { ...item, present: !item.present } : item));
+    triggerEduToast('Attendance status updated in UI session state.');
+  };
+
+  const calculateAttendancePercentage = () => {
+    const presentCount = eduAttendance.filter(a => a.present).length;
+    return Math.round((presentCount / eduAttendance.length) * 100);
+  };
+
+  const calculateOverallGPA = () => {
+    let totalWeightedScore = 0;
+    let totalCredits = 0;
+    eduResults.forEach(r => {
+      const percentage = ((r.internal + r.external) / (r.maxInt + r.maxExt)) * 100;
+      const gpaPoints = (percentage / 100) * 4.0;
+      totalWeightedScore += gpaPoints * r.credits;
+      totalCredits += r.credits;
+    });
+    return (totalWeightedScore / totalCredits).toFixed(2);
+  };
+
+  const handleAddNotice = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newNoticeTitle.trim()) return;
+    const newNotice = {
+      id: Date.now().toString(),
+      title: newNoticeTitle.trim(),
+      date: 'Just Now',
+      tag: newNoticeTag,
+      author: 'Prof. Sharma (Instructor)',
+      priority: 'New'
+    };
+    setEduNotices(prev => [newNotice, ...prev]);
+    setNewNoticeTitle('');
+    triggerEduToast('📢 Notice published to campus board (In-Memory State)!');
+  };
+
+  const handleAddStudent = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newStudentName.trim()) return;
+    triggerEduToast(`✅ Student "${newStudentName.trim()}" enrolled into CS-301 (Frontend UI State)!`);
+    setNewStudentName('');
+  };
+
+  if (!project) return null;
+
+  const triggerCyberSimulation = (action: string) => {
+    setCyberAction(action);
+    if (action === 'scan') {
+      setCyberThreatLevel('SCANNING');
+      setCyberLog("🔍 [Port & Vulnerability Scan]: Scanning 1,024 TCP ports... Checking TLS 1.3 certificates, XSS sanitizers, and Content Security Policy headers. Result: 100% Secure.");
+      setTimeout(() => setCyberThreatLevel('SECURE'), 1200);
+    } else if (action === 'firewall') {
+      setCyberThreatLevel('DEFENDING');
+      setCyberLog("⚡ [Interactive Firewall]: Dynamic JS rate-limiting activated. 42 inbound brute-force packets dropped from spoofed IPs. Zero packet leakage.");
+      setTimeout(() => setCyberThreatLevel('SECURE'), 1400);
+    } else if (action === 'packet') {
+      setCyberThreatLevel('SCANNING');
+      setCyberLog("📡 [Packet Stream Inspector]: Analyzing live WebSocket & HTTP payload frames. Payload checksum: SHA-256 verified. End-to-end encryption intact.");
+      setTimeout(() => setCyberThreatLevel('SECURE'), 1000);
+    } else if (action === 'crypto') {
+      setCyberThreatLevel('SECURE');
+      setCyberLog("🔐 [Cryptographic Handshake]: Negotiating AES-GCM-256 cipher suite. Ephemeral Diffie-Hellman keys exchanged with 0 external dependencies.");
+    } else if (action === 'neutralize') {
+      setCyberThreatLevel('CONTAINED');
+      setCyberLog("🚨 [Threat Containment]: Simulated phishing payload isolated into client sandbox. Memory buffer sanitized. System integrity verified 100%.");
+      setTimeout(() => setCyberThreatLevel('SECURE'), 1500);
+    }
+  };
+
+  const triggerShadowSimulation = (action: string) => {
+    setShadowAction(action);
+    if (action === 'morning') {
+      setShadowLog("🌅 [Morning Briefing]: Initializing cross-session memory... Time: 08:45 AM. 3 priority tasks identified. CPU: 18%, RAM: 5.8GB. Ready for voice commands.");
+    } else if (action === 'vision') {
+      setShadowLog("👁️ [Visual Awareness]: Screen capture processed via Gemini Live Vision. Detected IDE workspace, terminal logs, and active browser tab. Ready to debug or explain code.");
+    } else if (action === 'control') {
+      setShadowLog("🖥️ [Computer Control]: Executing automated workflow: launched VS Code workspace, focused active window, synced system volume to 65%, and configured dual-monitor layout.");
+    } else if (action === 'memory') {
+      setShadowLog("🧠 [Persistent Memory]: Recalled session #142 context. User preferences: Dark theme, Python/PyQt6 stack, active Git repository 'ayannagari53-create/shadow-ai'.");
+    } else if (action === 'hardware') {
+      setShadowLog("📊 [Hardware Telemetry]: CPU @ 2.8GHz (22%), RAM 6.4/16GB (40%), GPU @ 48°C (Nominal), Fan RPM 1420. OS: Linux/macOS/Windows APIs synchronized.");
+    }
+  };
+
+  return (
+    <AnimatePresence>
+      <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95, y: 20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.95, y: 20 }}
+          className="w-full max-w-4xl bg-[#12141a] border border-[#D4FF00]/40 rounded-3xl shadow-[0_0_60px_rgba(212,255,0,0.2)] overflow-hidden my-8"
+        >
+          {/* Header */}
+          <div className="p-5 bg-[#181b22] border-b border-white/10 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <span className="px-3 py-1 rounded-md bg-[#D4FF00]/20 text-[#D4FF00] text-xs font-mono font-bold uppercase">
+                {project.category}
+              </span>
+              <h3 className="font-heading font-black text-white text-lg tracking-tight truncate max-w-md">
+                {project.title}
+              </h3>
+            </div>
+
+            <button
+              onClick={onClose}
+              className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors"
+              aria-label="Close Project Detail Modal"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+
+          {/* Modal Content */}
+          <div className="p-6 sm:p-8 space-y-8 max-h-[75vh] overflow-y-auto">
+            
+            {/* Main Image Frame */}
+            <div className="rounded-2xl overflow-hidden border border-white/20 relative aspect-video bg-black shadow-xl">
+              <img
+                src={project.image}
+                alt={project.title}
+                className="w-full h-full object-cover"
+                referrerPolicy="no-referrer"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60" />
+            </div>
+
+            {/* Overview & Highlights */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-3">
+                <h4 className="text-xs font-mono text-[#D4FF00] uppercase font-bold tracking-widest">
+                  PROJECT OVERVIEW
+                </h4>
+                <p className="text-sm text-slate-300 leading-relaxed font-sans">
+                  {project.overview}
+                </p>
+                <div className="flex flex-wrap gap-2 pt-2">
+                  {project.techStack.map((tech, idx) => (
+                    <span key={idx} className="px-3 py-1 rounded-lg bg-white/10 text-xs font-mono text-white border border-white/10 font-medium">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                <h4 className="text-xs font-mono text-[#D4FF00] uppercase font-bold tracking-widest">
+                  KEY FEATURES
+                </h4>
+                <div className="space-y-2">
+                  {project.highlights.map((h, idx) => (
+                    <div key={idx} className="flex items-center gap-2 text-xs text-slate-200 bg-white/5 p-2.5 rounded-xl border border-white/10">
+                      <CheckCircle2 className="w-4 h-4 text-[#D4FF00] shrink-0" />
+                      <span>{h}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Interactive Demo Simulator Section */}
+            {project.demoType === 'shadow' ? (
+              <div className="p-6 rounded-2xl bg-[#181b22] border border-cyan-500/40 space-y-4 shadow-[0_0_25px_rgba(34,211,238,0.15)]">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-white/10">
+                  <div className="flex items-center gap-2 text-sm font-bold font-heading text-white">
+                    <div className="p-1.5 rounded-lg bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">
+                      <Bot className="w-4 h-4" />
+                    </div>
+                    <span>SHADOW AI — Cross-Platform Desktop & Gemini Live Simulator</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <a
+                      href="https://shadow-ai-landing-page.vercel.app/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[11px] font-mono px-3 py-1 rounded-lg bg-cyan-500 text-black font-bold hover:bg-cyan-400 transition-colors flex items-center gap-1.5 shadow-[0_0_15px_rgba(6,182,212,0.4)]"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                      <span>Live Site</span>
+                    </a>
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-bold">
+                      WINDOWS • MACOS • LINUX
+                    </span>
+                    <span className="text-xs font-mono text-emerald-400 flex items-center gap-1">
+                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" /> LIVE
+                    </span>
+                  </div>
+                </div>
+
+                {/* Cyber Action Triggers */}
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                  {[
+                    { id: 'morning', label: 'Morning Briefing', icon: Zap },
+                    { id: 'vision', label: 'Screen Vision', icon: Eye },
+                    { id: 'control', label: 'Computer Control', icon: Monitor },
+                    { id: 'memory', label: 'Recall Memory', icon: Bot },
+                    { id: 'hardware', label: 'Hardware Telemetry', icon: Activity },
+                  ].map((act) => {
+                    const IconComp = act.icon;
+                    const isActive = shadowAction === act.id;
+                    return (
+                      <button
+                        key={act.id}
+                        type="button"
+                        onClick={() => triggerShadowSimulation(act.id)}
+                        className={`p-2.5 rounded-xl text-left font-mono text-xs transition-all border flex flex-col gap-1.5 ${
+                          isActive
+                            ? 'bg-cyan-500/20 border-cyan-400 text-white shadow-[0_0_15px_rgba(34,211,238,0.3)]'
+                            : 'bg-black/40 border-white/10 text-slate-300 hover:bg-white/5 hover:border-white/20'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between">
+                          <IconComp className={`w-3.5 h-3.5 ${isActive ? 'text-cyan-400' : 'text-slate-400'}`} />
+                          <span className={`text-[9px] font-bold ${isActive ? 'text-cyan-400' : 'text-slate-500'}`}>TEST</span>
+                        </div>
+                        <span className="font-bold text-[11px] truncate">{act.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Real-Time Live HUD Terminal Console */}
+                <div className="p-4 rounded-xl bg-black/80 font-mono text-xs border border-cyan-500/30 space-y-2">
+                  <div className="flex items-center justify-between text-[10px] text-slate-400 border-b border-white/10 pb-1.5">
+                    <span className="flex items-center gap-1.5 text-cyan-400">
+                      <Terminal className="w-3.5 h-3.5" />
+                      <span>SHADOW CORE AGENT // GEMINI LIVE API STREAM</span>
+                    </span>
+                    <span className="text-emerald-400">LATENCY: 140ms</span>
+                  </div>
+                  <p className="text-cyan-200 leading-relaxed min-h-[3rem] font-sans text-xs">
+                    {shadowLog}
+                  </p>
+                  
+                  {/* Simulated Multimodal Waveform */}
+                  <div className="pt-2 flex items-center justify-between border-t border-white/5 text-[10px] text-slate-400">
+                    <span>AUDIO/VISION TELEMETRY:</span>
+                    <div className="flex items-center gap-1 h-3 w-40">
+                      {[30, 80, 45, 95, 60, 100, 40, 70, 85, 30, 90, 50].map((val, i) => (
+                        <div
+                          key={i}
+                          className="flex-1 bg-cyan-400 rounded-full animate-pulse"
+                          style={{ height: `${val}%`, animationDelay: `${i * 0.08}s` }}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : project.demoType === 'kairo' ? (
+              <div className="p-6 rounded-2xl bg-[#181b22] border border-[#D4FF00]/40 space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2 text-sm font-bold font-heading text-white">
+                    <Sparkles className="w-4 h-4 text-[#D4FF00]" />
+                    <span>Kairo AI Assistant — Voice & System Playground</span>
+                  </div>
+                  <button
+                    onClick={onOpenKairo}
+                    className="px-4 py-2 rounded-xl bg-[#D4FF00] text-[#0b0c10] font-bold text-xs font-mono flex items-center gap-2 shadow-[0_0_15px_#D4FF00]"
+                  >
+                    <Mic className="w-4 h-4" />
+                    <span>Launch Full Assistant Chat</span>
+                  </button>
+                </div>
+
+                <div className="p-4 rounded-xl bg-black/60 font-mono text-xs text-[#D4FF00] space-y-2 border border-white/10">
+                  <div className="text-muted text-[10px] uppercase">// Simulated Voice Audio Waveform</div>
+                  <div className="flex items-center gap-1 h-8">
+                    {[40, 70, 30, 90, 100, 60, 80, 20, 50, 85, 40, 95, 30, 75, 50].map((h, idx) => (
+                      <div
+                        key={idx}
+                        className="flex-1 bg-[#D4FF00] rounded-full animate-pulse"
+                        style={{ height: `${h}%`, animationDelay: `${idx * 0.1}s` }}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ) : project.demoType === 'growgen' ? (
+              <div className="p-6 rounded-2xl bg-[#181b22] border border-[#D4FF00]/40 space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2 text-sm font-bold font-heading text-white">
+                    <TrendingUp className="w-4 h-4 text-[#D4FF00]" />
+                    <span>GrowGen Platform — Interactive Growth Metrics Simulator</span>
+                  </div>
+                  <span className="text-xs font-mono text-[#D4FF00]">STATUS: SIMULATOR ACTIVE</span>
+                </div>
+
+                <div className="space-y-4 font-mono text-xs">
+                  <div className="flex items-center justify-between text-slate-300">
+                    <span>Simulated Traffic Scale:</span>
+                    <span className="text-[#D4FF00] font-bold text-sm">{growScale}%</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="20"
+                    max="200"
+                    value={growScale}
+                    onChange={(e) => setGrowScale(Number(e.target.value))}
+                    className="w-full accent-[#D4FF00] bg-black/50"
+                  />
+                  <div className="grid grid-cols-3 gap-3 pt-2">
+                    <div className="p-3 rounded-xl bg-black border border-white/10 text-center">
+                      <span className="block text-slate-400 text-[10px] uppercase">Monthly Visits</span>
+                      <span className="text-lg font-black text-[#D4FF00]">{(growScale * 125).toLocaleString()}</span>
+                    </div>
+                    <div className="p-3 rounded-xl bg-black border border-white/10 text-center">
+                      <span className="block text-slate-400 text-[10px] uppercase">Conversion</span>
+                      <span className="text-lg font-black text-emerald-400">{(growScale * 0.08).toFixed(1)}%</span>
+                    </div>
+                    <div className="p-3 rounded-xl bg-black border border-white/10 text-center">
+                      <span className="block text-slate-400 text-[10px] uppercase">Engagement</span>
+                      <span className="text-lg font-black text-cyan-400">{(growScale * 1.4).toFixed(0)}s</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : project.demoType === 'cybershield' ? (
+              <div className="p-6 rounded-2xl bg-[#0e1117] border border-cyan-500/40 space-y-5 shadow-[0_0_30px_rgba(6,182,212,0.15)]">
+                {/* Simulator Header */}
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+                  <div className="flex items-center gap-2.5 text-sm font-bold font-heading text-white">
+                    <div className="p-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">
+                      <Shield className="w-4 h-4" />
+                    </div>
+                    <span>CYBERSHIELD — Interactive Cyber Defense Console</span>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <span className="flex h-2 w-2 relative">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
+                    </span>
+                    <span className="text-[11px] font-mono font-bold text-cyan-400">
+                      STATUS: {cyberThreatLevel}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Cyber Action Triggers */}
+                <div className="space-y-2">
+                  <span className="text-[11px] font-mono text-muted uppercase font-bold tracking-wider block">
+                    Interactive Security Modules (Built with Vanilla JS & CSS)
+                  </span>
+                  <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                    <button
+                      onClick={() => triggerCyberSimulation('scan')}
+                      className={`p-2.5 rounded-xl border text-[11px] font-mono font-bold flex flex-col items-center gap-1.5 transition-all ${
+                        cyberAction === 'scan'
+                          ? 'bg-cyan-500 text-black border-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.4)]'
+                          : 'bg-white/5 text-slate-300 border-white/10 hover:bg-white/10 hover:border-cyan-500/40'
+                      }`}
+                    >
+                      <ShieldCheck className="w-4 h-4" />
+                      <span>Port Audit</span>
+                    </button>
+
+                    <button
+                      onClick={() => triggerCyberSimulation('firewall')}
+                      className={`p-2.5 rounded-xl border text-[11px] font-mono font-bold flex flex-col items-center gap-1.5 transition-all ${
+                        cyberAction === 'firewall'
+                          ? 'bg-cyan-500 text-black border-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.4)]'
+                          : 'bg-white/5 text-slate-300 border-white/10 hover:bg-white/10 hover:border-cyan-500/40'
+                      }`}
+                    >
+                      <Zap className="w-4 h-4" />
+                      <span>JS Firewall</span>
+                    </button>
+
+                    <button
+                      onClick={() => triggerCyberSimulation('packet')}
+                      className={`p-2.5 rounded-xl border text-[11px] font-mono font-bold flex flex-col items-center gap-1.5 transition-all ${
+                        cyberAction === 'packet'
+                          ? 'bg-cyan-500 text-black border-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.4)]'
+                          : 'bg-white/5 text-slate-300 border-white/10 hover:bg-white/10 hover:border-cyan-500/40'
+                      }`}
+                    >
+                      <Radio className="w-4 h-4" />
+                      <span>Inspect Packet</span>
+                    </button>
+
+                    <button
+                      onClick={() => triggerCyberSimulation('crypto')}
+                      className={`p-2.5 rounded-xl border text-[11px] font-mono font-bold flex flex-col items-center gap-1.5 transition-all ${
+                        cyberAction === 'crypto'
+                          ? 'bg-cyan-500 text-black border-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.4)]'
+                          : 'bg-white/5 text-slate-300 border-white/10 hover:bg-white/10 hover:border-cyan-500/40'
+                      }`}
+                    >
+                      <Lock className="w-4 h-4" />
+                      <span>Crypto Lock</span>
+                    </button>
+
+                    <button
+                      onClick={() => triggerCyberSimulation('neutralize')}
+                      className={`p-2.5 rounded-xl border text-[11px] font-mono font-bold flex flex-col items-center gap-1.5 transition-all col-span-2 sm:col-span-1 ${
+                        cyberAction === 'neutralize'
+                          ? 'bg-emerald-400 text-black border-emerald-300 shadow-[0_0_15px_rgba(52,211,153,0.4)]'
+                          : 'bg-white/5 text-slate-300 border-white/10 hover:bg-white/10 hover:border-emerald-500/40'
+                      }`}
+                    >
+                      <ShieldAlert className="w-4 h-4 text-emerald-400 group-hover:text-black" />
+                      <span>Mitigate</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Cyber HUD Terminal */}
+                <div className="p-4 rounded-xl bg-black/80 border border-cyan-500/30 space-y-3 font-mono">
+                  <div className="flex items-center justify-between text-[10px] text-slate-400 border-b border-white/10 pb-2">
+                    <div className="flex items-center gap-1.5 text-cyan-400">
+                      <Terminal className="w-3.5 h-3.5" />
+                      <span className="font-bold">CYBERSHIELD://DEFENSE.ENGINE</span>
+                    </div>
+                    <span className="text-emerald-400">ENCRYPTION: AES-256-GCM</span>
+                  </div>
+
+                  <p className="text-xs text-cyan-300 leading-relaxed font-mono">
+                    {cyberLog}
+                  </p>
+
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-white/10 text-[10px]">
+                    <div className="p-2 rounded bg-white/5 border border-white/5">
+                      <span className="text-slate-400 block">Firewall Status</span>
+                      <span className="text-emerald-400 font-bold">100% ARMORED</span>
+                    </div>
+                    <div className="p-2 rounded bg-white/5 border border-white/5">
+                      <span className="text-slate-400 block">Inbound Filter</span>
+                      <span className="text-cyan-400 font-bold">0 LEAKS</span>
+                    </div>
+                    <div className="p-2 rounded bg-white/5 border border-white/5">
+                      <span className="text-slate-400 block">Stack Footprint</span>
+                      <span className="text-[#D4FF00] font-bold">0 LIBS</span>
+                    </div>
+                    <div className="p-2 rounded bg-white/5 border border-white/5">
+                      <span className="text-slate-400 block">Rendering Mode</span>
+                      <span className="text-white font-bold">VANILLA JS / CSS</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : project.demoType === 'hackverse' ? (
+              <div className="p-6 rounded-2xl bg-[#0b100d] border border-emerald-500/40 space-y-6 shadow-[0_0_35px_rgba(16,185,129,0.15)] relative overflow-hidden">
+                {/* Toast Notification */}
+                <AnimatePresence>
+                  {hackverseToast && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -20, scale: 0.95 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: -20, scale: 0.95 }}
+                      className="absolute top-4 right-4 z-20 px-4 py-2.5 rounded-xl bg-emerald-500 text-black font-mono font-bold text-xs shadow-2xl flex items-center gap-2 border border-emerald-300"
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-black" />
+                      <span>{hackverseToast}</span>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                {/* Header */}
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+                  <div className="flex items-center gap-2.5 text-sm font-bold font-heading text-white">
+                    <div className="p-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
+                      <GraduationCap className="w-4 h-4" />
+                    </div>
+                    <span>HACKVERSE ACADEMY — Interactive Lab & Course Simulator</span>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <span className="flex h-2 w-2 relative">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                    <span className="text-[11px] font-mono font-bold text-emerald-400">
+                      LAB ENGINE: ONLINE (CLIENT-SIDE)
+                    </span>
+                  </div>
+                </div>
+
+                {/* Simulated Terminal Lab */}
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[11px] font-mono text-muted uppercase font-bold tracking-wider flex items-center gap-1.5">
+                      <Terminal className="w-3.5 h-3.5 text-emerald-400" />
+                      <span>Live Lab Terminal Simulator</span>
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      {['help', 'scan', 'analyze', 'report', 'clear'].map((cmd) => (
+                        <button
+                          key={cmd}
+                          type="button"
+                          onClick={() => runHackverseCommand(cmd)}
+                          className="px-2 py-0.5 rounded bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-mono font-bold transition-colors"
+                        >
+                          {cmd}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Terminal Window */}
+                  <div className="p-4 rounded-xl bg-black/90 border border-emerald-500/30 font-mono text-xs space-y-3 max-h-56 overflow-y-auto custom-scrollbar">
+                    <div className="text-[10px] text-slate-500 border-b border-white/5 pb-1 flex items-center justify-between">
+                      <span>root@hackverse-academy-lab:~# (Vanilla JS Terminal Simulator)</span>
+                      <span className="text-emerald-500 font-bold">MODE: SIMULATION</span>
+                    </div>
+
+                    <div className="space-y-2.5">
+                      {hackverseLogs.map((log, i) => (
+                        <div key={i} className="space-y-1">
+                          <div className="flex items-center gap-1.5 text-emerald-400 font-bold">
+                            <span className="text-slate-500">root@hackverse:~$</span>
+                            <span>{log.cmd}</span>
+                          </div>
+                          <pre className="text-slate-300 text-[11px] whitespace-pre-wrap font-mono leading-relaxed pl-4 border-l border-emerald-500/20">
+                            {log.output}
+                          </pre>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Command Input */}
+                    <form
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        runHackverseCommand(hackverseInput);
+                      }}
+                      className="flex items-center gap-2 pt-2 border-t border-white/10"
+                    >
+                      <span className="text-emerald-400 font-bold">root@hackverse:~$</span>
+                      <input
+                        type="text"
+                        value={hackverseInput}
+                        onChange={(e) => setHackverseInput(e.target.value)}
+                        placeholder="Type 'scan', 'analyze', 'report', or 'help'..."
+                        className="flex-1 bg-transparent text-white font-mono text-xs focus:outline-none placeholder-slate-600"
+                      />
+                      <button
+                        type="submit"
+                        className="px-3 py-1 rounded bg-emerald-500 text-black font-bold text-[10px] font-mono hover:bg-emerald-400 transition-colors"
+                      >
+                        RUN
+                      </button>
+                    </form>
+                  </div>
+
+                  <p className="text-[10px] font-mono text-slate-500">
+                    ⚠️ <span className="text-slate-400 font-bold">Prototype Notice:</span> This is an interactive frontend simulation crafted with Vanilla JS. No actual network probing or real vulnerability scanning is performed.
+                  </p>
+                </div>
+
+                {/* Interactive Course Curriculum Cards */}
+                <div className="space-y-3 pt-2 border-t border-white/10">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-mono text-muted uppercase font-bold tracking-wider flex items-center gap-1.5">
+                      <BookOpen className="w-3.5 h-3.5 text-emerald-400" />
+                      <span>Interactive Course Curriculum (Simulated Enrollment)</span>
+                    </span>
+                    <span className="text-[10px] font-mono text-slate-400">PURE VANILLA JS UI</span>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    {[
+                      {
+                        title: 'Ethical Hacking 101',
+                        level: 'Beginner',
+                        lessons: '6 Modules',
+                        desc: 'Core principles of ethical hacking, security reconnaissance, and cyber awareness fundamentals.',
+                        badgeColor: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
+                      },
+                      {
+                        title: 'Web Security & OWASP',
+                        level: 'Intermediate',
+                        lessons: '8 Modules',
+                        desc: 'Simulated walkthrough of XSS sanitization, CSP rules, CSRF tokens, and secure frontend headers.',
+                        badgeColor: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/30'
+                      },
+                      {
+                        title: 'Network Defense & Packets',
+                        level: 'Advanced',
+                        lessons: '10 Modules',
+                        desc: 'Simulated packet inspection, firewall rule creation, and cryptographic handshake mechanics.',
+                        badgeColor: 'bg-purple-500/10 text-purple-400 border-purple-500/30'
+                      }
+                    ].map((course, idx) => (
+                      <div
+                        key={idx}
+                        className="p-4 rounded-xl bg-black/60 border border-white/10 hover:border-emerald-500/40 transition-all flex flex-col justify-between space-y-3 group"
+                      >
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between">
+                            <span className={`text-[9px] font-mono font-bold px-2 py-0.5 rounded border ${course.badgeColor}`}>
+                              {course.level}
+                            </span>
+                            <span className="text-[10px] font-mono text-slate-400">{course.lessons}</span>
+                          </div>
+                          <h5 className="text-xs font-bold font-heading text-white group-hover:text-emerald-400 transition-colors">
+                            {course.title}
+                          </h5>
+                          <p className="text-[11px] text-slate-400 font-sans leading-relaxed">
+                            {course.desc}
+                          </p>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => handleEnrollCourse(course.title)}
+                          className="w-full py-2 px-3 rounded-lg bg-white/5 hover:bg-emerald-500 hover:text-black text-emerald-400 border border-emerald-500/30 text-[11px] font-mono font-bold transition-all flex items-center justify-center gap-1.5"
+                        >
+                          <CheckCircle2 className="w-3.5 h-3.5" />
+                          <span>Simulate Enrollment</span>
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Interactive FAQ Accordion */}
+                <div className="space-y-3 pt-2 border-t border-white/10">
+                  <span className="text-[11px] font-mono text-muted uppercase font-bold tracking-wider flex items-center gap-1.5">
+                    <HelpCircle className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>Interactive FAQ Accordion Prototype</span>
+                  </span>
+
+                  <div className="space-y-2">
+                    {[
+                      {
+                        q: 'What is the purpose of HackVerse Academy?',
+                        a: 'HackVerse Academy is a static frontend UI prototype designed by Ayan Nagari to explore how a modern, engaging cybersecurity learning platform can look and interact using only fundamental web standards.'
+                      },
+                      {
+                        q: 'Are any frameworks or backends used in this project?',
+                        a: 'No external frontend frameworks (no React, Vue, Angular) and no backend databases are used. It is built entirely with semantic HTML5, modern CSS3 animations, and Vanilla JavaScript.'
+                      },
+                      {
+                        q: 'How does the Matrix digital rain background work?',
+                        a: 'It utilizes an HTML5 Canvas running an optimized requestAnimationFrame animation loop to render cascading green katakana and hexadecimal glyphs dynamically.'
+                      }
+                    ].map((faq, fIdx) => (
+                      <div
+                        key={fIdx}
+                        className="rounded-xl bg-black/40 border border-white/10 overflow-hidden transition-colors"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setOpenFaqIndex(openFaqIndex === fIdx ? null : fIdx)}
+                          className="w-full p-3 text-left flex items-center justify-between text-xs font-mono text-white hover:text-emerald-400 transition-colors"
+                        >
+                          <span className="font-bold flex items-center gap-2">
+                            <span className="text-emerald-400">0{fIdx + 1}.</span>
+                            {faq.q}
+                          </span>
+                          {openFaqIndex === fIdx ? (
+                            <ChevronUp className="w-4 h-4 text-emerald-400 shrink-0" />
+                          ) : (
+                            <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />
+                          )}
+                        </button>
+
+                        {openFaqIndex === fIdx && (
+                          <div className="px-3 pb-3 text-[11px] font-sans text-slate-300 border-t border-white/5 pt-2 leading-relaxed">
+                            {faq.a}
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ) : project.demoType === 'edutrack' ? (
+              <div className="p-6 rounded-2xl bg-[#0d131f] border border-blue-500/40 space-y-5 shadow-[0_0_35px_rgba(59,130,246,0.15)] relative overflow-hidden">
+                {/* Toast Notification */}
+                <AnimatePresence>
+                  {eduToast && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -20, scale: 0.95 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: -20, scale: 0.95 }}
+                      className="absolute top-4 right-4 z-20 px-4 py-2.5 rounded-xl bg-blue-500 text-white font-mono font-bold text-xs shadow-2xl flex items-center gap-2 border border-blue-400"
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-white" />
+                      <span>{eduToast}</span>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                {/* Simulator Header */}
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+                  <div className="flex items-center gap-2.5 text-sm font-bold font-heading text-white">
+                    <div className="p-1.5 rounded-lg bg-blue-500/10 border border-blue-500/30 text-blue-400">
+                      <School className="w-4 h-4" />
+                    </div>
+                    <span>EDUTRACK — Academic Portal & Management System (Frontend Demo)</span>
+                  </div>
+
+                  {/* Role Toggle Switch */}
+                  <div className="flex items-center gap-1.5 p-1 rounded-xl bg-black/60 border border-white/10">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEduRole('student');
+                        if (eduTab === 'teacherPanel') setEduTab('overview');
+                        triggerEduToast('Switched to Student Portal (Ayan Nagari • BCA)');
+                      }}
+                      className={`px-3 py-1 rounded-lg text-xs font-mono font-bold transition-all flex items-center gap-1.5 ${
+                        eduRole === 'student'
+                          ? 'bg-blue-600 text-white shadow-md'
+                          : 'text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      <Users className="w-3.5 h-3.5" />
+                      <span>Student View</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEduRole('teacher');
+                        triggerEduToast('Switched to Teacher Panel (Prof. Sharma • Faculty)');
+                      }}
+                      className={`px-3 py-1 rounded-lg text-xs font-mono font-bold transition-all flex items-center gap-1.5 ${
+                        eduRole === 'teacher'
+                          ? 'bg-blue-600 text-white shadow-md'
+                          : 'text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      <UserCheck className="w-3.5 h-3.5" />
+                      <span>Teacher View</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Sub-Navigation Tabs */}
+                <div className="flex flex-wrap items-center gap-1.5 border-b border-white/10 pb-2 text-xs font-mono">
+                  {[
+                    { key: 'overview', label: 'Dashboard', icon: Monitor },
+                    { key: 'attendance', label: `Attendance (${calculateAttendancePercentage()}%)`, icon: Calendar },
+                    { key: 'results', label: `Results (GPA ${calculateOverallGPA()})`, icon: Award },
+                    { key: 'timetable', label: 'Timetable', icon: Clock },
+                    { key: 'notices', label: `Notices (${eduNotices.length})`, icon: Bell },
+                    ...(eduRole === 'teacher' ? [{ key: 'teacherPanel', label: 'Teacher Panel ⚙️', icon: PlusCircle }] : [])
+                  ].map((tab) => {
+                    const Icon = tab.icon;
+                    const isActive = eduTab === tab.key;
+                    return (
+                      <button
+                        key={tab.key}
+                        type="button"
+                        onClick={() => setEduTab(tab.key as any)}
+                        className={`px-3 py-1.5 rounded-lg border font-bold flex items-center gap-1.5 transition-all ${
+                          isActive
+                            ? 'bg-blue-500/20 text-blue-300 border-blue-500/50 shadow-[0_0_15px_rgba(59,130,246,0.2)]'
+                            : 'bg-white/5 text-slate-400 border-white/5 hover:bg-white/10 hover:text-white'
+                        }`}
+                      >
+                        <Icon className="w-3.5 h-3.5" />
+                        <span>{tab.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* TAB 1: OVERVIEW */}
+                {eduTab === 'overview' && (
+                  <div className="space-y-4">
+                    {/* User Profile Bar */}
+                    <div className="p-3.5 rounded-xl bg-black/40 border border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+                      <div className="flex items-center gap-3">
+                        <div className="w-9 h-9 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center font-bold text-white shadow-md">
+                          {eduRole === 'student' ? 'AN' : 'PS'}
+                        </div>
+                        <div>
+                          <div className="font-bold text-white">
+                            {eduRole === 'student' ? 'Ayan Nagari (Student ID: #BCA-2026-110)' : 'Prof. Sharma (CS Faculty Lead)'}
+                          </div>
+                          <div className="text-[11px] text-slate-400">
+                            {eduRole === 'student' ? 'Bachelor of Computer Applications • Semester III' : 'Department of Computer Science & Engineering'}
+                          </div>
+                        </div>
+                      </div>
+                      <span className="px-2.5 py-1 rounded bg-blue-500/10 text-blue-400 border border-blue-500/30 text-[10px] font-bold">
+                        ACTIVE SESSION (IN-MEMORY)
+                      </span>
+                    </div>
+
+                    {/* Stats Grid */}
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                      <div className="p-3 rounded-xl bg-white/5 border border-white/10 space-y-1">
+                        <span className="text-[10px] font-mono text-slate-400 block">Overall Attendance</span>
+                        <div className="flex items-baseline gap-1.5">
+                          <span className={`text-xl font-mono font-bold ${calculateAttendancePercentage() >= 75 ? 'text-emerald-400' : 'text-amber-400'}`}>
+                            {calculateAttendancePercentage()}%
+                          </span>
+                          <span className="text-[10px] text-slate-500 font-mono">Target: 75%</span>
+                        </div>
+                      </div>
+
+                      <div className="p-3 rounded-xl bg-white/5 border border-white/10 space-y-1">
+                        <span className="text-[10px] font-mono text-slate-400 block">Cumulative GPA</span>
+                        <div className="flex items-baseline gap-1.5">
+                          <span className="text-xl font-mono font-bold text-blue-400">{calculateOverallGPA()}</span>
+                          <span className="text-[10px] text-slate-500 font-mono">/ 4.00 Max</span>
+                        </div>
+                      </div>
+
+                      <div className="p-3 rounded-xl bg-white/5 border border-white/10 space-y-1">
+                        <span className="text-[10px] font-mono text-slate-400 block">Enrolled Courses</span>
+                        <div className="flex items-baseline gap-1.5">
+                          <span className="text-xl font-mono font-bold text-purple-400">5 Modules</span>
+                          <span className="text-[10px] text-slate-500 font-mono">17 Credits</span>
+                        </div>
+                      </div>
+
+                      <div className="p-3 rounded-xl bg-white/5 border border-white/10 space-y-1">
+                        <span className="text-[10px] font-mono text-slate-400 block">Next Scheduled Class</span>
+                        <span className="text-xs font-mono font-bold text-white block truncate">09:00 AM • DS Lab</span>
+                        <span className="text-[10px] text-slate-400 font-mono block">Room #304 (Main Block)</span>
+                      </div>
+                    </div>
+
+                    {/* Quick Action Alerts */}
+                    <div className="p-3 rounded-xl bg-blue-950/40 border border-blue-500/30 flex items-center justify-between gap-3 text-xs">
+                      <div className="flex items-center gap-2 text-blue-300">
+                        <AlertCircle className="w-4 h-4 text-blue-400 shrink-0" />
+                        <span><strong>Campus Alert:</strong> Mid-Semester practical schedules released. Attendance eligibility threshold is strictly 75%.</span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setEduTab('attendance')}
+                        className="px-3 py-1 rounded bg-blue-600 hover:bg-blue-500 text-white font-mono text-[11px] font-bold shrink-0 transition-colors"
+                      >
+                        Check Attendance
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {/* TAB 2: ATTENDANCE */}
+                {eduTab === 'attendance' && (
+                  <div className="space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <h5 className="text-xs font-bold font-mono text-white">Interactive Weekly Attendance Log</h5>
+                        <p className="text-[11px] text-slate-400">Click any row's status button to toggle Present / Absent and update the percentage in real-time.</p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => triggerEduToast('💾 Attendance session saved to in-memory state!')}
+                        className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-mono text-xs font-bold transition-colors flex items-center gap-1.5"
+                      >
+                        <Check className="w-3.5 h-3.5" />
+                        <span>Save Session</span>
+                      </button>
+                    </div>
+
+                    {/* Attendance Progress Bar */}
+                    <div className="p-3 rounded-xl bg-black/40 border border-white/10 space-y-2">
+                      <div className="flex justify-between text-xs font-mono">
+                        <span className="text-slate-400">Calculated Attendance Rate:</span>
+                        <span className={`font-bold ${calculateAttendancePercentage() >= 75 ? 'text-emerald-400' : 'text-amber-400'}`}>
+                          {calculateAttendancePercentage()}% ({eduAttendance.filter(a => a.present).length} of {eduAttendance.length} lectures attended)
+                        </span>
+                      </div>
+                      <div className="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+                        <div
+                          className={`h-full transition-all duration-500 ${calculateAttendancePercentage() >= 75 ? 'bg-emerald-400' : 'bg-amber-400'}`}
+                          style={{ width: `${calculateAttendancePercentage()}%` }}
+                        />
+                      </div>
+                    </div>
+
+                    {/* Attendance Table */}
+                    <div className="rounded-xl border border-white/10 overflow-hidden bg-black/40 font-mono text-xs">
+                      <table className="w-full text-left">
+                        <thead className="bg-white/5 border-b border-white/10 text-[11px] text-slate-400">
+                          <tr>
+                            <th className="p-2.5">Day & Date</th>
+                            <th className="p-2.5">Course / Subject</th>
+                            <th className="p-2.5 hidden sm:table-cell">Time Slot</th>
+                            <th className="p-2.5 text-right">Interactive Status</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-white/5">
+                          {eduAttendance.map((row) => (
+                            <tr key={row.id} className="hover:bg-white/5 transition-colors">
+                              <td className="p-2.5 font-bold text-white">
+                                <div>{row.day}</div>
+                                <div className="text-[10px] text-slate-500">{row.date}</div>
+                              </td>
+                              <td className="p-2.5 text-slate-300">{row.subject}</td>
+                              <td className="p-2.5 text-slate-400 hidden sm:table-cell">{row.time}</td>
+                              <td className="p-2.5 text-right">
+                                <button
+                                  type="button"
+                                  onClick={() => toggleAttendance(row.id)}
+                                  className={`px-3 py-1 rounded-md text-[11px] font-bold border transition-all ${
+                                    row.present
+                                      ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/20'
+                                      : 'bg-rose-500/10 text-rose-400 border-rose-500/30 hover:bg-rose-500/20'
+                                  }`}
+                                >
+                                  {row.present ? '✓ PRESENT' : '✗ ABSENT'}
+                                </button>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                )}
+
+                {/* TAB 3: RESULTS */}
+                {eduTab === 'results' && (
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h5 className="text-xs font-bold font-mono text-white">Semester Academic Performance Scorecard</h5>
+                        <p className="text-[11px] text-slate-400">Automatic grade calculation, credit-weighted GPA, and pass status.</p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => triggerEduToast(`Recalculated GPA: ${calculateOverallGPA()} (100% Pass Rate)`)}
+                        className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-blue-300 border border-blue-500/30 font-mono text-xs font-bold transition-colors flex items-center gap-1.5"
+                      >
+                        <RefreshCw className="w-3.5 h-3.5" />
+                        <span>Recalculate GPA</span>
+                      </button>
+                    </div>
+
+                    <div className="rounded-xl border border-white/10 overflow-hidden bg-black/40 font-mono text-xs">
+                      <table className="w-full text-left">
+                        <thead className="bg-white/5 border-b border-white/10 text-[11px] text-slate-400">
+                          <tr>
+                            <th className="p-2.5">Code</th>
+                            <th className="p-2.5">Course Name</th>
+                            <th className="p-2.5 text-center">Internal (30)</th>
+                            <th className="p-2.5 text-center">External (70)</th>
+                            <th className="p-2.5 text-center">Total (100)</th>
+                            <th className="p-2.5 text-right">Grade / Status</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-white/5">
+                          {eduResults.map((r, i) => {
+                            const total = r.internal + r.external;
+                            const grade = total >= 90 ? 'O' : total >= 80 ? 'A+' : total >= 70 ? 'A' : 'B+';
+                            return (
+                              <tr key={i} className="hover:bg-white/5 transition-colors">
+                                <td className="p-2.5 text-blue-400 font-bold">{r.code}</td>
+                                <td className="p-2.5 text-white">{r.subject}</td>
+                                <td className="p-2.5 text-center text-slate-300">{r.internal}</td>
+                                <td className="p-2.5 text-center text-slate-300">{r.external}</td>
+                                <td className="p-2.5 text-center font-bold text-emerald-400">{total}</td>
+                                <td className="p-2.5 text-right">
+                                  <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold mr-1.5">
+                                    {grade}
+                                  </span>
+                                  <span className="text-[10px] text-emerald-400 font-bold">PASS</span>
+                                </td>
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                )}
+
+                {/* TAB 4: TIMETABLE */}
+                {eduTab === 'timetable' && (
+                  <div className="space-y-3">
+                    <h5 className="text-xs font-bold font-mono text-white">Semester Weekly Lecture Grid</h5>
+                    <div className="grid grid-cols-1 sm:grid-cols-5 gap-2.5 font-mono text-xs">
+                      {[
+                        { day: 'Monday', time: '09:00 - 10:30', room: 'Lab 03', course: 'Data Structures', prof: 'Prof. Sharma' },
+                        { day: 'Tuesday', time: '11:00 - 12:30', room: 'Hall 201', course: 'Web Tech UI/UX', prof: 'Dr. Mehta' },
+                        { day: 'Wednesday', time: '01:30 - 03:00', room: 'Cyber Lab', course: 'Network Security', prof: 'Prof. Rao' },
+                        { day: 'Thursday', time: '10:00 - 11:30', room: 'Hall 104', course: 'Discrete Math', prof: 'Dr. Patel' },
+                        { day: 'Friday', time: '02:00 - 04:00', room: 'Cloud Hub', course: 'DevOps & Cloud', prof: 'Prof. Sharma' },
+                      ].map((t, idx) => (
+                        <div key={idx} className="p-3 rounded-xl bg-black/40 border border-white/10 space-y-2 flex flex-col justify-between">
+                          <div className="space-y-1">
+                            <div className="text-[11px] font-bold text-blue-400 uppercase">{t.day}</div>
+                            <div className="text-[10px] text-slate-400">{t.time}</div>
+                            <div className="text-xs font-bold text-white pt-1">{t.course}</div>
+                          </div>
+                          <div className="pt-2 border-t border-white/5 text-[10px] text-slate-400 flex justify-between">
+                            <span>{t.room}</span>
+                            <span className="text-slate-300">{t.prof}</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* TAB 5: NOTICES */}
+                {eduTab === 'notices' && (
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <h5 className="text-xs font-bold font-mono text-white">Campus Notice Board & Announcements</h5>
+                      <span className="text-[10px] font-mono text-slate-400">{eduNotices.length} Published Notices</span>
+                    </div>
+
+                    <div className="space-y-2">
+                      {eduNotices.map((n) => (
+                        <div key={n.id} className="p-3.5 rounded-xl bg-black/40 border border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+                          <div className="space-y-1">
+                            <div className="flex items-center gap-2">
+                              <span className="px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/30 text-[10px] font-bold">
+                                {n.tag}
+                              </span>
+                              <span className="text-white font-bold">{n.title}</span>
+                            </div>
+                            <div className="text-[10px] text-slate-400">
+                              Issued by {n.author} • {n.date}
+                            </div>
+                          </div>
+                          <span className="px-2 py-0.5 rounded bg-white/5 text-slate-300 text-[10px] border border-white/10">
+                            {n.priority}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* TAB 6: TEACHER PANEL */}
+                {eduTab === 'teacherPanel' && (
+                  <div className="space-y-4">
+                    <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-500/30 text-xs font-mono text-blue-300">
+                      👨‍🏫 <strong>Teacher Management Console:</strong> Submit frontend demonstration forms to enroll students, register exam marks, or publish campus notices directly into session state.
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      {/* Form 1: Add Notice */}
+                      <form onSubmit={handleAddNotice} className="p-4 rounded-xl bg-black/50 border border-white/10 space-y-3 font-mono text-xs">
+                        <div className="font-bold text-white flex items-center gap-1.5">
+                          <Bell className="w-3.5 h-3.5 text-blue-400" />
+                          <span>Publish Campus Notice (UI State)</span>
+                        </div>
+                        <input
+                          type="text"
+                          value={newNoticeTitle}
+                          onChange={(e) => setNewNoticeTitle(e.target.value)}
+                          placeholder="Notice title (e.g. Lab assignment deadline)..."
+                          className="w-full px-3 py-2 rounded-lg bg-black border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-blue-400"
+                        />
+                        <div className="flex gap-2">
+                          <select
+                            value={newNoticeTag}
+                            onChange={(e) => setNewNoticeTag(e.target.value)}
+                            className="flex-1 px-3 py-2 rounded-lg bg-black border border-white/10 text-white text-xs focus:outline-none focus:border-blue-400"
+                          >
+                            <option value="Academic">Academic</option>
+                            <option value="Events">Events</option>
+                            <option value="General">General</option>
+                          </select>
+                          <button
+                            type="submit"
+                            className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition-colors"
+                          >
+                            Publish
+                          </button>
+                        </div>
+                      </form>
+
+                      {/* Form 2: Quick Student Enrollment */}
+                      <form onSubmit={handleAddStudent} className="p-4 rounded-xl bg-black/50 border border-white/10 space-y-3 font-mono text-xs">
+                        <div className="font-bold text-white flex items-center gap-1.5">
+                          <UserCheck className="w-3.5 h-3.5 text-blue-400" />
+                          <span>Enroll Student in Course (UI State)</span>
+                        </div>
+                        <input
+                          type="text"
+                          value={newStudentName}
+                          onChange={(e) => setNewStudentName(e.target.value)}
+                          placeholder="Student full name..."
+                          className="w-full px-3 py-2 rounded-lg bg-black border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-blue-400"
+                        />
+                        <button
+                          type="submit"
+                          className="w-full py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition-colors"
+                        >
+                          Add Student to Roster
+                        </button>
+                      </form>
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="p-6 rounded-2xl bg-[#181b22] border border-emerald-500/40 space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2 text-sm font-bold font-heading text-white">
+                    <Heart className="w-4 h-4 text-emerald-400" />
+                    <span>Wedding Platform — Interactive RSVP Simulator</span>
+                  </div>
+                  <span className="text-xs font-mono text-emerald-400">STATUS: LIVE DEMO</span>
+                </div>
+
+                {rsvpSubmitted ? (
+                  <div className="p-4 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-mono">
+                    🎉 RSVP Recorded! Thank you, {guestName}. You're confirmed for the grand wedding celebration!
+                  </div>
+                ) : (
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      if (guestName.trim()) setRsvpSubmitted(true);
+                    }}
+                    className="grid grid-cols-1 sm:grid-cols-3 gap-3"
+                  >
+                    <input
+                      type="text"
+                      placeholder="Your Full Name..."
+                      value={guestName}
+                      onChange={(e) => setGuestName(e.target.value)}
+                      className="px-4 py-2.5 rounded-xl bg-black/50 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400 font-mono"
+                    />
+                    <select
+                      value={attending ? 'yes' : 'no'}
+                      onChange={(e) => setAttending(e.target.value === 'yes')}
+                      className="px-4 py-2.5 rounded-xl bg-black/50 border border-white/10 text-xs text-white focus:outline-none focus:border-emerald-400 font-mono"
+                    >
+                      <option value="yes">Joyfully Attending 🎉</option>
+                      <option value="no">Regretfully Decline 💌</option>
+                    </select>
+                    <button
+                      type="submit"
+                      className="px-4 py-2.5 rounded-xl bg-emerald-500 text-black font-bold font-mono text-xs hover:bg-emerald-400 transition-colors"
+                    >
+                      Submit RSVP Test
+                    </button>
+                  </form>
+                )}
+              </div>
+            )}
+
+          </div>
+
+          {/* Footer Bar */}
+          <div className="p-5 bg-[#181b22] border-t border-white/10 flex items-center justify-between">
+            {project.id === 'shadow-ai' || project.demoType === 'shadow' ? (
+              <a
+                href="https://shadow-ai-landing-page.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-xs font-mono text-cyan-400 hover:text-cyan-300 transition-colors font-bold px-3.5 py-2 rounded-xl bg-cyan-500/10 border border-cyan-500/30 hover:border-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.2)]"
+              >
+                <ExternalLink className="w-4 h-4" />
+                <span>Visit Shadow AI Landing Page (vercel.app)</span>
+              </a>
+            ) : (
+              <div />
+            )}
+
+            <button
+              onClick={onClose}
+              className="px-6 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase font-heading transition-colors"
+            >
+              Close Preview
+            </button>
+          </div>
+        </motion.div>
+      </div>
+    </AnimatePresence>
+  );
+};

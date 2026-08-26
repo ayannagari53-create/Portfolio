@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #0b0c10;
+    --bg-secondary: #12141a;
+    --bg-card: #181b22;
+    --bg-glass: rgba(24, 27, 34, 0.75);
+    --border-color: rgba(255, 255, 255, 0.1);
+    --text-primary: #f0f2f5;
+    --text-muted: #94a3b8;
+    --accent: #D4FF00;
+    --accent-glow: rgba(212, 255, 0, 0.35);
+  }
+
+  .light {
+    --bg-primary: #f4f6f8;
+    --bg-secondary: #ffffff;
+    --bg-card: #eef2f6;
+    --bg-glass: rgba(255, 255, 255, 0.85);
+    --border-color: rgba(0, 0, 0, 0.12);
+    --text-primary: #0f172a;
+    --text-muted: #475569;
+    --accent: #86b300;
+    --accent-glow: rgba(134, 179, 0, 0.35);
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, .font-heading {
+    font-family: 'Syne', sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 255, 0, 0.3);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D4FF00;
+}
+
+/* Utility Animations & Visual Effects */
+.bg-grid-pattern {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+.light .bg-grid-pattern {
+  background-image: 
+    linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+}
+
+.glow-accent {
+  box-shadow: 0 0 25px -5px var(--accent-glow);
+}
+
+.glow-accent-lg {
+  box-shadow: 0 0 50px -10px var(--accent-glow);
+}
+
+.border-accent-glow {
+  border-color: #D4FF00;
+  box-shadow: 0 0 15px rgba(212, 255, 0, 0.25);
+}
+
+/* Glassmorphism */
+.glass-panel {
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+}
+
+/* Custom Cursor Hide on Touch */
+@media (hover: none) or (pointer: coarse) {
+  .custom-cursor {
+    display: none !important;
+  }
+}
+

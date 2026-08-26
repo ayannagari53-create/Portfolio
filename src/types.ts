@@ -1,0 +1,55 @@
+export interface Project {
+  id: string;
+  title: string;
+  subtitle: string;
+  category: 'ai' | 'web' | 'software';
+  overview: string;
+  highlights: string[];
+  techStack: string[];
+  image: string;
+  githubUrl?: string;
+  liveUrl?: string;
+  featured?: boolean;
+  demoType: 'kairo' | 'wedding' | 'growgen' | 'shadow' | 'cybershield' | 'hackverse' | 'edutrack' | 'general';
+}
+
+export interface ServiceItem {
+  id: string;
+  title: string;
+  icon: string;
+  description: string;
+  features: string[];
+  codeSnippet?: string;
+  badge: string;
+}
+
+export interface TimelineItem {
+  year: string;
+  title: string;
+  description: string;
+  tags: string[];
+  isCurrent?: boolean;
+}
+
+export interface TechItem {
+  name: string;
+  category: 'Languages' | 'Web & Frameworks' | 'AI & APIs' | 'Databases & Tools';
+  icon: string;
+  level: number; // 1-100
+  tag: string;
+}
+
+export interface ChatMessage {
+  id: string;
+  sender: 'user' | 'kairo';
+  text: string;
+  timestamp: string;
+  isOffline?: boolean;
+}
+
+export interface ContactFormData {
+  name: string;
+  email: string;
+  serviceType: string;
+  message: string;
+}
