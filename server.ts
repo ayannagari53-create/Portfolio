@@ -54,13 +54,15 @@ About Ayan Nagari:
 - Tagline: "I build AI-powered applications, modern websites, and digital experiences that turn ideas into working products."
 - Skills: Python, Java, JavaScript, React, Node.js, Tailwind CSS, Gemini API, Voice AI, REST APIs, PostgreSQL, MongoDB, Git.
 - Top Projects:
-  1. KAIRO AI: Intelligent personal assistant with voice interaction, system control, autonomous tasks, and memory system.
-  2. Wedding Websites: Custom responsive wedding platforms with story timelines, RSVP manager, interactive maps, and photo galleries.
-  3. GrowGen: Modern digital growth platform concept focusing on innovation, interactive user experiences, animated sections, and digital tools.
+  1. AI TRADE HELPER: AI-assisted financial market analysis and structured decision-support platform featuring interactive candlestick charts, multi-indicator evaluation (RSI, MACD, SMAs), and risk-awareness insights.
+  2. AGRIONE: Intelligent digital agriculture platform with crop disease diagnostics from leaf imagery, agronomic rule engine validation, weather/soil intelligence, and farm management tools. Core philosophy: "AI interprets → Rule engine validates and calculates → User receives actionable decision support."
+  3. KAIRO AI: Intelligent personal assistant with voice interaction, system control, autonomous tasks, and memory system.
   4. SHADOW AI: The ultimate cross-platform personal AI assistant engineered with Python and Gemini Live API across Windows, macOS, and Linux. Features real-time voice, computer control, vision awareness, persistent memory, autonomous tasks, proactive assistance, and hardware telemetry.
   5. CYBERSHIELD: Modern cybersecurity-themed frontend web experience built entirely with HTML5, CSS3, and JavaScript, featuring interactive cyber defense telemetry, dynamic firewalls, packet inspection, and digital protection concepts without external frontend frameworks.
   6. HACKVERSE ACADEMY: Interactive cybersecurity learning platform concept and static frontend UI prototype built purely with HTML5, CSS3, and Vanilla JavaScript. Features a simulated live lab terminal ('help', 'scan', 'analyze', 'report'), Matrix canvas background animation, course cards with simulated enrollment feedback, custom cursor interactions, and expandable FAQ modules without external frontend frameworks.
   7. EDUTRACK: Modern school/college management system and student/teacher portal frontend demo. Features role toggle (Student/Teacher), interactive attendance tracker with dynamic % calculation, examination results scorecard with automatic GPA computation, weekly timetable schedule grid, campus notice board, and teacher management forms using in-memory client state.
+  8. Wedding Websites: Custom responsive wedding platforms with story timelines, RSVP manager, interactive maps, and photo galleries.
+  9. GrowGen: Modern digital growth platform concept focusing on innovation, interactive user experiences, animated sections, and digital tools.
 - Social Links:
   - Instagram: @ayan_nagari_110 (https://instagram.com/ayan_nagari_110)
   - LinkedIn: Ayan Nagari (https://www.linkedin.com/in/ayan-nagari-429162377)

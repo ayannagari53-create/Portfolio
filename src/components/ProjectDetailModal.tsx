@@ -42,7 +42,18 @@ import {
   Check,
   AlertCircle,
   School,
-  Clock
+  Clock,
+  LineChart,
+  Sprout,
+  Github,
+  TrendingDown,
+  DollarSign,
+  Droplets,
+  Sun,
+  Wind,
+  AlertTriangle,
+  Globe2,
+  Layers
 } from 'lucide-react';
 import { Project } from '../types';
 
@@ -61,6 +72,21 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
   const [shadowLog, setShadowLog] = useState<string>(
     "🌅 Morning Briefing: Good morning Ayan! Systems optimal. 3 priority tasks pending in project 'Shadow AI'. Temperature: 26°C. Current memory context loaded from previous session."
   );
+
+  // AI Trade Helper Interactive State
+  const [tradeTicker, setTradeTicker] = useState<'BTC/USD' | 'ETH/USD' | 'SPY' | 'NVDA'>('BTC/USD');
+  const [tradeTimeframe, setTradeTimeframe] = useState<'1H' | '4H' | '1D' | '1W'>('1D');
+  const [showRsi, setShowRsi] = useState(true);
+  const [showMacd, setShowMacd] = useState(true);
+  const [showEma, setShowEma] = useState(true);
+  const [tradeAnalysisToast, setTradeAnalysisToast] = useState<string | null>(null);
+
+  // AgriOne Interactive State
+  const [agriTab, setAgriTab] = useState<'disease' | 'weatherSoil' | 'multilingual' | 'roadmap'>('disease');
+  const [selectedCropSample, setSelectedCropSample] = useState<'tomato' | 'wheat' | 'maize' | 'healthy'>('tomato');
+  const [agriLang, setAgriLang] = useState<'en' | 'hi' | 'pa' | 'te'>('en');
+  const [isScanningCrop, setIsScanningCrop] = useState(false);
+  const [agriToast, setAgriToast] = useState<string | null>(null);
 
   // CyberShield Interactive Simulator State
   const [cyberAction, setCyberAction] = useState<string>('scan');
@@ -318,8 +344,663 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
               </div>
             </div>
 
+            {/* Deep Architectural & Engineering Details */}
+            {project.problemStatement && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                <div className="p-4 rounded-2xl bg-black/40 border border-white/10 space-y-2">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold text-amber-400 uppercase tracking-wider">
+                    <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />
+                    <span>Problem Statement</span>
+                  </div>
+                  <p className="text-xs text-slate-300 font-sans leading-relaxed">
+                    {project.problemStatement}
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-2xl bg-black/40 border border-white/10 space-y-2">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>Proposed Solution</span>
+                  </div>
+                  <p className="text-xs text-slate-300 font-sans leading-relaxed">
+                    {project.proposedSolution}
+                  </p>
+                </div>
+
+                {project.roleAndContributions && (
+                  <div className="p-4 rounded-2xl bg-black/40 border border-white/10 space-y-2">
+                    <div className="flex items-center gap-2 text-xs font-mono font-bold text-cyan-400 uppercase tracking-wider">
+                      <Code className="w-3.5 h-3.5 text-cyan-400" />
+                      <span>My Role & Contributions</span>
+                    </div>
+                    <p className="text-xs text-slate-300 font-sans leading-relaxed">
+                      {project.roleAndContributions}
+                    </p>
+                  </div>
+                )}
+
+                {project.challengesAndImplementation && (
+                  <div className="p-4 rounded-2xl bg-black/40 border border-white/10 space-y-2">
+                    <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#D4FF00] uppercase tracking-wider">
+                      <Cpu className="w-3.5 h-3.5 text-[#D4FF00]" />
+                      <span>Challenges & Implementation</span>
+                    </div>
+                    <p className="text-xs text-slate-300 font-sans leading-relaxed">
+                      {project.challengesAndImplementation}
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
+
             {/* Interactive Demo Simulator Section */}
-            {project.demoType === 'shadow' ? (
+            {project.demoType === 'ai-trade-helper' ? (
+              <div className="p-6 rounded-2xl bg-[#0b1015] border border-cyan-500/40 space-y-5 shadow-[0_0_35px_rgba(6,182,212,0.15)] relative overflow-hidden">
+                {/* Simulator Header */}
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+                  <div className="flex items-center gap-2.5 text-sm font-bold font-heading text-white">
+                    <div className="p-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">
+                      <LineChart className="w-4 h-4" />
+                    </div>
+                    <span>AI TRADE HELPER — Market Decision Support & Indicator Engine</span>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <span className="flex h-2 w-2 relative">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
+                    </span>
+                    <span className="text-[11px] font-mono font-bold text-cyan-400">
+                      DECISION SUPPORT ENGINE: ACTIVE
+                    </span>
+                  </div>
+                </div>
+
+                {/* Ticker & Timeframe Toolbar */}
+                <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
+                  {/* Tickers */}
+                  <div className="flex items-center gap-1.5 bg-black/50 p-1 rounded-xl border border-white/10">
+                    {[
+                      { ticker: 'BTC/USD', price: '$69,875.40', change: '+3.12%', isUp: true },
+                      { ticker: 'ETH/USD', price: '$3,542.80', change: '+2.45%', isUp: true },
+                      { ticker: 'SPY', price: '$558.12', change: '+0.65%', isUp: true },
+                      { ticker: 'NVDA', price: '$128.45', change: '+4.10%', isUp: true },
+                    ].map((item) => (
+                      <button
+                        key={item.ticker}
+                        type="button"
+                        onClick={() => setTradeTicker(item.ticker as any)}
+                        className={`px-3 py-1.5 rounded-lg font-bold transition-all flex items-center gap-2 ${
+                          tradeTicker === item.ticker
+                            ? 'bg-cyan-500 text-black shadow-md'
+                            : 'text-slate-300 hover:text-white hover:bg-white/5'
+                        }`}
+                      >
+                        <span>{item.ticker}</span>
+                        <span className={`text-[10px] ${tradeTicker === item.ticker ? 'text-black' : 'text-emerald-400'}`}>
+                          {item.change}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+
+                  {/* Timeframes & Indicators */}
+                  <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-1 bg-black/50 p-1 rounded-xl border border-white/10 text-[11px]">
+                      {(['1H', '4H', '1D', '1W'] as const).map((tf) => (
+                        <button
+                          key={tf}
+                          type="button"
+                          onClick={() => setTradeTimeframe(tf)}
+                          className={`px-2.5 py-1 rounded-md font-bold transition-colors ${
+                            tradeTimeframe === tf ? 'bg-white/20 text-white' : 'text-slate-400 hover:text-white'
+                          }`}
+                        >
+                          {tf}
+                        </button>
+                      ))}
+                    </div>
+
+                    {/* Indicator Toggles */}
+                    <button
+                      type="button"
+                      onClick={() => setShowRsi(!showRsi)}
+                      className={`px-2.5 py-1 rounded-lg border text-[11px] font-bold transition-colors ${
+                        showRsi ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40' : 'bg-black/40 text-slate-500 border-white/10'
+                      }`}
+                    >
+                      RSI (14)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setShowMacd(!showMacd)}
+                      className={`px-2.5 py-1 rounded-lg border text-[11px] font-bold transition-colors ${
+                        showMacd ? 'bg-purple-500/20 text-purple-300 border-purple-500/40' : 'bg-black/40 text-slate-500 border-white/10'
+                      }`}
+                    >
+                      MACD
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setShowEma(!showEma)}
+                      className={`px-2.5 py-1 rounded-lg border text-[11px] font-bold transition-colors ${
+                        showEma ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : 'bg-black/40 text-slate-500 border-white/10'
+                      }`}
+                    >
+                      20 EMA / 50 SMA
+                    </button>
+                  </div>
+                </div>
+
+                {/* Interactive Chart Canvas Simulation */}
+                <div className="p-4 rounded-xl bg-black/80 border border-cyan-500/20 space-y-3 font-mono">
+                  <div className="flex items-center justify-between text-[11px] text-slate-400 border-b border-white/10 pb-2">
+                    <div className="flex items-center gap-2">
+                      <span className="text-white font-bold">{tradeTicker}</span>
+                      <span className="text-slate-500">• {tradeTimeframe} Candles</span>
+                      <span className="text-emerald-400 font-bold">● High: $70,450.00</span>
+                      <span className="text-rose-400 font-bold">● Low: $68,120.00</span>
+                    </div>
+                    <span className="text-xs text-cyan-400 font-bold">Volume: $2.45B 24H</span>
+                  </div>
+
+                  {/* SVG Candlestick Simulation Canvas */}
+                  <div className="relative w-full h-52 bg-[#080b0f] rounded-lg p-2 overflow-hidden border border-white/5">
+                    {/* Grid Lines */}
+                    <div className="absolute inset-0 grid grid-rows-4 grid-cols-6 pointer-events-none opacity-10">
+                      {Array.from({ length: 24 }).map((_, i) => (
+                        <div key={i} className="border-r border-b border-cyan-300" />
+                      ))}
+                    </div>
+
+                    <svg className="w-full h-full" viewBox="0 0 600 180" preserveAspectRatio="none">
+                      {/* 50 SMA Line */}
+                      {showEma && (
+                        <>
+                          <path
+                            d="M 20 140 Q 150 130, 300 115 T 580 85"
+                            fill="none"
+                            stroke="#3b82f6"
+                            strokeWidth="1.5"
+                            strokeDasharray="4 2"
+                            opacity="0.8"
+                          />
+                          {/* 20 EMA Line */}
+                          <path
+                            d="M 20 120 Q 150 110, 300 90 T 580 65"
+                            fill="none"
+                            stroke="#D4FF00"
+                            strokeWidth="2"
+                            opacity="0.9"
+                          />
+                        </>
+                      )}
+
+                      {/* Candlesticks (Simulated Series) */}
+                      {[
+                        { x: 30, o: 130, c: 115, h: 105, l: 140, up: true },
+                        { x: 65, o: 115, c: 122, h: 110, l: 128, up: false },
+                        { x: 100, o: 122, c: 108, h: 102, l: 125, up: true },
+                        { x: 135, o: 108, c: 98, h: 90, l: 115, up: true },
+                        { x: 170, o: 98, c: 104, h: 95, l: 110, up: false },
+                        { x: 205, o: 104, c: 88, h: 82, l: 108, up: true },
+                        { x: 240, o: 88, c: 92, h: 84, l: 96, up: false },
+                        { x: 275, o: 92, c: 78, h: 72, l: 98, up: true },
+                        { x: 310, o: 78, c: 84, h: 75, l: 90, up: false },
+                        { x: 345, o: 84, c: 68, h: 62, l: 88, up: true },
+                        { x: 380, o: 68, c: 60, h: 54, l: 74, up: true },
+                        { x: 415, o: 60, c: 65, h: 56, l: 72, up: false },
+                        { x: 450, o: 65, c: 50, h: 44, l: 70, up: true },
+                        { x: 485, o: 50, c: 56, h: 46, l: 62, up: false },
+                        { x: 520, o: 56, c: 42, h: 36, l: 60, up: true },
+                        { x: 555, o: 42, c: 38, h: 32, l: 48, up: true },
+                      ].map((candle, idx) => {
+                        const isGreen = candle.up;
+                        const color = isGreen ? '#10b981' : '#f43f5e';
+                        const top = Math.min(candle.o, candle.c);
+                        const height = Math.max(Math.abs(candle.c - candle.o), 4);
+                        return (
+                          <g key={idx}>
+                            {/* Wick */}
+                            <line
+                              x1={candle.x + 8}
+                              y1={candle.h}
+                              x2={candle.x + 8}
+                              y2={candle.l}
+                              stroke={color}
+                              strokeWidth="1.5"
+                            />
+                            {/* Body */}
+                            <rect
+                              x={candle.x}
+                              y={top}
+                              width={16}
+                              height={height}
+                              fill={color}
+                              rx={1.5}
+                              opacity="0.9"
+                            />
+                            {/* Volume bar at bottom */}
+                            <rect
+                              x={candle.x + 2}
+                              y={170 - (180 - candle.l) * 0.25}
+                              width={12}
+                              height={(180 - candle.l) * 0.25}
+                              fill={color}
+                              opacity="0.35"
+                            />
+                          </g>
+                        );
+                      })}
+                    </svg>
+
+                    {/* Chart Legend Overlay */}
+                    <div className="absolute top-2 right-2 flex items-center gap-3 bg-black/75 px-3 py-1 rounded-md border border-white/10 text-[10px]">
+                      {showEma && (
+                        <>
+                          <span className="flex items-center gap-1 text-[#D4FF00]">
+                            <span className="w-2.5 h-0.5 bg-[#D4FF00]" /> 20 EMA
+                          </span>
+                          <span className="flex items-center gap-1 text-blue-400">
+                            <span className="w-2.5 h-0.5 bg-blue-400" /> 50 SMA
+                          </span>
+                        </>
+                      )}
+                      <span className="text-emerald-400 font-bold">Trend: Bullish</span>
+                    </div>
+                  </div>
+
+                  {/* Sub-Panels: RSI & MACD */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                    {showRsi && (
+                      <div className="p-2.5 rounded-lg bg-black/60 border border-white/5 space-y-1">
+                        <div className="flex justify-between text-[10px]">
+                          <span className="text-slate-400">RSI (14 Period):</span>
+                          <span className="text-cyan-400 font-bold">68.5 (Approaching Resistance Zone 70.0)</span>
+                        </div>
+                        <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                          <div className="h-full bg-cyan-400" style={{ width: '68.5%' }} />
+                        </div>
+                      </div>
+                    )}
+                    {showMacd && (
+                      <div className="p-2.5 rounded-lg bg-black/60 border border-white/5 space-y-1">
+                        <div className="flex justify-between text-[10px]">
+                          <span className="text-slate-400">MACD Histogram (12, 26, 9):</span>
+                          <span className="text-emerald-400 font-bold">+124.50 (Expanding Momentum)</span>
+                        </div>
+                        <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                          <div className="h-full bg-emerald-400" style={{ width: '75%' }} />
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* AI Market Decision Support Summary */}
+                <div className="p-4 rounded-xl bg-gradient-to-r from-cyan-950/40 via-black to-emerald-950/30 border border-cyan-500/30 space-y-3 font-mono text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2">
+                    <div className="flex items-center gap-2">
+                      <Sparkles className="w-4 h-4 text-cyan-400" />
+                      <span className="font-bold text-white uppercase">AI Structured Decision Support Brief</span>
+                    </div>
+                    <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold">
+                      CONFIDENCE: 91.4% (Multi-Indicator Alignment)
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-[11px]">
+                    <div className="p-2.5 rounded-lg bg-black/60 border border-white/5 space-y-1">
+                      <span className="text-slate-400 block text-[10px]">Synthesis Signal</span>
+                      <span className="text-emerald-400 font-bold text-xs flex items-center gap-1">
+                        <TrendingUp className="w-3.5 h-3.5" /> Bullish Accumulation
+                      </span>
+                    </div>
+
+                    <div className="p-2.5 rounded-lg bg-black/60 border border-white/5 space-y-1">
+                      <span className="text-slate-400 block text-[10px]">Key Support & Resistance</span>
+                      <span className="text-white font-bold text-[11px]">
+                        Supp: $68,200 | Res: $71,500
+                      </span>
+                    </div>
+
+                    <div className="p-2.5 rounded-lg bg-black/60 border border-white/5 space-y-1">
+                      <span className="text-slate-400 block text-[10px]">Volatility & Risk Meter</span>
+                      <span className="text-amber-400 font-bold text-xs">
+                        Moderate (ATR $1,420)
+                      </span>
+                    </div>
+                  </div>
+
+                  <p className="text-[11px] text-slate-300 font-sans leading-relaxed pt-1">
+                    <strong>Analytical Takeaway:</strong> Sustained price action above the 20-period EMA combined with positive MACD divergence indicates institutional accumulation. RSI is nearing 68.5, signaling potential short-term consolidation before testing the $71,500 resistance band.
+                  </p>
+
+                  <div className="p-2 rounded-lg bg-black/60 border border-amber-500/30 flex items-center gap-2 text-[10px] text-amber-300 font-mono">
+                    <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                    <span><strong>Risk Notice:</strong> Decision-support analytics are intended for educational and structured informational use only. No automated trade execution or guaranteed profit claims are made.</span>
+                  </div>
+                </div>
+              </div>
+            ) : project.demoType === 'agrione' ? (
+              <div className="p-6 rounded-2xl bg-[#09140e] border border-emerald-500/40 space-y-5 shadow-[0_0_35px_rgba(16,185,129,0.15)] relative overflow-hidden">
+                {/* Simulator Header */}
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+                  <div className="flex items-center gap-2.5 text-sm font-bold font-heading text-white">
+                    <div className="p-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
+                      <Sprout className="w-4 h-4" />
+                    </div>
+                    <span>AGRIONE — Intelligent Digital Agriculture Platform</span>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-mono px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold">
+                      HYBRID AGRI-AI ENGINE: VERIFIED
+                    </span>
+                  </div>
+                </div>
+
+                {/* Sub-Navigation Tabs */}
+                <div className="flex flex-wrap items-center gap-1.5 border-b border-white/10 pb-2 text-xs font-mono">
+                  {[
+                    { key: 'disease', label: '1. Crop Disease Scanner', icon: Eye },
+                    { key: 'weatherSoil', label: '2. Soil & Weather Telemetry', icon: Droplets },
+                    { key: 'multilingual', label: '3. Multilingual Advisory', icon: Globe2 },
+                    { key: 'roadmap', label: '4. Working vs Planned', icon: Layers },
+                  ].map((tab) => {
+                    const Icon = tab.icon;
+                    const isActive = agriTab === tab.key;
+                    return (
+                      <button
+                        key={tab.key}
+                        type="button"
+                        onClick={() => setAgriTab(tab.key as any)}
+                        className={`px-3 py-1.5 rounded-lg border font-bold flex items-center gap-1.5 transition-all ${
+                          isActive
+                            ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50 shadow-[0_0_15px_rgba(16,185,129,0.2)]'
+                            : 'bg-white/5 text-slate-400 border-white/5 hover:bg-white/10 hover:text-white'
+                        }`}
+                      >
+                        <Icon className="w-3.5 h-3.5" />
+                        <span>{tab.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Core Philosophy Banner */}
+                <div className="p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-xs font-mono text-emerald-300 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <span><strong>Core Philosophy:</strong> AI interprets → Rule engine validates and calculates → User receives actionable decision support.</span>
+                  </div>
+                  <span className="text-[10px] text-slate-400 hidden sm:inline font-bold">NO UNVALIDATED AI DIAGNOSIS</span>
+                </div>
+
+                {/* TAB 1: CROP DISEASE SCANNER */}
+                {agriTab === 'disease' && (
+                  <div className="space-y-4 font-mono text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-[11px] text-slate-300 font-bold uppercase tracking-wider">
+                        Select a Crop Sample to Simulate Image Analysis:
+                      </span>
+                      <span className="text-[10px] text-slate-500">COMPUTER VISION + RULE CHECK</span>
+                    </div>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                      {[
+                        { id: 'tomato', name: 'Tomato Leaf', blight: 'Early Blight (Alternaria solani)', emoji: '🍅' },
+                        { id: 'wheat', name: 'Wheat Crop', blight: 'Stripe Rust (Puccinia striiformis)', emoji: '🌾' },
+                        { id: 'maize', name: 'Maize Plant', blight: 'Northern Leaf Blight', emoji: '🌽' },
+                        { id: 'healthy', name: 'Healthy Wheat', blight: 'No Pathogen Detected', emoji: '🌿' },
+                      ].map((sample) => (
+                        <button
+                          key={sample.id}
+                          type="button"
+                          onClick={() => {
+                            setSelectedCropSample(sample.id as any);
+                            setIsScanningCrop(true);
+                            setTimeout(() => setIsScanningCrop(false), 500);
+                          }}
+                          className={`p-3 rounded-xl border text-left transition-all space-y-1 ${
+                            selectedCropSample === sample.id
+                              ? 'bg-emerald-500/20 border-emerald-400 text-white shadow-[0_0_15px_rgba(16,185,129,0.3)]'
+                              : 'bg-black/50 border-white/10 text-slate-400 hover:bg-white/5 hover:text-white'
+                          }`}
+                        >
+                          <div className="text-xl">{sample.emoji}</div>
+                          <div className="font-bold text-white text-xs">{sample.name}</div>
+                          <div className="text-[10px] text-slate-400 truncate">{sample.blight}</div>
+                        </button>
+                      ))}
+                    </div>
+
+                    {/* Diagnostic Analysis Result Card */}
+                    <div className="p-4 rounded-xl bg-black/80 border border-emerald-500/30 space-y-3">
+                      <div className="flex items-center justify-between text-[11px] text-slate-400 border-b border-white/10 pb-2">
+                        <span className="flex items-center gap-1.5 text-emerald-400 font-bold">
+                          <Eye className="w-3.5 h-3.5" />
+                          <span>AGRIONE CROP SCANNER // DIAGNOSTIC REPORT</span>
+                        </span>
+                        <span className="text-emerald-400">
+                          {isScanningCrop ? 'ANALYZING TISSUE...' : 'STATUS: DIAGNOSIS CONFIRMED'}
+                        </span>
+                      </div>
+
+                      {isScanningCrop ? (
+                        <div className="py-6 text-center space-y-2">
+                          <RefreshCw className="w-6 h-6 text-emerald-400 animate-spin mx-auto" />
+                          <p className="text-slate-400 text-xs">Simulating neural feature extraction & agronomic rule check...</p>
+                        </div>
+                      ) : (
+                        <div className="space-y-3">
+                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-[11px]">
+                            <div className="p-2.5 rounded-lg bg-white/5 border border-white/10 space-y-1">
+                              <span className="text-slate-400 block text-[10px]">Detected Condition</span>
+                              <span className="text-white font-bold text-xs">
+                                {selectedCropSample === 'tomato'
+                                  ? 'Alternaria solani (Early Blight)'
+                                  : selectedCropSample === 'wheat'
+                                  ? 'Puccinia striiformis (Stripe Rust)'
+                                  : selectedCropSample === 'maize'
+                                  ? 'Exserohilum turcicum (Blight)'
+                                  : 'Optimal Plant Health (Healthy)'}
+                              </span>
+                            </div>
+
+                            <div className="p-2.5 rounded-lg bg-white/5 border border-white/10 space-y-1">
+                              <span className="text-slate-400 block text-[10px]">AI Vision Confidence</span>
+                              <span className="text-emerald-400 font-bold text-xs">
+                                {selectedCropSample === 'healthy' ? '98.5% Healthy Control' : '94.2% Neural Match'}
+                              </span>
+                            </div>
+
+                            <div className="p-2.5 rounded-lg bg-white/5 border border-white/10 space-y-1">
+                              <span className="text-slate-400 block text-[10px]">Rule Engine Validation</span>
+                              <span className="text-cyan-400 font-bold text-xs flex items-center gap-1">
+                                <Check className="w-3.5 h-3.5" /> Agronomy Verified
+                              </span>
+                            </div>
+                          </div>
+
+                          <div className="p-3 rounded-lg bg-emerald-950/30 border border-emerald-500/20 space-y-1.5 font-sans">
+                            <span className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider block">
+                              Validated Advisory & Action Plan:
+                            </span>
+                            <p className="text-xs text-slate-300 leading-relaxed">
+                              {selectedCropSample === 'tomato'
+                                ? '• Immediate Action: Spray bio-fungicide (Neem extract 3ml/L or Copper oxychloride at 2.5g/L). Prune infected lower foliage to inhibit upward spore splash. Avoid late afternoon overhead sprinkler irrigation.'
+                                : selectedCropSample === 'wheat'
+                                ? '• Immediate Action: Apply Propiconazole 25% EC @ 1ml/L during morning hours. Ensure adequate potassium fertilization to fortify cellular cell walls against yellow rust sporulation.'
+                                : selectedCropSample === 'maize'
+                                ? '• Immediate Action: Rotate crop with non-grass species next cycle. Apply Mancozeb 75% WP @ 2g/L water if infection exceeds 5% leaf canopy threshold.'
+                                : '• Recommendation: Crop displays vigorous chlorophyll index (NDVI 0.82). Continue scheduled drip irrigation and maintain balanced nitrogen top-dressing.'}
+                            </p>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                {/* TAB 2: SOIL & WEATHER TELEMETRY */}
+                {agriTab === 'weatherSoil' && (
+                  <div className="space-y-4 font-mono text-xs">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                      <div className="p-3 rounded-xl bg-white/5 border border-white/10 space-y-1">
+                        <div className="flex items-center justify-between text-slate-400 text-[10px]">
+                          <span>Soil Moisture</span>
+                          <Droplets className="w-3.5 h-3.5 text-cyan-400" />
+                        </div>
+                        <span className="text-xl font-bold text-cyan-400 block">34.2%</span>
+                        <span className="text-[10px] text-emerald-400">Target Range: 30-40%</span>
+                      </div>
+
+                      <div className="p-3 rounded-xl bg-white/5 border border-white/10 space-y-1">
+                        <div className="flex items-center justify-between text-slate-400 text-[10px]">
+                          <span>Soil pH Level</span>
+                          <Activity className="w-3.5 h-3.5 text-emerald-400" />
+                        </div>
+                        <span className="text-xl font-bold text-emerald-400 block">6.7 pH</span>
+                        <span className="text-[10px] text-slate-400">Neutral (Ideal for Wheat)</span>
+                      </div>
+
+                      <div className="p-3 rounded-xl bg-white/5 border border-white/10 space-y-1">
+                        <div className="flex items-center justify-between text-slate-400 text-[10px]">
+                          <span>Ambient Weather</span>
+                          <Sun className="w-3.5 h-3.5 text-amber-400" />
+                        </div>
+                        <span className="text-xl font-bold text-white block">26°C</span>
+                        <span className="text-[10px] text-slate-400">Humidity: 68% • Wind: 12 km/h</span>
+                      </div>
+
+                      <div className="p-3 rounded-xl bg-white/5 border border-white/10 space-y-1">
+                        <div className="flex items-center justify-between text-slate-400 text-[10px]">
+                          <span>Rain Forecast</span>
+                          <Wind className="w-3.5 h-3.5 text-blue-400" />
+                        </div>
+                        <span className="text-xl font-bold text-blue-400 block">38 mm</span>
+                        <span className="text-[10px] text-amber-400">Expected in 36 Hours</span>
+                      </div>
+                    </div>
+
+                    {/* Smart Irrigation Advisory */}
+                    <div className="p-4 rounded-xl bg-gradient-to-r from-emerald-950/40 to-blue-950/40 border border-emerald-500/30 space-y-2">
+                      <div className="flex items-center gap-2 text-emerald-400 font-bold">
+                        <Droplets className="w-4 h-4 text-cyan-400" />
+                        <span>Smart Irrigation Rule Engine Output</span>
+                      </div>
+                      <p className="text-xs text-slate-200 font-sans leading-relaxed">
+                        <strong>Automated Advisory:</strong> Soil moisture is currently adequate (34.2%). With 38mm precipitation forecast over the next 36 hours, scheduled tube-well irrigation should be <strong>postponed for 48 hours</strong>. This prevents waterlogging, reduces energy expenditure, and prevents fertilizer nutrient leaching.
+                      </p>
+                    </div>
+                  </div>
+                )}
+
+                {/* TAB 3: MULTILINGUAL ADVISORY */}
+                {agriTab === 'multilingual' && (
+                  <div className="space-y-4 font-mono text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-[11px] text-slate-300 font-bold uppercase tracking-wider">
+                        Select Farmer Regional Language:
+                      </span>
+                      <span className="text-[10px] text-emerald-400">LOCALIZED AGRONOMIC INTELLIGENCE</span>
+                    </div>
+
+                    <div className="flex flex-wrap gap-2">
+                      {[
+                        { code: 'en', label: 'English' },
+                        { code: 'hi', label: 'हिंदी (Hindi)' },
+                        { code: 'pa', label: 'ਪੰਜਾਬੀ (Punjabi)' },
+                        { code: 'te', label: 'తెలుగు (Telugu)' },
+                      ].map((lang) => (
+                        <button
+                          key={lang.code}
+                          type="button"
+                          onClick={() => setAgriLang(lang.code as any)}
+                          className={`px-4 py-2 rounded-xl font-bold transition-all border ${
+                            agriLang === lang.code
+                              ? 'bg-emerald-500 text-black border-emerald-400 shadow-md'
+                              : 'bg-black/50 text-slate-300 border-white/10 hover:bg-white/10'
+                          }`}
+                        >
+                          {lang.label}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="p-4 rounded-xl bg-black/80 border border-emerald-500/30 space-y-2 font-sans">
+                      <div className="text-[10px] font-mono text-slate-400 uppercase tracking-widest border-b border-white/10 pb-1">
+                        Localized Advisory Preview ({agriLang.toUpperCase()})
+                      </div>
+                      <p className="text-sm text-white font-medium leading-relaxed">
+                        {agriLang === 'hi'
+                          ? '🌾 कृषि सलाह: टमाटर की फसल में प्रारंभिक झुलसा (Early Blight) के लक्षण देखे गए हैं। नीम के तेल (3 मिली/लीटर) या कॉपर ऑक्सीक्लोराइड का छिड़काव सुबह के समय करें। आगामी 36 घंटों में बारिश की संभावना है, इसलिए सिंचाई स्थगित करें।'
+                          : agriLang === 'pa'
+                          ? '🌾 ਖੇਤੀਬਾੜੀ ਸਲਾਹ: ਕਣਕ ਦੀ ਫਸਲ ਵਿੱਚ ਪੀਲੀ ਕੁੰਗੀ (Stripe Rust) ਦੀ ਸੰਭਾਵਨਾ ਹੈ। ਪ੍ਰੋਪੀਕੋਨਾਜ਼ੋਲ (1 ਮਿਲੀ/ਲਿਟਰ) ਦਾ ਛਿੜਕਾਅ ਸਵੇਰੇ ਕਰੋ। ਅਗਲੇ ਦੋ ਦਿਨਾਂ ਵਿੱਚ ਮੀਂਹ ਪੈਣ ਦੀ ਸੰਭਾਵਨਾ ਕਰਕੇ ਪਾਣੀ ਲਗਾਉਣਾ ਮੁਲਤਵੀ ਕਰੋ।'
+                          : agriLang === 'te'
+                          ? '🌾 వ్యవసాయ సలహా: టమోటా పంటలో ముందస్తు మాడు తెగులు గుర్తించబడింది. రాగి ఆక్సీక్లోరైడ్ ద్రావణాన్ని ఉదయం వేళల్లో పిచికారీ చేయండి. రాబోయే 36 గంటల్లో వర్షం కురిసే అవకాశం ఉన్నందున నీటి పారుదల వాయిదా వేయండి.'
+                          : '🌾 Agricultural Advisory: Early blight symptoms detected in tomato crop. Apply copper oxychloride (2.5g/L) during morning hours. Postpone irrigation as 38mm rainfall is expected within 36 hours.'}
+                      </p>
+                    </div>
+                  </div>
+                )}
+
+                {/* TAB 4: WORKING VS PLANNED FEATURES */}
+                {agriTab === 'roadmap' && (
+                  <div className="space-y-4 font-mono text-xs">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      {/* Implemented Features */}
+                      <div className="p-4 rounded-xl bg-black/60 border border-emerald-500/30 space-y-3">
+                        <div className="flex items-center gap-2 text-emerald-400 font-bold">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                          <span>WORKING & IMPLEMENTED FEATURES</span>
+                        </div>
+                        <ul className="space-y-2 text-[11px] text-slate-300">
+                          <li className="flex items-center gap-2">
+                            <span className="text-emerald-400">✓</span> AI-assisted crop disease leaf vision diagnosis
+                          </li>
+                          <li className="flex items-center gap-2">
+                            <span className="text-emerald-400">✓</span> Agronomic deterministic rule validation check
+                          </li>
+                          <li className="flex items-center gap-2">
+                            <span className="text-emerald-400">✓</span> Real-time soil moisture & pH metric interpretation
+                          </li>
+                          <li className="flex items-center gap-2">
+                            <span className="text-emerald-400">✓</span> Smart precipitation & irrigation recommendations
+                          </li>
+                          <li className="flex items-center gap-2">
+                            <span className="text-emerald-400">✓</span> Multilingual text/audio advisory synthesis
+                          </li>
+                        </ul>
+                      </div>
+
+                      {/* Planned Features */}
+                      <div className="p-4 rounded-xl bg-black/60 border border-white/10 space-y-3">
+                        <div className="flex items-center gap-2 text-amber-400 font-bold">
+                          <Clock className="w-4 h-4 text-amber-400" />
+                          <span>PLANNED ON ROADMAP (NOT SIMULATED)</span>
+                        </div>
+                        <ul className="space-y-2 text-[11px] text-slate-400">
+                          <li className="flex items-center gap-2">
+                            <span className="text-amber-400">⏳</span> Drone multispectral NDVI aerial map uploads
+                          </li>
+                          <li className="flex items-center gap-2">
+                            <span className="text-amber-400">⏳</span> Live APMC Mandi wholesale price live webhooks
+                          </li>
+                          <li className="flex items-center gap-2">
+                            <span className="text-amber-400">⏳</span> Automated LoRaWAN solar pump relay controllers
+                          </li>
+                          <li className="flex items-center gap-2">
+                            <span className="text-amber-400">⏳</span> Farmer-to-farmer equipment rental marketplace
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : project.demoType === 'shadow' ? (
               <div className="p-6 rounded-2xl bg-[#181b22] border border-cyan-500/40 space-y-4 shadow-[0_0_25px_rgba(34,211,238,0.15)]">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-white/10">
                   <div className="flex items-center gap-2 text-sm font-bold font-heading text-white">
@@ -1298,20 +1979,44 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
           </div>
 
           {/* Footer Bar */}
-          <div className="p-5 bg-[#181b22] border-t border-white/10 flex items-center justify-between">
-            {project.id === 'shadow-ai' || project.demoType === 'shadow' ? (
-              <a
-                href="https://shadow-ai-landing-page.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-xs font-mono text-cyan-400 hover:text-cyan-300 transition-colors font-bold px-3.5 py-2 rounded-xl bg-cyan-500/10 border border-cyan-500/30 hover:border-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.2)]"
-              >
-                <ExternalLink className="w-4 h-4" />
-                <span>Visit Shadow AI Landing Page (vercel.app)</span>
-              </a>
-            ) : (
-              <div />
-            )}
+          <div className="p-5 bg-[#181b22] border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-3">
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-xs font-mono text-slate-200 hover:text-white font-bold px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
+                >
+                  <Github className="w-4 h-4 text-white" />
+                  <span>GitHub Repository</span>
+                </a>
+              )}
+
+              {project.liveUrl && project.liveUrl !== '#' && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-xs font-mono text-cyan-400 hover:text-cyan-300 font-bold px-3.5 py-2 rounded-xl bg-cyan-500/10 border border-cyan-500/30 hover:border-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.2)] transition-colors"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  <span>Live Demo</span>
+                </a>
+              )}
+
+              {(project.id === 'shadow-ai' || project.demoType === 'shadow') && (
+                <a
+                  href="https://shadow-ai-landing-page.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-xs font-mono text-cyan-400 hover:text-cyan-300 transition-colors font-bold px-3.5 py-2 rounded-xl bg-cyan-500/10 border border-cyan-500/30 hover:border-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.2)]"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  <span>Visit Shadow AI Landing Page (vercel.app)</span>
+                </a>
+              )}
+            </div>
 
             <button
               onClick={onClose}

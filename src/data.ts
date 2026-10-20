@@ -7,6 +7,8 @@ import shadowPreview from './assets/images/shadow_ai_preview_1786808781735.jpg';
 import cybershieldPreview from './assets/images/cybershield_preview_1786809891248.jpg';
 import hackversePreview from './assets/images/hackverse_preview_1786810488460.jpg';
 import edutrackPreview from './assets/images/edutrack_preview_1786812386582.jpg';
+import aiTradeHelperPreview from './assets/images/ai_trade_helper_preview_1792477925661.jpg';
+import agriOnePreview from './assets/images/agrione_platform_preview_1792477942256.jpg';
 
 export const PORTRAIT_IMAGE = ayanPortrait;
 
@@ -152,6 +154,60 @@ export const TECH_STACK: TechItem[] = [
 ];
 
 export const PROJECTS: Project[] = [
+  {
+    id: "ai-trade-helper",
+    title: "📈 AI TRADE HELPER — Market Decision Support",
+    subtitle: "AI-Assisted Financial Analysis & Decision Support",
+    tagline: "Intelligent Market Analysis. Structured Decision Support.",
+    category: "fintech",
+    overview: "AI Trade Helper is designed to help users understand market information through AI-assisted analysis, market insights, and structured decision support. It provides multi-indicator trend evaluation, dynamic candlestick charting, and objective risk-awareness summaries without fabricated claims.",
+    highlights: [
+      "AI-Assisted Market Analysis & Indicator Synthesis",
+      "Market Trend Visualization & Interactive Candlestick Charts",
+      "Trading Insights & Structured Decision-Support Summaries",
+      "Technical Indicator Overlays (RSI, MACD, 20/50/200-period SMAs)",
+      "Interactive Dashboard & Financial Data Presentation",
+      "Risk-Awareness Scoring & Analytical Volatility Insights"
+    ],
+    techStack: ["Python", "React", "TypeScript", "Tailwind CSS", "Financial APIs", "Technical Indicators"],
+    image: aiTradeHelperPreview,
+    githubUrl: "https://github.com/ayannagari53-create/ai-trade-helper",
+    liveUrl: "#",
+    featured: true,
+    demoType: "ai-trade-helper",
+    problemStatement: "Traders and market researchers often experience information overload, disjointed technical indicators, and emotional biases during volatile trading sessions. Synthesizing disparate chart patterns into cohesive, objective risk assessments is difficult without dedicated tooling.",
+    proposedSolution: "AI Trade Helper unifies technical indicator computation (RSI, MACD, Moving Averages) with an AI-assisted analysis layer. The platform transforms raw market trends into structured, transparent decision-support briefs, highlighting key support/resistance levels and explicit risk-awareness warnings.",
+    roleAndContributions: "Engineered full-stack architecture, financial data ingestion pipelines, technical indicator logic (RSI, MACD, SMA), interactive canvas charts, and structured decision-support generation.",
+    challengesAndImplementation: "Designing an ultra-responsive client-side charting canvas while enforcing strict analytical discipline: avoiding speculative hype or guarantee claims, and instead emphasizing transparent statistical context and risk awareness."
+  },
+  {
+    id: "agrione",
+    title: "🌾 AGRIONE — Intelligent Agriculture Platform",
+    subtitle: "Intelligent Agriculture. Smarter Decisions.",
+    tagline: "Intelligent Agriculture. Smarter Decisions.",
+    category: "agritech",
+    overview: "AgriOne is an intelligent digital agriculture platform designed to connect farmers with AI-assisted agricultural insights, crop information, weather intelligence, soil-related insights, and farm-management tools. Core philosophy: AI interprets → Rule engine validates and calculates → User receives actionable decision support.",
+    highlights: [
+      "AI-Assisted Crop Disease Identification from Leaf Photos",
+      "Rule-Engine Validated Crop Health & Agronomic Advisory",
+      "Real-Time Weather Intelligence & Precipitation Forecasts",
+      "Soil Health Insights & Scientific Crop Recommendations",
+      "Smart Irrigation Scheduling & Farm-Management Tools",
+      "Market Price Information & Farmer-to-Market Support",
+      "Multilingual Farmer Assistance (Regional Languages)",
+      "Agricultural Analytics & Sustainable Crop Growth Insights"
+    ],
+    techStack: ["Python", "Computer Vision", "React", "TypeScript", "Tailwind CSS", "Agronomy Rule Engine", "Weather Intelligence"],
+    image: agriOnePreview,
+    githubUrl: "https://github.com/ayannagari53-create/agrione",
+    liveUrl: "#",
+    featured: true,
+    demoType: "agrione",
+    problemStatement: "Farmers routinely grapple with unpredictable microclimates, unexpected crop blights, soil nutrient depletion, and opaque market pricing. Conventional agricultural advisory services are frequently slow, inaccessible to rural smallholders, or lack scientific cross-validation.",
+    proposedSolution: "AgriOne bridges this gap through a deterministic hybrid pipeline: computer vision neural models first analyze crop leaf anomalies, an agronomic rule engine validates and cross-checks the diagnostic hypotheses, and farmers receive clear, verified guidance for irrigation, fertilization, and organic treatment in their native language.",
+    roleAndContributions: "Designed the AgriTech UI/UX design system, implemented the dual-tier AI + agronomic rule verification workflow, built the soil and weather telemetry dashboard, and integrated multilingual speech/text interfaces.",
+    challengesAndImplementation: "Eliminating hallucination risks in agricultural advice by pairing probabilistic computer vision with a strict deterministic agronomy rule matrix before presenting actionable recommendations to farmers."
+  },
   {
     id: "kairo-ai",
     title: "🚀 KAIRO AI — Personal AI Assistant",

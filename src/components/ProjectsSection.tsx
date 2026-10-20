@@ -25,7 +25,11 @@ import {
   Bot,
   Shield,
   GraduationCap,
-  School
+  School,
+  LineChart,
+  Sprout,
+  Github,
+  SlidersHorizontal
 } from 'lucide-react';
 
 interface ProjectsSectionProps {
@@ -111,6 +115,7 @@ const cardItemVariants = {
 
 export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProject, onOpenKairo }) => {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [filterCategory, setFilterCategory] = useState<'all' | 'ai' | 'fintech' | 'agritech' | 'web'>('all');
   const metricsGridRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -357,7 +362,11 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
               
               <div className="space-y-2">
                 <div className="project-card-badge inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#D4FF00]/10 border border-[#D4FF00]/30 text-[#D4FF00] font-mono text-xs font-bold uppercase transition-all">
-                  {currentProject.demoType === 'kairo' ? (
+                  {currentProject.demoType === 'ai-trade-helper' ? (
+                    <LineChart className="w-3.5 h-3.5 text-cyan-400" />
+                  ) : currentProject.demoType === 'agrione' ? (
+                    <Sprout className="w-3.5 h-3.5 text-emerald-400" />
+                  ) : currentProject.demoType === 'kairo' ? (
                     <Rocket className="w-3.5 h-3.5" />
                   ) : currentProject.demoType === 'growgen' ? (
                     <TrendingUp className="w-3.5 h-3.5" />
@@ -414,7 +423,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
               </div>
 
               {/* Action Buttons */}
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="flex flex-wrap items-center gap-3 pt-2">
                 <button
                   onClick={() => onSelectProject(currentProject)}
                   className="px-6 py-3.5 rounded-2xl bg-[#D4FF00] text-[#0b0c10] font-black text-xs uppercase tracking-wider font-heading hover:bg-lime-300 transition-all duration-300 shadow-[0_0_20px_rgba(212,255,0,0.4)] flex items-center gap-2"
@@ -423,7 +432,11 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                 >
                   <Play className="w-4 h-4 fill-current" />
                   <span>
-                    {currentProject.demoType === 'kairo'
+                    {currentProject.demoType === 'ai-trade-helper'
+                      ? 'View Project'
+                      : currentProject.demoType === 'agrione'
+                      ? 'View Project'
+                      : currentProject.demoType === 'kairo'
                       ? 'View Project'
                       : currentProject.demoType === 'growgen'
                       ? 'View Platform'
@@ -439,6 +452,32 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                   </span>
                 </button>
 
+                {currentProject.githubUrl && (
+                  <a
+                    href={currentProject.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider font-heading transition-colors border border-white/15 flex items-center gap-2"
+                    data-cursor="pointer"
+                  >
+                    <Github className="w-4 h-4 text-white" />
+                    <span>GitHub Repository</span>
+                  </a>
+                )}
+
+                {currentProject.liveUrl && currentProject.liveUrl !== '#' && (
+                  <a
+                    href={currentProject.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-5 py-3.5 rounded-2xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 border border-cyan-500/35 flex items-center gap-2 shadow-[0_0_15px_rgba(6,182,212,0.25)] hover:border-cyan-400"
+                    data-cursor="pointer"
+                  >
+                    <ExternalLink className="w-4 h-4 text-cyan-400" />
+                    <span>Live Demo</span>
+                  </a>
+                )}
+
                 {currentProject.demoType === 'kairo' && (
                   <button
                     onClick={onOpenKairo}
@@ -448,19 +487,6 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                     <Sparkles className="w-4 h-4 text-[#D4FF00]" />
                     <span>Test Kairo AI Live</span>
                   </button>
-                )}
-
-                {(currentProject.id === 'shadow-ai' || currentProject.demoType === 'shadow') && (
-                  <a
-                    href="https://shadow-ai-landing-page.vercel.app/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-5 py-3.5 rounded-2xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 font-bold text-xs uppercase tracking-wider font-heading transition-all duration-200 border border-cyan-500/35 flex items-center gap-2 shadow-[0_0_15px_rgba(6,182,212,0.25)] hover:border-cyan-400"
-                    data-cursor="pointer"
-                  >
-                    <ExternalLink className="w-4 h-4 text-cyan-400" />
-                    <span>Live Landing Page</span>
-                  </a>
                 )}
               </div>
 
@@ -572,17 +598,44 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
             })}
           </div>
 
-          {/* All Project Cards Grid Header */}
-          <div className="flex items-center justify-between mb-8 pt-4 border-t border-white/10">
+          {/* All Project Cards Grid Header & Filters */}
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pt-4 border-t border-white/10">
             <div className="flex items-center gap-2">
               <Layers className="w-4 h-4 text-[#D4FF00]" />
               <h3 className="text-xl font-black font-heading text-white uppercase tracking-wider">
                 ALL PROJECT CARDS
               </h3>
             </div>
-            <span className="text-xs font-mono text-muted uppercase">
-              HOVER & MOVE CURSOR FOR 3D GSAP TILT
-            </span>
+            
+            {/* Interactive Category Filter Pills */}
+            <div className="flex flex-wrap items-center gap-2">
+              {[
+                { id: 'all', label: 'All Projects', count: PROJECTS.length },
+                { id: 'ai', label: 'AI & Machine Learning', count: PROJECTS.filter(p => p.category === 'ai' || p.category === 'fintech' || p.category === 'agritech').length },
+                { id: 'fintech', label: 'FinTech', count: PROJECTS.filter(p => p.category === 'fintech').length },
+                { id: 'agritech', label: 'AgriTech', count: PROJECTS.filter(p => p.category === 'agritech').length },
+                { id: 'web', label: 'Web & Systems', count: PROJECTS.filter(p => p.category === 'web' || p.category === 'software').length },
+              ].map((cat) => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setFilterCategory(cat.id as any)}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold transition-all duration-200 flex items-center gap-1.5 border ${
+                    filterCategory === cat.id
+                      ? 'bg-[#D4FF00] text-[#0b0c10] border-[#D4FF00] shadow-[0_0_15px_rgba(212,255,0,0.3)]'
+                      : 'bg-white/5 text-slate-300 border-white/10 hover:bg-white/10 hover:text-white'
+                  }`}
+                  data-cursor="pointer"
+                >
+                  <span>{cat.label}</span>
+                  <span className={`px-1.5 py-0.2 rounded-full text-[10px] ${
+                    filterCategory === cat.id ? 'bg-black/20 text-black' : 'bg-white/10 text-slate-400'
+                  }`}>
+                    {cat.count}
+                  </span>
+                </button>
+              ))}
+            </div>
           </div>
 
           <motion.div
@@ -593,7 +646,14 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
             style={{ perspective: 1200 }}
           >
-            {PROJECTS.map((project, idx) => (
+            {PROJECTS.filter((p) => {
+              if (filterCategory === 'all') return true;
+              if (filterCategory === 'ai') return p.category === 'ai' || p.category === 'fintech' || p.category === 'agritech';
+              if (filterCategory === 'fintech') return p.category === 'fintech';
+              if (filterCategory === 'agritech') return p.category === 'agritech';
+              if (filterCategory === 'web') return p.category === 'web' || p.category === 'software';
+              return true;
+            }).map((project, idx) => (
               <motion.div
                 key={project.id}
                 variants={cardItemVariants}
@@ -601,7 +661,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                 onMouseMove={handleCardMouseMove}
                 onMouseLeave={handleCardMouseLeave}
                 onClick={() => {
-                  setActiveIndex(idx);
+                  const globalIdx = PROJECTS.findIndex(p => p.id === project.id);
+                  if (globalIdx !== -1) setActiveIndex(globalIdx);
                   onSelectProject(project);
                 }}
                 className="project-grid-card relative overflow-hidden glass-panel p-5 rounded-2xl border border-white/15 bg-[#12141a] cursor-pointer flex flex-col justify-between space-y-4 will-change-transform [transform-style:preserve-3d] transition-colors duration-300"
@@ -631,9 +692,22 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
 
                   {/* Card Info with 3D Lift */}
                   <div className="space-y-1.5 pt-1 [transform:translateZ(28px)]">
-                    <span className="project-card-badge inline-block px-2.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-[#D4FF00]/10 text-[#D4FF00] border border-[#D4FF00]/20 transition-all duration-200">
-                      {project.category}
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <span className={`project-card-badge inline-block px-2.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase transition-all duration-200 ${
+                        project.category === 'fintech'
+                          ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/30'
+                          : project.category === 'agritech'
+                          ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30'
+                          : 'bg-[#D4FF00]/10 text-[#D4FF00] border border-[#D4FF00]/20'
+                      }`}>
+                        {project.category === 'fintech' ? 'AI & FINTECH' : project.category === 'agritech' ? 'AI & AGRITECH' : project.category}
+                      </span>
+                      {project.githubUrl && (
+                        <span className="text-[10px] font-mono text-slate-500">
+                          • Repo Available
+                        </span>
+                      )}
+                    </div>
                     <h4 className="text-lg font-black font-heading text-white tracking-tight leading-snug line-clamp-1 group-hover:text-[#D4FF00] transition-colors">
                       {project.title.replace('—', '•')}
                     </h4>
@@ -661,7 +735,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                   <div className="flex items-center justify-between text-xs font-mono font-bold text-[#D4FF00] group">
                     <span className="flex items-center gap-1.5">
                       <Play className="w-3 h-3 fill-current" />
-                      <span>LAUNCH DEMO</span>
+                      <span>EXPLORE PROJECT</span>
                     </span>
                     <ExternalLink className="project-card-arrow w-3.5 h-3.5 opacity-80 transition-transform" />
                   </div>

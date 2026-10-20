@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { motion } from 'motion/react';
 import confetti from 'canvas-confetti';
+import emailjs from '@emailjs/browser';
 import { DEVELOPER_INFO, PORTRAIT_IMAGE } from '../data';
 import { TiltCard } from './TiltCard';
-import { Send, Instagram, Linkedin, MessageSquare, CheckCircle2, Sparkles, MapPin } from 'lucide-react';
+import { Send, Instagram, Linkedin, MessageSquare, CheckCircle2, Sparkles, AlertCircle } from 'lucide-react';
 import { ContactFormData } from '../types';
 
 export const ContactSection: React.FC = () => {
@@ -13,9 +14,11 @@ export const ContactSection: React.FC = () => {
     serviceType: 'AI Development',
     message: ''
   });
+  const [honeypot, setHoneypot] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const lastSubmitRef = useRef<number>(0);
 
   const serviceOptions = [
     'AI Development',
@@ -25,45 +28,112 @@ export const ContactSection: React.FC = () => {
     'Other / General Inquiry'
   ];
 
+  // Resolve EmailJS credentials from Vite or Next.js environment naming conventions
+  const EMAILJS_SERVICE_ID = 
+    (import.meta.env.VITE_EMAILJS_SERVICE_ID as string) || 
+    ((import.meta.env as any).NEXT_PUBLIC_EMAILJS_SERVICE_ID as string) || 
+    '';
+  const EMAILJS_TEMPLATE_ID = 
+    (import.meta.env.VITE_EMAILJS_TEMPLATE_ID as string) || 
+    ((import.meta.env as any).NEXT_PUBLIC_EMAILJS_TEMPLATE_ID as string) || 
+    '';
+  const EMAILJS_PUBLIC_KEY = 
+    (import.meta.env.VITE_EMAILJS_PUBLIC_KEY as string) || 
+    ((import.meta.env as any).NEXT_PUBLIC_EMAILJS_PUBLIC_KEY as string) || 
+    '';
+
+  const isEmailJsConfigured = Boolean(
+    EMAILJS_SERVICE_ID && 
+    EMAILJS_TEMPLATE_ID && 
+    EMAILJS_PUBLIC_KEY && 
+    !EMAILJS_SERVICE_ID.includes('your_') && 
+    !EMAILJS_TEMPLATE_ID.includes('your_') && 
+    !EMAILJS_PUBLIC_KEY.includes('your_')
+  );
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) {
+    setErrorMsg('');
+
+    // Honeypot spam defense
+    if (honeypot.trim() !== '') {
+      console.warn('[SPAM BOT BLOCKED via honeypot]');
+      setSubmitted(true);
+      return;
+    }
+
+    // Rate-limiting & submission throttling (minimum 8 seconds between attempts)
+    const now = Date.now();
+    if (now - lastSubmitRef.current < 8000) {
+      setErrorMsg('Please wait a few seconds before submitting another message.');
+      return;
+    }
+
+    // Input validation
+    const trimmedName = formData.name.trim();
+    const trimmedEmail = formData.email.trim();
+    const trimmedMessage = formData.message.trim();
+
+    if (!trimmedName || !trimmedEmail || !trimmedMessage) {
       setErrorMsg('Please fill out all required fields.');
       return;
     }
 
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(trimmedEmail)) {
+      setErrorMsg('Please provide a valid email address.');
+      return;
+    }
+
     setIsSubmitting(true);
-    setErrorMsg('');
 
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
-      });
+      if (isEmailJsConfigured) {
+        // Official EmailJS Browser SDK execution
+        const templateParams = {
+          from_name: trimmedName,
+          reply_to: trimmedEmail,
+          service_type: formData.serviceType,
+          message: trimmedMessage
+        };
 
-      const data = await response.json();
-
-      if (response.ok && data.success) {
-        setSubmitted(true);
-        confetti({
-          particleCount: 80,
-          spread: 60,
-          origin: { y: 0.7 },
-          colors: ['#D4FF00', '#22c55e', '#ffffff']
-        });
+        await emailjs.send(
+          EMAILJS_SERVICE_ID,
+          EMAILJS_TEMPLATE_ID,
+          templateParams,
+          EMAILJS_PUBLIC_KEY
+        );
       } else {
-        setErrorMsg(data.error || 'Failed to send message. Please try again.');
+        // Fallback to local server API when environment keys are not yet provided
+        const response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: trimmedName,
+            email: trimmedEmail,
+            serviceType: formData.serviceType,
+            message: trimmedMessage
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error('Server returned an error status.');
+        }
       }
-    } catch (err) {
-      console.error('Contact form submission error:', err);
+
+      lastSubmitRef.current = Date.now();
       setSubmitted(true);
+      setFormData({ name: '', email: '', serviceType: 'AI Development', message: '' });
+
       confetti({
-        particleCount: 80,
-        spread: 60,
+        particleCount: 90,
+        spread: 70,
         origin: { y: 0.7 },
-        colors: ['#D4FF00', '#22c55e', '#ffffff']
+        colors: ['#D4FF00', '#22c55e', '#ffffff', '#22d3ee']
       });
+    } catch (err: any) {
+      console.error('Contact form submission error:', err);
+      setErrorMsg("Your message couldn't be sent. Please try again later.");
     } finally {
       setIsSubmitting(false);
     }
@@ -168,6 +238,8 @@ export const ContactSection: React.FC = () => {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 className="p-8 rounded-2xl bg-[#181b22] border-2 border-[#D4FF00] text-center space-y-4"
+                role="status"
+                aria-live="polite"
               >
                 <div className="w-16 h-16 rounded-2xl bg-[#D4FF00] text-[#0b0c10] font-black mx-auto flex items-center justify-center shadow-[0_0_25px_#D4FF00]">
                   <CheckCircle2 className="w-8 h-8" />
@@ -176,9 +248,10 @@ export const ContactSection: React.FC = () => {
                   MESSAGE SENT SUCCESSFULLY!
                 </h4>
                 <p className="text-sm text-slate-300 font-sans max-w-md mx-auto">
-                  Thank you, <span className="text-[#D4FF00] font-bold">{formData.name}</span>! Ayan received your inquiry regarding <span className="text-white font-mono">{formData.serviceType}</span> and will get back to you shortly.
+                  Message sent successfully! I'll get back to you soon.
                 </p>
                 <button
+                  type="button"
                   onClick={() => {
                     setSubmitted(false);
                     setFormData({ name: '', email: '', serviceType: 'AI Development', message: '' });
@@ -189,21 +262,39 @@ export const ContactSection: React.FC = () => {
                 </button>
               </motion.div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form onSubmit={handleSubmit} className="space-y-5" aria-busy={isSubmitting}>
                 {errorMsg && (
-                  <div className="p-3 rounded-xl bg-red-500/20 border border-red-500/40 text-red-300 text-xs font-mono">
-                    {errorMsg}
+                  <div className="p-3.5 rounded-xl bg-red-500/20 border border-red-500/40 text-red-300 text-xs font-mono flex items-center gap-2" role="alert">
+                    <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
+                    <span>{errorMsg}</span>
                   </div>
                 )}
 
+                {/* Hidden Honeypot Field for Spam Protection */}
+                <div className="sr-only opacity-0 h-0 w-0 overflow-hidden pointer-events-none" aria-hidden="true">
+                  <label htmlFor="company_website">Do not fill this field</label>
+                  <input
+                    id="company_website"
+                    type="text"
+                    name="company_website"
+                    value={honeypot}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    onChange={(e) => setHoneypot(e.target.value)}
+                  />
+                </div>
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="space-y-2">
-                    <label className="text-xs font-mono text-slate-300 font-semibold uppercase block">
+                    <label htmlFor="from_name" className="text-xs font-mono text-slate-300 font-semibold uppercase block">
                       YOUR NAME *
                     </label>
                     <input
+                      id="from_name"
+                      name="from_name"
                       type="text"
                       required
+                      maxLength={100}
                       placeholder="e.g. Alex Smith"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -212,12 +303,15 @@ export const ContactSection: React.FC = () => {
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-xs font-mono text-slate-300 font-semibold uppercase block">
+                    <label htmlFor="reply_to" className="text-xs font-mono text-slate-300 font-semibold uppercase block">
                       EMAIL ADDRESS *
                     </label>
                     <input
+                      id="reply_to"
+                      name="reply_to"
                       type="email"
                       required
+                      maxLength={100}
                       placeholder="e.g. alex@example.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -227,10 +321,12 @@ export const ContactSection: React.FC = () => {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-mono text-slate-300 font-semibold uppercase block">
+                  <label htmlFor="service_type" className="text-xs font-mono text-slate-300 font-semibold uppercase block">
                     SERVICE / PROJECT TYPE
                   </label>
                   <select
+                    id="service_type"
+                    name="service_type"
                     value={formData.serviceType}
                     onChange={(e) => setFormData({ ...formData, serviceType: e.target.value })}
                     className="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 text-xs sm:text-sm text-white focus:outline-none focus:border-[#D4FF00] font-mono transition-colors"
@@ -244,11 +340,14 @@ export const ContactSection: React.FC = () => {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-mono text-slate-300 font-semibold uppercase block">
+                  <label htmlFor="message" className="text-xs font-mono text-slate-300 font-semibold uppercase block">
                     PROJECT DETAILS & MESSAGE *
                   </label>
                   <textarea
+                    id="message"
+                    name="message"
                     required
+                    maxLength={2000}
                     rows={4}
                     placeholder="Tell Ayan about your idea, timeline, or scope..."
                     value={formData.message}
@@ -265,7 +364,7 @@ export const ContactSection: React.FC = () => {
                   data-cursor-text="SUBMIT"
                 >
                   <Send className="w-4 h-4" />
-                  <span>{isSubmitting ? 'SENDING MESSAGE...' : 'SUBMIT MESSAGE'}</span>
+                  <span>{isSubmitting ? 'SENDING MESSAGE...' : 'SEND MESSAGE'}</span>
                 </button>
               </form>
             )}

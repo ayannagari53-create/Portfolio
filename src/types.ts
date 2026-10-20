@@ -2,7 +2,7 @@ export interface Project {
   id: string;
   title: string;
   subtitle: string;
-  category: 'ai' | 'web' | 'software';
+  category: 'ai' | 'web' | 'software' | 'fintech' | 'agritech';
   overview: string;
   highlights: string[];
   techStack: string[];
@@ -10,7 +10,12 @@ export interface Project {
   githubUrl?: string;
   liveUrl?: string;
   featured?: boolean;
-  demoType: 'kairo' | 'wedding' | 'growgen' | 'shadow' | 'cybershield' | 'hackverse' | 'edutrack' | 'general';
+  demoType: 'ai-trade-helper' | 'agrione' | 'kairo' | 'wedding' | 'growgen' | 'shadow' | 'cybershield' | 'hackverse' | 'edutrack' | 'general';
+  tagline?: string;
+  problemStatement?: string;
+  proposedSolution?: string;
+  roleAndContributions?: string;
+  challengesAndImplementation?: string;
 }
 
 export interface ServiceItem {
