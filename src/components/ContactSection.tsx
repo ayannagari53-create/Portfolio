@@ -172,7 +172,7 @@ export const ContactSection: React.FC = () => {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80" />
 
-                <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-black/80 backdrop-blur-md border border-white/10 space-y-1">
+                <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-black/90 border border-white/10 space-y-1">
                   <div className="flex items-center justify-between text-xs font-mono text-[#D4FF00] font-bold">
                     <span>🟢 AVAILABLE FOR WORK</span>
                     <Sparkles className="w-4 h-4" />

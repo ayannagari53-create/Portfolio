@@ -58,7 +58,7 @@ export const ServicesSection: React.FC = () => {
                 >
                   {/* Accordion Header */}
                   <button
-                    onClick={() => setActiveId(isOpen ? service.id : service.id)}
+                    onClick={() => setActiveId(service.id)}
                     className="w-full p-6 text-left flex items-center justify-between gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4FF00]"
                     data-cursor="pointer"
                   >

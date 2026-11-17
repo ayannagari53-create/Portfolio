@@ -6,15 +6,15 @@ import { DEVELOPER_INFO, PORTRAIT_IMAGE } from '../data';
 
 interface HeroSectionProps {
   onOpenResume: () => void;
-  onOpenKairo: () => void;
+  onOpenAzi: () => void;
 }
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume, onOpenKairo }) => {
+export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume, onOpenAzi }) => {
   return (
     <section id="home" className="relative min-h-screen pt-32 pb-20 flex items-center justify-center overflow-hidden bg-grid-pattern">
-      {/* Background Decorative Glow Spheres */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#D4FF00]/10 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-10 left-10 w-[300px] h-[300px] bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none" />
+      {/* Background Decorative Glow Spheres (Blur-Free Radial Gradients) */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-[radial-gradient(circle,rgba(212,255,0,0.08)_0%,transparent_70%)] pointer-events-none" />
+      <div className="absolute bottom-10 left-10 w-[300px] h-[300px] rounded-full bg-[radial-gradient(circle,rgba(6,182,212,0.08)_0%,transparent_70%)] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
@@ -123,7 +123,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume, onOpenKa
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0b0c10] via-transparent to-transparent opacity-80" />
 
                   {/* Floating Badges inside frame */}
-                  <div className="absolute top-4 left-4 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-xs font-mono text-white">
+                  <div className="absolute top-4 left-4 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/85 border border-white/20 text-xs font-mono text-white">
                     <Terminal className="w-3.5 h-3.5 text-[#D4FF00]" />
                     <span>Ayan Nagari</span>
                   </div>
@@ -134,7 +134,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume, onOpenKa
                   </div>
 
                   {/* Bottom Text inside frame */}
-                  <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-black/70 backdrop-blur-md border border-white/10 space-y-1">
+                  <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-black/90 border border-white/10 space-y-1">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-mono text-[#D4FF00] uppercase font-semibold">
                         Gemini Live API & Full-Stack
@@ -149,17 +149,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume, onOpenKa
               </TiltCard>
 
               {/* Floating Orbiting Tech Badges outside card */}
-              <motion.div
+              <motion.button
+                type="button"
+                onClick={onOpenAzi}
                 animate={{ y: [0, -8, 0] }}
                 transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
-                className="absolute -bottom-6 -left-6 z-20 hidden sm:flex items-center gap-2 px-4 py-2.5 rounded-2xl glass-panel border border-[#D4FF00]/50 text-xs font-mono text-white shadow-xl"
+                className="absolute -bottom-6 -left-6 z-20 hidden sm:flex items-center gap-2 px-4 py-2.5 rounded-2xl glass-panel border border-[#D4FF00]/50 hover:border-[#D4FF00] text-xs font-mono text-white shadow-xl text-left transition-colors"
+                data-cursor="pointer"
+                data-cursor-text="AZI"
+                aria-label="Open AZI AI Assistant"
               >
                 <Cpu className="w-4 h-4 text-[#D4FF00]" />
                 <div>
-                  <div className="font-bold">Kairo AI Assistant</div>
-                  <div className="text-[10px] text-muted">Voice & Systems</div>
+                  <div className="font-bold">AZI AI Assistant</div>
+                  <div className="text-[10px] text-muted">Advanced Zenith Intelligence</div>
                 </div>
-              </motion.div>
+              </motion.button>
 
               <motion.div
                 animate={{ y: [0, 8, 0] }}

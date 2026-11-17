@@ -1,0 +1,75 @@
+{
+  "project_id": "shadow-ai",
+  "project_name": "Shadow AI (S.H.A.D.O.W AI)",
+  "aliases": ["shadow ai", "shadow", "s.h.a.d.o.w", "desktop assistant", "pyqt6"],
+  "category": "Cross-Platform Personal AI Assistant",
+  "overview": "Shadow AI (stylized S.H.A.D.O.W AI — 'The Ultimate Cross-Platform Personal AI Assistant') is a desktop personal AI assistant engineered by Ayan Nagari to provide real-time voice interaction, computer control, screen and webcam visual understanding, persistent memory, and autonomous multi-step task execution.",
+  "problem_statement": "Standard browser-based AI chatbots are isolated from the user's operating system, lack live visual awareness of what is on screen or in the physical room, and cannot execute local PC workflows or maintain proactive cross-session desktop context.",
+  "why_built": "Ayan wanted to build a true JARVIS-style cross-platform desktop companion that can hear, see, understand, and control a computer in real time using multimodal AI.",
+  "objectives": [
+    "Deliver low-latency real-time voice conversation via the Gemini Live API.",
+    "Enable visual awareness through screen capture and webcam vision.",
+    "Automate OS-level computer control (apps, windows, volume, settings) and multi-step Agent Mode workflows.",
+    "Package and distribute the assistant as a cross-platform desktop application for Windows, macOS, and Linux with a dedicated landing page."
+  ],
+  "features": [
+    "AI-powered conversational assistance",
+    "Real-time voice interaction (Gemini Live API)",
+    "Computer control (apps, windows, volume, settings)",
+    "Agent Mode (autonomous multi-step task execution)",
+    "Screen Vision",
+    "Webcam Vision",
+    "Morning Briefing",
+    "Proactive Assistance",
+    "Persistent Memory and contextual assistance",
+    "Hardware telemetry (CPU, RAM, GPU) & remote QR dashboard concept",
+    "Cross-platform desktop experience (Windows, macOS, Linux intended)"
+  ],
+  "implemented_features": [
+    "Vercel-hosted landing page live at https://shadow-ai-landing-page.vercel.app/.",
+    "Premium dark UI design identity (#07080A background, #00F2FE primary cyan accent, #7F00FF secondary purple accent).",
+    "Python desktop application components (PyQt6 UI, OS APIs, Gemini Live API integration) and PyInstaller executable packaging setup.",
+    "Interactive HUD simulator in the portfolio showcasing Morning Briefing, Screen Vision, Computer Control, Memory Recall, and Hardware Telemetry modes."
+  ],
+  "planned_features": [
+    "Resolving the desktop executable startup crash after API key entry.",
+    "End-to-end verification and production readiness across Windows, macOS, and Linux desktop installers.",
+    "Full verification of Agent Mode, Screen Vision, Webcam Vision, and proactive background workflows across all target OSes."
+  ],
+  "frontend": "Python PyQt6 desktop interface with a dark cyber HUD aesthetic (#07080A background, #00F2FE cyan, #7F00FF purple), plus a web landing page hosted on Vercel.",
+  "backend": "Python local desktop core orchestrating Gemini Live API streams, OS automation APIs, screen/webcam frame capture, hardware telemetry, and local memory storage.",
+  "ai_architecture": "Multimodal Gemini Live API streaming for real-time audio I/O, screen/webcam vision understanding, and multi-step Agent Mode task planning.",
+  "database": "Local persistent cross-session memory system (exact schema not stored inside this portfolio repository).",
+  "api_integrations": [
+    "Google Gemini Live API (multimodal voice & vision)",
+    "OS-level automation & hardware telemetry APIs"
+  ],
+  "authentication": "User-supplied API key configuration during desktop setup (where the startup crash occurs).",
+  "security": "Local desktop execution model keeping OS automation local to the user's machine; API key initialization stability is currently under investigation.",
+  "architecture": "Python desktop monolith packaged with PyInstaller: PyQt6 HUD Frontend <-> Local Python Agent/Automation Core + OS APIs <-> Gemini Live API.",
+  "implementation_details": "Landing page is deployed and live on Vercel. Desktop application components were built in Python with PyQt6 and packaged via PyInstaller. Because full desktop source is outside this portfolio repository and a critical crash remains open, not every feature or OS target is production-verified.",
+  "development_challenges": [
+    "Unresolved desktop startup crash occurring immediately after API key entry, involving Qt6Core.dll and Windows exception code 0xc0000409 (stack buffer overrun / Qt runtime conflict during PyInstaller-packaged execution).",
+    "Cross-platform packaging and runtime consistency across Windows, macOS, and Linux."
+  ],
+  "solutions": [
+    "Documented the exact Qt6Core.dll / 0xc0000409 crash point for targeted debugging of PyQt6 + PyInstaller runtime initialization.",
+    "Deployed the Shadow AI landing page separately on Vercel while desktop installer debugging continues."
+  ],
+  "deployment": "Landing page deployed on Vercel (https://shadow-ai-landing-page.vercel.app/). Desktop installer distribution is blocked/unverified as production-ready due to the startup crash.",
+  "current_status": "In Development / Landing Page Live (Desktop app has an unresolved Qt6Core.dll / 0xc0000409 startup crash after API key entry; not all features or platforms are production-ready).",
+  "future_scope": [
+    "Resolve Qt6Core.dll exception 0xc0000409 in packaged builds.",
+    "Verify and ship stable installers for Windows, macOS, and Linux.",
+    "Harden Agent Mode permissions and sandboxing."
+  ],
+  "documentation_sources": [
+    "Portfolio data & modal simulator (src/data.ts, src/components/ProjectDetailModal.tsx)",
+    "User-provided Shadow AI technical specification",
+    "Live landing page URL: https://shadow-ai-landing-page.vercel.app/"
+  ],
+  "links": {
+    "live": "https://shadow-ai-landing-page.vercel.app/"
+  },
+  "last_updated": "2026-11-16"
+}

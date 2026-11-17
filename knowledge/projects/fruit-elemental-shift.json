@@ -1,0 +1,52 @@
+{
+  "project_id": "fruit-elemental-shift",
+  "project_name": "Fruit Elemental Shift",
+  "aliases": ["fruit elemental shift", "fruit game", "elemental shift", "fruit-elemental-shift"],
+  "category": "Interactive Fruit-Based Game",
+  "overview": "Fruit Elemental Shift is a fruit-based interactive game developed by Ayan Nagari. Its verified core gameplay premise involves fruits appearing and flying through the game environment, where players interact with them through the game's mechanics.",
+  "problem_statement": "Exact design problem statement and game design document are not present in this portfolio repository.",
+  "why_built": "Developed by Ayan Nagari as an interactive fruit-based game project (specific inspiration and design goals are not documented in this portfolio repository).",
+  "objectives": [
+    "Create an interactive fruit-based game where fruits appear and fly through the game environment.",
+    "Support player interaction with flying fruits via the game's mechanics."
+  ],
+  "features": [
+    "Flying fruits appearing in the game environment",
+    "Interactive player mechanics for interacting with fruits"
+  ],
+  "implemented_features": [
+    "Verified at the overview level: fruits appearing and flying through the game environment with player interaction mechanics.",
+    "Detailed implemented feature list cannot be independently verified because the game's source code is not stored in this portfolio repository."
+  ],
+  "planned_features": [
+    "No planned roadmap or unimplemented feature list is documented in this repository."
+  ],
+  "frontend": "Not verified — game source code, UI screens, and rendering framework/engine are not present in this portfolio repository.",
+  "backend": "Not verified / not documented in this portfolio repository.",
+  "ai_architecture": "Not verified / none documented in this portfolio repository.",
+  "database": "Not verified / not documented in this portfolio repository.",
+  "api_integrations": [
+    "Not verified — no external API documentation or source code is available in this repository."
+  ],
+  "authentication": "Not verified / not documented in this portfolio repository.",
+  "security": "Not verified / not documented in this portfolio repository.",
+  "architecture": "Not verified — game engine, programming language, framework, input loop, and physics/movement implementation are not present in this portfolio repository.",
+  "implementation_details": "Repository inspection found zero source files, scripts, screenshots, gameplay recordings, or external repo links for Fruit Elemental Shift inside this portfolio workspace. Only the project overview provided for portfolio synchronization (fruits appearing and flying through the game environment with player interaction) is verified.",
+  "development_challenges": [
+    "Development challenges are not documented because the game source code and development logs are not available in this portfolio repository."
+  ],
+  "solutions": [
+    "Missing implementation details are explicitly flagged as unverified rather than fabricated."
+  ],
+  "deployment": "No live playable URL or public GitHub repository URL is linked or verified in this repository.",
+  "current_status": "Source Code & Media Unverified in Portfolio Repository (Overview verified: Interactive fruit-based game by Ayan Nagari; exact engine, language, elemental mechanics, screenshots, and deployment status are not present in this repository).",
+  "future_scope": [
+    "Link the game source repository, actual gameplay screenshots/recordings, engine/tech stack details, and playable demo URL once available."
+  ],
+  "documentation_sources": [
+    "User-provided Fruit Elemental Shift project specification",
+    "Repository search (confirmed no local game source files or gameplay screenshots exist in this workspace)"
+  ],
+  "links": {},
+  "last_updated": "2026-11-16"
+}

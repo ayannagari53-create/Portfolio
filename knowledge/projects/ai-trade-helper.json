@@ -1,0 +1,62 @@
+{
+  "project_id": "ai-trade-helper",
+  "project_name": "AI Trade Helper",
+  "aliases": ["ai trade helper", "trade helper", "trading", "fintech", "candlestick", "rsi", "macd"],
+  "category": "AI & FinTech — Market Decision Support Web Application",
+  "overview": "AI Trade Helper is a completed web project designed to make trade- and market-related information easier to understand through AI-assisted analysis, structured decision-support summaries, multi-indicator trend visualization, and objective risk-awareness insights.",
+  "problem_statement": "Traders and market learners often face information overload, fragmented technical indicators, and emotional decision-making during volatile market sessions, making it hard to synthesize chart trends into clear, objective risk assessments.",
+  "why_built": "Ayan built AI Trade Helper to simplify complex market and technical indicator data into structured, educational decision-support insights with transparent risk awareness rather than hype.",
+  "objectives": [
+    "Present market trends and technical indicators in a clean, readable web interface.",
+    "Synthesize indicator signals (RSI, MACD, Moving Averages) into structured AI-assisted summaries.",
+    "Emphasize risk awareness and avoid speculative profit guarantees or automated trade execution."
+  ],
+  "features": [
+    "AI-assisted market analysis & indicator synthesis",
+    "Interactive candlestick chart & volume visualization",
+    "Technical indicator overlays (RSI 14, MACD 12/26/9, 20 EMA / 50 SMA / 200 SMA)",
+    "Multi-ticker & timeframe exploration (BTC/USD, ETH/USD, SPY, NVDA; 1H, 4H, 1D, 1W)",
+    "Structured decision-support brief with support/resistance & volatility context",
+    "Explicit risk-awareness warnings"
+  ],
+  "implemented_features": [
+    "Completed web project with GitHub repository linked (https://github.com/ayannagari53-create/ai-trade-helper).",
+    "Verified in portfolio interactive demo (ProjectDetailModal.tsx): ticker selector, timeframe switcher, indicator toggles (RSI, MACD, 20 EMA / 50 SMA), SVG candlestick & volume canvas, AI Structured Decision Support Brief UI, and risk notice."
+  ],
+  "planned_features": [
+    "No unverified live brokerage execution, automated trading bots, or guaranteed financial prediction claims are implemented or planned as financial advice."
+  ],
+  "frontend": "React, TypeScript, and Tailwind CSS interactive dashboard with custom SVG/canvas candlestick charting and indicator toggles.",
+  "backend": "Python backend/indicator logic & Financial/AI API integration referenced in portfolio metadata; exact external repo backend files are not cloned in this workspace.",
+  "ai_architecture": "AI-assisted analytical synthesis layer combining technical indicator calculations with structured natural-language decision-support summaries and risk context.",
+  "database": "No database requirement verified in this portfolio repository (external repo internals not locally inspected).",
+  "api_integrations": [
+    "Financial market data APIs & AI analysis integration (referenced in portfolio tech stack; external repo source not inspected locally)"
+  ],
+  "authentication": "Not documented/required in portfolio showcase.",
+  "security": "Enforces strict informational/educational framing with explicit risk disclaimers and zero automated brokerage execution.",
+  "architecture": "Frontend React/TypeScript visualization canvas + indicator calculation layer + AI decision-support synthesis.",
+  "implementation_details": "Verified in src/data.ts and src/components/ProjectDetailModal.tsx. The portfolio includes a working interactive candlestick/indicator simulator UI. The external GitHub repository is linked, though its full source code is not stored locally in this portfolio workspace.",
+  "development_challenges": [
+    "Building a responsive client-side candlestick and indicator chart experience.",
+    "Maintaining strict analytical discipline—providing useful structured context without making fabricated trading guarantees or financial predictions."
+  ],
+  "solutions": [
+    "Built modular SVG candlestick rendering with toggleable RSI, MACD, and Moving Average overlays.",
+    "Embedded explicit volatility/risk context and educational disclaimers directly inside the decision-support brief."
+  ],
+  "deployment": "GitHub repository published at https://github.com/ayannagari53-create/ai-trade-helper (no separate live deployment URL linked in portfolio).",
+  "current_status": "Completed Web Project (GitHub repository linked and interactive showcase verified in portfolio).",
+  "future_scope": [
+    "Additional educational chart pattern explanations or portfolio risk-management calculators if desired."
+  ],
+  "documentation_sources": [
+    "Portfolio project entry (src/data.ts)",
+    "Interactive simulator implementation (src/components/ProjectDetailModal.tsx)",
+    "Linked GitHub URL: https://github.com/ayannagari53-create/ai-trade-helper (external repo not locally inspected)"
+  ],
+  "links": {
+    "github": "https://github.com/ayannagari53-create/ai-trade-helper"
+  },
+  "last_updated": "2026-11-16"
+}

@@ -5,7 +5,7 @@
     --bg-primary: #0b0c10;
     --bg-secondary: #12141a;
     --bg-card: #181b22;
-    --bg-glass: rgba(24, 27, 34, 0.75);
+    --bg-glass: rgba(20, 23, 30, 0.94);
     --border-color: rgba(255, 255, 255, 0.1);
     --text-primary: #f0f2f5;
     --text-muted: #94a3b8;
@@ -17,7 +17,7 @@
     --bg-primary: #f4f6f8;
     --bg-secondary: #ffffff;
     --bg-card: #eef2f6;
-    --bg-glass: rgba(255, 255, 255, 0.85);
+    --bg-glass: rgba(255, 255, 255, 0.96);
     --border-color: rgba(0, 0, 0, 0.12);
     --text-primary: #0f172a;
     --text-muted: #475569;
@@ -83,12 +83,14 @@
   box-shadow: 0 0 15px rgba(212, 255, 0, 0.25);
 }
 
-/* Glassmorphism */
+/* Panel Styling (Crisp & Blur-Free) */
 .glass-panel {
   background: var(--bg-glass);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border-color);
+}
+
+.text-muted {
+  color: var(--text-muted);
 }
 
 /* Custom Cursor Hide on Touch */

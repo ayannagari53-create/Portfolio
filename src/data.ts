@@ -1,6 +1,6 @@
 import { Project, ServiceItem, TimelineItem, TechItem } from './types';
 import ayanPortrait from './assets/images/ayan_portrait_1786554698643.jpg';
-import kairoPreview from './assets/images/kairo_ai_preview_1786554714938.jpg';
+import aziPreview from './assets/images/azi_preview_1786554714938.jpg';
 import weddingPreview from './assets/images/wedding_sites_preview_1786554731522.jpg';
 import growgenPreview from './assets/images/growgen_platform_preview_1786639275718.jpg';
 import shadowPreview from './assets/images/shadow_ai_preview_1786808781735.jpg';
@@ -9,6 +9,8 @@ import hackversePreview from './assets/images/hackverse_preview_1786810488460.jp
 import edutrackPreview from './assets/images/edutrack_preview_1786812386582.jpg';
 import aiTradeHelperPreview from './assets/images/ai_trade_helper_preview_1792477925661.jpg';
 import agriOnePreview from './assets/images/agrione_platform_preview_1792477942256.jpg';
+import athletixPreview from './assets/images/athletix_preview_1794893241813.jpg';
+import fruitElementalShiftPreview from './assets/images/fruit_elemental_shift_preview_1794895437185.jpg';
 
 export const PORTRAIT_IMAGE = ayanPortrait;
 
@@ -22,8 +24,8 @@ export const DEVELOPER_INFO = {
   corePhilosophy: "Learn. Build. Experiment. Repeat. I don't want to just learn technologies — I want to build with them.",
   currentlyExploring: ["AI", "Full-Stack Development", "Automation", "Modern Web Experiences"],
   socialLinks: {
-    instagram: "https://instagram.com/ayan_nagari_110",
-    instagramHandle: "ayan_nagari_110",
+    instagram: "https://www.instagram.com/web_hunter.03",
+    instagramHandle: "web_hunter.03",
     linkedin: "https://www.linkedin.com/in/ayan-nagari-429162377",
     linkedinHandle: "ayan-nagari-429162377",
     discordHandle: "ayannagari_110"
@@ -43,10 +45,10 @@ export const SERVICES: ServiceItem[] = [
       "Persistent Context & Memory Systems",
       "System Automation & Autonomous Tasks"
     ],
-    codeSnippet: `const assistant = new KairoAI({
+    codeSnippet: `const assistant = new AZI({
   memory: true,
-  voiceMode: 'realtime',
-  model: 'gemini-2.5-flash'
+  ragKnowledge: '/knowledge/*.json',
+  model: 'gemini-4-hydrogen'
 });`
   },
   {
@@ -111,8 +113,8 @@ export const TIMELINE: TimelineItem[] = [
   {
     year: "2026",
     title: "AI & Advanced Projects",
-    description: "Expanded into AI-powered applications, voice assistants (Kairo AI), Gemini Live API, system automation scripts, and React frameworks.",
-    tags: ["Python", "Gemini API", "Kairo AI", "React", "Node.js"]
+    description: "Expanded into AI-powered applications, personal AI assistants (Shadow AI, AZI), Gemini Live API, system automation scripts, and React frameworks.",
+    tags: ["Python", "Gemini API", "AZI", "React", "Node.js"]
   },
   {
     year: "NOW",
@@ -125,32 +127,28 @@ export const TIMELINE: TimelineItem[] = [
 
 export const TECH_STACK: TechItem[] = [
   // Languages
-  { name: "Python", category: "Languages", icon: "FileCode", level: 92, tag: "AI / Automation" },
-  { name: "Java", category: "Languages", icon: "Coffee", level: 85, tag: "OOP / Software" },
-  { name: "JavaScript", category: "Languages", icon: "Code2", level: 90, tag: "Web ES6+" },
-  { name: "HTML5", category: "Languages", icon: "Layout", level: 95, tag: "Semantic UI" },
-  { name: "CSS3", category: "Languages", icon: "Paintbrush", level: 92, tag: "Styling & Motion" },
-  { name: "SQL", category: "Languages", icon: "Database", level: 86, tag: "Queries & Schema" },
+  { name: "Python", category: "Languages", icon: "FileCode", tag: "AI / Automation" },
+  { name: "Java", category: "Languages", icon: "Coffee", tag: "OOP / Software" },
+  { name: "JavaScript", category: "Languages", icon: "Code2", tag: "Web ES6+" },
+  { name: "HTML5", category: "Languages", icon: "Layout", tag: "Semantic UI" },
+  { name: "CSS3", category: "Languages", icon: "Paintbrush", tag: "Styling & Motion" },
 
   // Web & Frameworks
-  { name: "React", category: "Web & Frameworks", icon: "Atom", level: 92, tag: "UI Engineering" },
-  { name: "Node.js", category: "Web & Frameworks", icon: "Server", level: 88, tag: "Backend Runtime" },
-  { name: "Tailwind CSS", category: "Web & Frameworks", icon: "Sparkles", level: 95, tag: "Modern Styling" },
-  { name: "Bootstrap", category: "Web & Frameworks", icon: "Box", level: 84, tag: "Grid Layouts" },
+  { name: "React", category: "Web & Frameworks", icon: "Atom", tag: "UI Engineering" },
+  { name: "Tailwind CSS", category: "Web & Frameworks", icon: "Sparkles", tag: "Modern Styling" },
+  { name: "Node.js", category: "Web & Frameworks", icon: "Server", tag: "Backend Runtime" },
 
   // AI & APIs
-  { name: "Gemini API", category: "AI & APIs", icon: "Cpu", level: 94, tag: "LLMs & Multimodal" },
-  { name: "AI APIs", category: "AI & APIs", icon: "Bot", level: 90, tag: "OpenAI / Claude" },
-  { name: "REST APIs", category: "AI & APIs", icon: "Network", level: 92, tag: "Express / JSON" },
-  { name: "Voice AI", category: "AI & APIs", icon: "Mic", level: 89, tag: "TTS & Audio STT" },
+  { name: "REST APIs", category: "AI & APIs", icon: "Network", tag: "Express / JSON" },
+  { name: "Gemini API", category: "AI & APIs", icon: "Cpu", tag: "LLMs & Multimodal" },
+  { name: "OpenAI API", category: "AI & APIs", icon: "Bot", tag: "AI Integration" },
 
   // Databases & Tools
-  { name: "PostgreSQL", category: "Databases & Tools", icon: "Database", level: 85, tag: "Relational DB" },
-  { name: "MongoDB", category: "Databases & Tools", icon: "HardDrive", level: 82, tag: "NoSQL Storage" },
-  { name: "Git", category: "Databases & Tools", icon: "GitBranch", level: 90, tag: "Version Control" },
-  { name: "Docker", category: "Databases & Tools", icon: "Box", level: 86, tag: "Containers" },
-  { name: "VS Code", category: "Databases & Tools", icon: "Terminal", level: 96, tag: "Dev Environment" },
-  { name: "Vercel", category: "Databases & Tools", icon: "Cloud", level: 88, tag: "Deployment" }
+  { name: "PostgreSQL", category: "Databases & Tools", icon: "Database", tag: "Relational DB" },
+  { name: "Supabase", category: "Databases & Tools", icon: "HardDrive", tag: "Backend & DB" },
+  { name: "Git & GitHub", category: "Databases & Tools", icon: "GitBranch", tag: "Version Control" },
+  { name: "VS Code", category: "Databases & Tools", icon: "Terminal", tag: "Code Editor" },
+  { name: "Vercel", category: "Databases & Tools", icon: "Cloud", tag: "Deployment" }
 ];
 
 export const PROJECTS: Project[] = [
@@ -209,24 +207,24 @@ export const PROJECTS: Project[] = [
     challengesAndImplementation: "Eliminating hallucination risks in agricultural advice by pairing probabilistic computer vision with a strict deterministic agronomy rule matrix before presenting actionable recommendations to farmers."
   },
   {
-    id: "kairo-ai",
-    title: "🚀 KAIRO AI — Personal AI Assistant",
-    subtitle: "Voice-First Autonomous System & Memory Assistant",
+    id: "azi",
+    title: "🚀 AZI — Personal AI Assistant",
+    subtitle: "Advanced Zenith Intelligence • Voice, RAG & Android",
     category: "ai",
-    overview: "Intelligent personal assistant designed for natural voice interaction, system control, autonomous task execution, and memory capabilities.",
+    overview: "AZI (Advanced Zenith Intelligence) is Ayan's personal AI assistant and portfolio technical representative, alongside a native Android AI assistant built with Kotlin and Jetpack Compose in Android Studio.",
     highlights: [
-      "Real-Time Voice Interaction & Audio Synthesis",
-      "System Automation & File/Task Execution",
-      "Contextual Long-Term Memory System",
-      "Autonomous Multi-Step Task Execution",
-      "Multi-Language Support & Conversational Intelligence",
-      "Real-Time AI Conversations powered by Gemini API"
+      "Portfolio Technical Representative (Dynamic RAG + Gemini)",
+      "Native Android Architecture (Kotlin & Jetpack Compose)",
+      "Tap-to-Talk Voice Interaction & Custom Splash UI",
+      "Structured Personal & Project Knowledge Base",
+      "Secure Server-Side AI API Integration",
+      "Planned Wake-Word & Context-Aware Mobile Actions"
     ],
-    techStack: ["Python", "Gemini Live API", "System Automation", "Voice AI"],
-    image: kairoPreview,
+    techStack: ["Kotlin", "Jetpack Compose", "Gemini API", "RAG", "Android Studio"],
+    image: aziPreview,
     liveUrl: "#",
     featured: true,
-    demoType: "kairo"
+    demoType: "azi"
   },
   {
     id: "wedding-websites",
@@ -383,5 +381,41 @@ export const PROJECTS: Project[] = [
     liveUrl: "#",
     featured: true,
     demoType: "edutrack"
+  },
+  {
+    id: "athletix",
+    title: "🏆 ATHLETIX — Sports Events Platform",
+    subtitle: "Full-Stack Sports Events & Community Platform",
+    category: "web",
+    overview: "A modern, full-stack sports events platform designed for students and sports communities. It allows users to discover sports events, explore event details, browse events by sport, date, and location, and access registration information. It also includes student login functionality, event tracking, and a responsive event calendar.",
+    highlights: [
+      "Discover Sports Events & Explore Event Details",
+      "Browse Events by Sport, Date & Location",
+      "Access Event Registration Information",
+      "Student Login Functionality",
+      "Event Tracking for Participants",
+      "Responsive Event Calendar"
+    ],
+    techStack: ["Next.js", "React", "Tailwind CSS", "Supabase"],
+    image: athletixPreview,
+    featured: true,
+    demoType: "athletix"
+  },
+  {
+    id: "fruit-elemental-shift",
+    title: "🍉 FRUIT ELEMENTAL SHIFT — Interactive Fruit Game",
+    subtitle: "Interactive Fruit-Based Game by Ayan Nagari",
+    category: "software",
+    overview: "Fruit Elemental Shift is a fruit-based interactive game developed by Ayan Nagari. Gameplay involves fruits appearing and flying through the game environment, where players interact with them through the game's mechanics.",
+    highlights: [
+      "Fruits Appearing & Flying Through the Game Environment",
+      "Player Interaction Through Core Game Mechanics",
+      "Interactive Fruit-Based Gameplay Experience",
+      "Source Code & Engine Details Not Yet Linked in Portfolio"
+    ],
+    techStack: ["Interactive Game", "Flying Fruit Spawns", "Player Interaction"],
+    image: fruitElementalShiftPreview,
+    featured: true,
+    demoType: "fruit-elemental-shift"
   }
 ];

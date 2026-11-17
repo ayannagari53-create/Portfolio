@@ -1,0 +1,70 @@
+{
+  "project_id": "azi",
+  "project_name": "AZI (Advanced Zenith Intelligence)",
+  "aliases": ["azi", "advanced zenith intelligence", "android ai assistant", "android assistant", "azi assistant", "personal ai assistant", "voice assistant"],
+  "category": "Personal AI Assistant / Android Application & Portfolio Technical Representative",
+  "overview": "AZI stands for Advanced Zenith Intelligence. It serves both as Ayan Nagari's personal AI assistant and portfolio technical representative, and as his Android AI assistant project inspired by JARVIS, Siri, and Google Assistant—designed to deliver conversational intelligence, voice interaction, and mobile assistance on Android.",
+  "problem_statement": "Building a practical, responsive personal AI assistant tailored for mobile Android devices as well as acting as an accurate, always-available technical representative inside Ayan's developer portfolio.",
+  "why_built": "Inspired by JARVIS, Siri, and Google Assistant, Ayan wanted a practical, native-feeling Android AI assistant with a refined UI, voice interaction, and reliable mobile integration—alongside an interactive portfolio AI that knows his real engineering work deeply.",
+  "objectives": [
+    "Build a practical Android AI assistant with conversational intelligence and voice interaction.",
+    "Deliver a refined Android UI featuring a custom splash screen, assistant home screen, and clean navigation structure.",
+    "Integrate AI APIs securely while leveraging native Android capabilities.",
+    "Serve as Ayan's live portfolio technical representative backed by structured personal and project JSON knowledge."
+  ],
+  "features": [
+    "AI-powered conversational intelligence",
+    "Voice-based interaction & tap-to-talk functionality",
+    "Planned wake-word activation",
+    "Android-native functionality & context-aware assistance",
+    "Custom splash screen",
+    "Premium assistant home screen and navigation structure",
+    "Secure AI API integration",
+    "Portfolio technical representative persona (live in this portfolio via Gemini + dynamic RAG over /knowledge JSON files)"
+  ],
+  "implemented_features": [
+    "Portfolio AZI Technical Representative: Live in this portfolio with structured JSON knowledge retrieval (personal identity, BCA education, skills, currently learning, journey, social profiles, and 10 projects) powered by Gemini API.",
+    "Android architecture transition from Python-priority hybrid design to Kotlin and Jetpack Compose in Android Studio.",
+    "Defined UI structure (custom splash screen, assistant home screen, navigation) and tap-to-talk / AI API integration design.",
+    "Interactive AI & Voice Playground preview inside the portfolio project modal."
+  ],
+  "planned_features": [
+    "Wake-word activation on Android.",
+    "Full context-aware native Android system actions and device control.",
+    "Public Android APK release and external repository verification (Android source code is not stored in this web portfolio repo, so exact native build completion is unverified here)."
+  ],
+  "frontend": "Android native UI built with Kotlin and Jetpack Compose in Android Studio (custom splash screen, assistant home screen, and Compose navigation); plus React + Tailwind CSS chat modal inside this portfolio.",
+  "backend": "Express /api/chat server-side RAG + Gemini proxy inside this portfolio; direct or proxied AI API integration on Android (earlier architecture explored Python-based backend components before pivoting to native Kotlin/Android).",
+  "ai_architecture": "On the portfolio web app: dynamic JSON RAG retrieval + Gemini API ('gemini-4-hydrogen') technical representative separating structured knowledge from visitor conversation history. On Android: AI API integration designed for conversational and tap-to-talk mobile assistance.",
+  "database": "Structured filesystem JSON knowledge base (/knowledge/*.json and /knowledge/projects/*.json) on the portfolio side; Android persistence/context storage details are not present in this repository.",
+  "api_integrations": [
+    "Gemini API (portfolio technical representative via @google/genai)",
+    "Android AI & speech/voice APIs"
+  ],
+  "authentication": "Server-side GEMINI_API_KEY configuration in this portfolio; secure API integration patterns required for Android builds.",
+  "security": "API keys kept strictly server-side via environment variables in the portfolio backend; secure key handling emphasized for Android.",
+  "architecture": "Android app evolved from an earlier Python-priority hybrid assistant architecture into a native Android architecture using Kotlin and Jetpack Compose in Android Studio. Portfolio assistant uses dynamic JSON knowledge retrieval + Express + Gemini.",
+  "implementation_details": "Key architectural pivot: Ayan initially explored Python-based components in a hybrid assistant architecture, then transitioned AZI's mobile implementation to Kotlin + Jetpack Compose so the assistant can use native Android lifecycle, UI rendering, and device APIs directly. Advanced Android capabilities like wake-word activation remain planned/unverified unless inspected in the Android source.",
+  "development_challenges": [
+    "Bridging Python-centric AI tooling with smooth native Android mobile UX.",
+    "Designing a reliable tap-to-talk and future wake-word voice pipeline within Android background/permission constraints.",
+    "Keeping portfolio AI responses strictly factual across personal, academic, and multi-project contexts without hallucinating."
+  ],
+  "solutions": [
+    "Pivoted the mobile architecture from a Python-priority hybrid approach to native Kotlin + Jetpack Compose in Android Studio.",
+    "Implemented dynamic JSON RAG separation in the portfolio so personal and project knowledge can be updated without rebuilding the assistant."
+  ],
+  "deployment": "Portfolio AZI assistant is deployed live with this web portfolio; Android app distribution/Play Store deployment is not yet published or verified.",
+  "current_status": "In Development (Kotlin & Jetpack Compose Android implementation in progress; Portfolio AZI Technical Representative is active).",
+  "future_scope": [
+    "Implement and verify reliable wake-word activation on Android.",
+    "Expand context-aware Android system actions (reminders, app launching, device controls).",
+    "Sync shared knowledge and memory cleanly across mobile and web."
+  ],
+  "documentation_sources": [
+    "User-provided AZI (Advanced Zenith Intelligence) technical specification",
+    "Portfolio AZI RAG & Gemini implementation (server.ts, src/knowledge/, src/components/AziChatModal.tsx)"
+  ],
+  "links": {},
+  "last_updated": "2026-11-16"
+}

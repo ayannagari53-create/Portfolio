@@ -29,12 +29,14 @@ import {
   LineChart,
   Sprout,
   Github,
-  SlidersHorizontal
+  SlidersHorizontal,
+  Trophy,
+  Gamepad2
 } from 'lucide-react';
 
 interface ProjectsSectionProps {
   onSelectProject: (project: Project) => void;
-  onOpenKairo: () => void;
+  onOpenAzi: () => void;
 }
 
 const KEY_METRICS = [
@@ -113,7 +115,7 @@ const cardItemVariants = {
   },
 };
 
-export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProject, onOpenKairo }) => {
+export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProject, onOpenAzi }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [filterCategory, setFilterCategory] = useState<'all' | 'ai' | 'fintech' | 'agritech' | 'web'>('all');
   const metricsGridRef = useRef<HTMLDivElement>(null);
@@ -306,20 +308,20 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
         </div>
 
         {/* Carousel / Slider Navigator Tabs */}
-        <div className="flex items-center justify-between mb-8 pb-4 border-b border-white/10">
-          <div className="flex items-center gap-3">
+        <div className="flex items-center justify-between gap-3 mb-8 pb-4 border-b border-white/10">
+          <div className="flex items-center gap-2 sm:gap-3 overflow-x-auto pb-1">
             {PROJECTS.map((proj, idx) => (
               <button
                 key={proj.id}
                 onClick={() => setActiveIndex(idx)}
-                className={`px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all duration-300 flex items-center gap-2 ${
+                className={`shrink-0 px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all duration-300 flex items-center gap-2 ${
                   activeIndex === idx
                     ? 'bg-[#D4FF00] text-[#0b0c10] shadow-[0_0_15px_rgba(212,255,0,0.4)]'
                     : 'bg-white/5 text-slate-300 hover:bg-white/10'
                 }`}
                 data-cursor="pointer"
               >
-                <span>0{idx + 1}.</span>
+                <span>{String(idx + 1).padStart(2, '0')}.</span>
                 <span className="hidden sm:inline">{proj.title.split('—')[0]}</span>
               </button>
             ))}
@@ -352,10 +354,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
-            transition={{ duration: 0.5, ease: 'easeInOut' }}
-            onMouseEnter={handleCardMouseEnter}
-            onMouseLeave={handleCardMouseLeave}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center glass-panel p-6 sm:p-8 rounded-3xl border border-white/20 shadow-2xl relative overflow-hidden gsap-reveal cursor-pointer transition-colors"
+            transition={{ duration: 0.4, ease: 'easeInOut' }}
+            className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center glass-panel p-6 sm:p-8 rounded-3xl border border-white/20 shadow-2xl relative overflow-hidden transition-colors hover:border-[#D4FF00]/60"
           >
             {/* Left Info Column */}
             <div className="lg:col-span-6 space-y-6">
@@ -366,7 +366,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                     <LineChart className="w-3.5 h-3.5 text-cyan-400" />
                   ) : currentProject.demoType === 'agrione' ? (
                     <Sprout className="w-3.5 h-3.5 text-emerald-400" />
-                  ) : currentProject.demoType === 'kairo' ? (
+                  ) : currentProject.demoType === 'azi' ? (
                     <Rocket className="w-3.5 h-3.5" />
                   ) : currentProject.demoType === 'growgen' ? (
                     <TrendingUp className="w-3.5 h-3.5" />
@@ -378,6 +378,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                     <GraduationCap className="w-3.5 h-3.5" />
                   ) : currentProject.demoType === 'edutrack' ? (
                     <School className="w-3.5 h-3.5" />
+                  ) : currentProject.demoType === 'athletix' ? (
+                    <Trophy className="w-3.5 h-3.5 text-[#D4FF00]" />
+                  ) : currentProject.demoType === 'fruit-elemental-shift' ? (
+                    <Gamepad2 className="w-3.5 h-3.5 text-[#D4FF00]" />
                   ) : (
                     <Heart className="w-3.5 h-3.5" />
                   )}
@@ -436,7 +440,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                       ? 'View Project'
                       : currentProject.demoType === 'agrione'
                       ? 'View Project'
-                      : currentProject.demoType === 'kairo'
+                      : currentProject.demoType === 'azi'
                       ? 'View Project'
                       : currentProject.demoType === 'growgen'
                       ? 'View Platform'
@@ -448,6 +452,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                       ? 'View Portal'
                       : currentProject.demoType === 'cybershield'
                       ? 'View Experience'
+                      : currentProject.demoType === 'athletix'
+                      ? 'Project Details'
+                      : currentProject.demoType === 'fruit-elemental-shift'
+                      ? 'Project Details'
                       : 'View Websites'}
                   </span>
                 </button>
@@ -478,14 +486,14 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                   </a>
                 )}
 
-                {currentProject.demoType === 'kairo' && (
+                {currentProject.demoType === 'azi' && (
                   <button
-                    onClick={onOpenKairo}
+                    onClick={onOpenAzi}
                     className="px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider font-heading transition-colors border border-white/15 flex items-center gap-2"
                     data-cursor="pointer"
                   >
                     <Sparkles className="w-4 h-4 text-[#D4FF00]" />
-                    <span>Test Kairo AI Live</span>
+                    <span>Test AZI Live</span>
                   </button>
                 )}
               </div>
@@ -553,10 +561,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                   transition={{ type: 'spring', stiffness: 350, damping: 20 }}
                   className={`metric-card-item glass-panel p-5 sm:p-6 rounded-2xl border ${metric.border} bg-[#12141a]/80 flex flex-col justify-between space-y-3 relative overflow-hidden group transition-colors duration-300 shadow-lg will-change-transform cursor-pointer`}
                 >
-                  {/* Subtle Top Glow Background Accent */}
+                  {/* Subtle Top Accent (Blur-Free) */}
                   <div
-                    className="absolute -top-10 -right-10 w-24 h-24 rounded-full blur-2xl opacity-20 pointer-events-none transition-opacity group-hover:opacity-50"
-                    style={{ backgroundColor: metric.accent }}
+                    className="absolute -top-10 -right-10 w-24 h-24 rounded-full opacity-15 pointer-events-none transition-opacity group-hover:opacity-30"
+                    style={{ background: `radial-gradient(circle, ${metric.accent}, transparent 70%)` }}
                   />
 
                   {/* Header: Icon & Badge */}
@@ -685,8 +693,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                       referrerPolicy="no-referrer"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-                    <span className="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-md bg-black/85 text-[10px] font-mono text-[#D4FF00] border border-[#D4FF00]/40 font-bold backdrop-blur-md shadow-md">
-                      0{idx + 1}
+                    <span className="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-md bg-black/90 text-[10px] font-mono text-[#D4FF00] border border-[#D4FF00]/40 font-bold shadow-md">
+                      {String(idx + 1).padStart(2, '0')}
                     </span>
                   </div>
 

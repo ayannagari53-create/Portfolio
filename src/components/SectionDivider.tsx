@@ -56,10 +56,6 @@ export const SectionDivider: React.FC<SectionDividerProps> = ({
                 <stop offset="100%" stopColor={secondaryColor} stopOpacity="0" />
               </linearGradient>
 
-              <filter id={`glow-filter-${uniqueId}`} x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="3" result="blur" />
-                <feComposite in="SourceGraphic" in2="blur" operator="over" />
-              </filter>
             </defs>
 
             {/* Background ambient undulating wave */}
@@ -84,7 +80,6 @@ export const SectionDivider: React.FC<SectionDividerProps> = ({
               d="M0,60 C360,20 540,95 720,60 C900,25 1080,95 1440,60"
               stroke={`url(#grad-wave-2-${uniqueId})`}
               strokeWidth="2.5"
-              filter={`url(#glow-filter-${uniqueId})`}
               fill="none"
               animate={{
                 d: [
@@ -100,7 +95,6 @@ export const SectionDivider: React.FC<SectionDividerProps> = ({
             <motion.circle
               r="3.5"
               fill={accentColor}
-              filter={`url(#glow-filter-${uniqueId})`}
               animate={{
                 cx: [200, 720, 1240, 720, 200],
                 cy: [60, 60, 60, 60, 60],
@@ -234,10 +228,10 @@ export const SectionDivider: React.FC<SectionDividerProps> = ({
       {variant === 'gradient-beam' && (
         <div className="w-full relative flex items-center justify-center max-w-6xl mx-auto px-4">
           <div className="relative w-full flex items-center justify-center">
-            {/* Soft Ambient Glow */}
+            {/* Soft Ambient Glow (Blur-Free) */}
             <div
-              className="absolute h-8 w-3/4 rounded-full blur-xl opacity-20 pointer-events-none"
-              style={{ backgroundColor: accentColor }}
+              className="absolute h-8 w-3/4 rounded-full opacity-10 pointer-events-none"
+              style={{ background: `radial-gradient(ellipse at center, ${accentColor}, transparent 70%)` }}
             />
 
             {/* Tapered Neon Beam Line */}
@@ -250,7 +244,7 @@ export const SectionDivider: React.FC<SectionDividerProps> = ({
 
             {/* Traveling Light Pulse */}
             <motion.div
-              className="absolute h-[3px] w-32 rounded-full blur-[1px]"
+              className="absolute h-[3px] w-32 rounded-full"
               style={{
                 background: `linear-gradient(90deg, transparent, ${accentColor}, #ffffff, ${accentColor}, transparent)`,
               }}
@@ -271,7 +265,7 @@ export const SectionDivider: React.FC<SectionDividerProps> = ({
       {/* Optional Central Tech Badge or Flow Indicator */}
       {label && (
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-auto">
-          <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0b0c10]/90 backdrop-blur-md border border-white/15 text-[10px] font-mono tracking-widest uppercase text-slate-300 shadow-[0_0_15px_rgba(0,0,0,0.8)]">
+          <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0b0c10]/95 border border-white/15 text-[10px] font-mono tracking-widest uppercase text-slate-300 shadow-[0_0_15px_rgba(0,0,0,0.8)]">
             <span
               className="w-1.5 h-1.5 rounded-full animate-ping"
               style={{ backgroundColor: accentColor }}

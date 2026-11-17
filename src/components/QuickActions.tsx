@@ -16,18 +16,18 @@ import { DEVELOPER_INFO } from '../data';
 
 interface QuickActionsProps {
   onOpenResume: () => void;
-  onOpenKairo: () => void;
+  onOpenAzi: () => void;
 }
 
 export const QuickActions: React.FC<QuickActionsProps> = ({
   onOpenResume,
-  onOpenKairo,
+  onOpenAzi,
 }) => {
   const [isVisible, setIsVisible] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [copiedAction, setCopiedAction] = useState<string | null>(null);
 
-  const discordId = "ayannagari_110";
+  const discordId = DEVELOPER_INFO.socialLinks.discordHandle;
 
   // Track scroll position to reveal when scrolled past the Hero section
   useEffect(() => {
@@ -96,7 +96,7 @@ export const QuickActions: React.FC<QuickActionsProps> = ({
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 15, scale: 0.92 }}
                 transition={{ duration: 0.22, ease: 'easeOut' }}
-                className="glass-panel p-3 rounded-2xl border border-white/20 shadow-[0_15px_40px_rgba(0,0,0,0.6)] backdrop-blur-xl bg-[#0b0c10]/95 flex flex-col gap-2 min-w-[230px] border-[#D4FF00]/30"
+                className="glass-panel p-3 rounded-2xl border border-white/20 shadow-[0_15px_40px_rgba(0,0,0,0.6)] bg-[#0b0c10]/95 flex flex-col gap-2 min-w-[230px] border-[#D4FF00]/30"
               >
                 <div className="flex items-center justify-between pb-2 border-b border-white/10 px-2 pt-1">
                   <span className="text-[11px] font-mono font-bold text-[#D4FF00] uppercase tracking-wider flex items-center gap-1.5">
@@ -158,12 +158,12 @@ export const QuickActions: React.FC<QuickActionsProps> = ({
                   )}
                 </button>
 
-                {/* 3. Chat with Kairo AI */}
+                {/* 3. Chat with AZI */}
                 <button
-                  id="qa-open-kairo"
+                  id="qa-open-azi"
                   onClick={() => {
                     setIsExpanded(false);
-                    onOpenKairo();
+                    onOpenAzi();
                   }}
                   className="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl bg-gradient-to-r from-[#D4FF00]/15 to-cyan-500/15 hover:from-[#D4FF00]/25 hover:to-cyan-500/25 border border-[#D4FF00]/30 text-left text-xs font-mono transition-all group"
                 >
@@ -173,11 +173,11 @@ export const QuickActions: React.FC<QuickActionsProps> = ({
                     </div>
                     <div className="flex flex-col">
                       <span className="font-bold text-[#D4FF00] flex items-center gap-1">
-                        Kairo AI Assistant
+                        AZI Assistant
                         <Sparkles className="w-3 h-3" />
                       </span>
                       <span className="text-[10px] text-slate-300 font-sans">
-                        Ask questions about Ayan
+                        Project & engineering intelligence
                       </span>
                     </div>
                   </div>
@@ -200,7 +200,7 @@ export const QuickActions: React.FC<QuickActionsProps> = ({
           </AnimatePresence>
 
           {/* Quick Action Floating Cluster / Pill */}
-          <div className="flex items-center gap-2 bg-[#0b0c10]/90 p-1.5 rounded-full border border-white/20 shadow-[0_10px_30px_rgba(0,0,0,0.5)] backdrop-blur-xl">
+          <div className="flex items-center gap-2 bg-[#0b0c10]/95 p-1.5 rounded-full border border-white/20 shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
             {/* Direct Quick Download CV Button */}
             <button
               id="fab-download-cv"

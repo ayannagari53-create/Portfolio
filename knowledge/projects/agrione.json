@@ -1,0 +1,84 @@
+{
+  "project_id": "agrione",
+  "project_name": "AgriOne",
+  "aliases": ["agrione", "agri one", "agriculture platform", "crop disease", "farming ai"],
+  "category": "AI-Powered Agriculture Technology (AgriTech)",
+  "overview": "AgriOne is an intelligent digital agriculture platform designed to connect farmers with agricultural information, AI-powered advisory, crop intelligence, weather and soil insights, and farm management services. Its core architectural philosophy is: AI interprets -> Rule Engine validates and calculates -> User receives actionable decision support.",
+  "problem_statement": "Farmers routinely deal with unpredictable microclimates, unexpected crop blights, soil nutrient depletion, and opaque market pricing. Conventional agricultural advisory is often slow, inaccessible to rural smallholders, or lacks scientific cross-validation, while pure LLM/AI outputs risk hallucinating unsafe agricultural advice.",
+  "why_built": "Ayan built AgriOne to give farmers structured, trustworthy decision support by combining computer vision and AI interpretation with deterministic agronomic rules rather than relying on unvalidated AI guesses.",
+  "objectives": [
+    "Connect farmers with actionable crop health, soil, and weather intelligence.",
+    "Eliminate AI hallucination risk by validating probabilistic model outputs with a deterministic agronomic rule engine.",
+    "Support multilingual and accessible interaction for regional farmers.",
+    "Provide per-user farm data persistence and modular farm management tools."
+  ],
+  "features": [
+    "AI Farmer Assistant",
+    "Crop Disease Detection and Image Analysis from leaf imagery",
+    "Soil Health Analysis (moisture, pH, crop recommendations)",
+    "Smart Irrigation Guidance",
+    "Weather and Crop Intelligence",
+    "Crop Recommendation",
+    "Mandi and Market Price Information",
+    "Farm Management",
+    "Daily Field Activity Checklist",
+    "Equipment and Maintenance Management",
+    "Farmer-to-Market Marketplace",
+    "Livestock and Dairy Information",
+    "Satellite and Drone-Based Agricultural Intelligence",
+    "Agricultural Finance and Insurance Information",
+    "Farm Analytics and Notifications",
+    "Multilingual and Voice-Based Interaction (English, Hindi, Punjabi, Telugu)"
+  ],
+  "implemented_features": [
+    "Core hybrid workflow design: AI interpretation followed by deterministic agronomic rule-engine validation.",
+    "Interactive portfolio demonstration of the Crop Disease Scanner, Soil & Weather Telemetry (soil moisture, pH, ambient weather, rain forecast, irrigation rule output), and Multilingual Advisory preview (English, Hindi, Punjabi, Telugu).",
+    "React / Next.js frontend architecture, Node.js + Express server layer, and separate Python AI/processing service architecture.",
+    "Initial SQLite persistence setup and Google AI Studio / Google Cloud Run development workflow."
+  ],
+  "planned_features": [
+    "Full production verification of all 16 agricultural modules (including Drone/Satellite NDVI aerial map uploads, live APMC Mandi wholesale webhooks, automated LoRaWAN/pump relays, farmer-to-farmer equipment rental marketplace, livestock/dairy, and finance/insurance).",
+    "Complete PostgreSQL migration using Neon.",
+    "Fully verified Google OAuth workflow, account registration, and per-user farm data persistence in production."
+  ],
+  "frontend": "React / Next.js with TypeScript and Tailwind CSS (AgriTech UI/UX design system, telemetry dashboard, crop scanner interface, and multilingual advisory views).",
+  "backend": "Node.js with Express server paired with a separate Python backend service for AI and agronomic rule-engine processing.",
+  "ai_architecture": "Two-stage hybrid pipeline: probabilistic Computer Vision / AI models interpret leaf imagery and farmer queries, and a deterministic Agronomy Rule Engine validates and calculates scientific treatment/irrigation thresholds before presenting advice.",
+  "database": "Started with SQLite for local/initial persistence, with a planned migration to PostgreSQL hosted on Neon for per-user farm data persistence. Exact production schema is not present inside this portfolio repo and remains unverified here.",
+  "api_integrations": [
+    "AI & Computer Vision inference APIs (Python service)",
+    "Weather and agricultural telemetry data integrations (planned/in-progress)",
+    "Google OAuth (investigated for user authentication)"
+  ],
+  "authentication": "Per-user farm data persistence with Google OAuth integration and account registration investigated; production OAuth flow is not verified in this portfolio repository.",
+  "security": "Rule-engine validation layer prevents unverified probabilistic AI hallucinations from reaching farmers directly; authentication/OAuth security still under active development.",
+  "architecture": "Three-tier modular architecture: React/Next.js frontend -> Node.js/Express application server -> Separate Python AI & Agronomy Rule Engine service -> SQLite / planned Neon PostgreSQL database.",
+  "implementation_details": "Verified inside this portfolio via src/data.ts and src/components/ProjectDetailModal.tsx (interactive Crop Disease Scanner, Soil & Weather Telemetry, Multilingual Advisory, and Working vs Planned roadmap). The external GitHub repository (ayannagari53-create/agrione) is linked, but its full source code is not cloned in this workspace, so individual external module completeness is not independently verified here.",
+  "development_challenges": [
+    "Preventing AI hallucinations in critical agricultural treatment recommendations.",
+    "Database connection configuration and reliable persistent storage across SQLite and planned Neon PostgreSQL migration.",
+    "Setting up per-user authentication, Google OAuth, and account registration cleanly.",
+    "Coordinating a Node.js/Express server with a separate Python AI processing backend."
+  ],
+  "solutions": [
+    "Introduced a deterministic Agronomy Rule Engine as a mandatory validation gate between AI interpretation and user output.",
+    "Separated AI/image processing into a dedicated Python backend service.",
+    "Documented working vs. planned modules transparently rather than overstating unbuilt features."
+  ],
+  "deployment": "Developed using Google AI Studio and Google Cloud Run as part of the development and deployment workflow; full production multi-module deployment is not verified.",
+  "current_status": "Active Development / Hybrid Architecture Prototype (Core AI + Rule Engine concept and portfolio interactive demo verified; external repo modules, Neon PostgreSQL migration, and OAuth/external data pipelines still under development or unverified).",
+  "future_scope": [
+    "Complete Neon PostgreSQL migration and verified Google OAuth multi-user persistence.",
+    "Integrate live APMC Mandi wholesale market APIs and multispectral drone/satellite NDVI analytics.",
+    "Expand offline/voice-first regional language support for rural farmers."
+  ],
+  "documentation_sources": [
+    "Portfolio data & modal simulator (src/data.ts, src/components/ProjectDetailModal.tsx)",
+    "User-provided AgriOne architecture & development specification",
+    "Linked GitHub URL: https://github.com/ayannagari53-create/agrione (source not locally inspected)"
+  ],
+  "links": {
+    "github": "https://github.com/ayannagari53-create/agrione"
+  },
+  "last_updated": "2026-11-16"
+}

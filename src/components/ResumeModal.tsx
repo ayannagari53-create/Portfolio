@@ -28,7 +28,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
+      <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/90 overflow-y-auto">
         <motion.div
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -148,11 +148,11 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
               <div className="space-y-3">
                 <div className="p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-sm font-bold text-white font-heading">KAIRO AI — Personal Assistant</h3>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#D4FF00]/20 text-[#D4FF00]">Python & Gemini API</span>
+                    <h3 className="text-sm font-bold text-white font-heading">AZI — Personal AI Assistant</h3>
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#D4FF00]/20 text-[#D4FF00]">Kotlin, Python & Gemini API</span>
                   </div>
                   <p className="text-xs text-slate-300 font-sans">
-                    Intelligent voice-first assistant with real-time speech interaction, system execution, context memory, and autonomous task handling.
+                    Advanced Zenith Intelligence: portfolio technical representative with dynamic RAG retrieval plus a native Android assistant engineered with Kotlin & Jetpack Compose.
                   </p>
                 </div>
 
@@ -186,19 +186,19 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono">
                 <div className="p-2.5 rounded-lg bg-black/40 border border-white/10">
                   <span className="text-muted block text-[10px]">LANGUAGES</span>
-                  <span className="text-white font-bold">Python, Java, JS, SQL</span>
+                  <span className="text-white font-bold">Python, Java, JS, HTML5, CSS3</span>
                 </div>
                 <div className="p-2.5 rounded-lg bg-black/40 border border-white/10">
                   <span className="text-muted block text-[10px]">WEB & UI</span>
-                  <span className="text-white font-bold">React, Tailwind, Node</span>
+                  <span className="text-white font-bold">React, Tailwind CSS, Node.js</span>
                 </div>
                 <div className="p-2.5 rounded-lg bg-black/40 border border-white/10">
                   <span className="text-muted block text-[10px]">AI & APIS</span>
-                  <span className="text-white font-bold">Gemini API, Voice AI</span>
+                  <span className="text-white font-bold">Gemini API, OpenAI API, REST APIs</span>
                 </div>
                 <div className="p-2.5 rounded-lg bg-black/40 border border-white/10">
-                  <span className="text-muted block text-[10px]">DATABASES</span>
-                  <span className="text-white font-bold">PostgreSQL, MongoDB</span>
+                  <span className="text-muted block text-[10px]">DB & TOOLS</span>
+                  <span className="text-white font-bold">PostgreSQL, Supabase, Git & GitHub, Vercel</span>
                 </div>
               </div>
             </div>

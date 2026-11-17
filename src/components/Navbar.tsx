@@ -5,10 +5,10 @@ import { Sun, Moon, Menu, X, Bot, Sparkles, ArrowUpRight } from 'lucide-react';
 interface NavbarProps {
   theme: 'dark' | 'light';
   toggleTheme: () => void;
-  onOpenKairo: () => void;
+  onOpenAzi: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme, onOpenKairo }) => {
+export const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme, onOpenAzi }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
@@ -67,7 +67,7 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme, onOpenKairo 
               AN
             </div>
             <div className="flex flex-col">
-              <span className="font-heading font-extrabold text-lg sm:text-xl tracking-tight leading-none text-var(--text-primary) flex items-center gap-1">
+              <span className="font-heading font-extrabold text-lg sm:text-xl tracking-tight leading-none text-[var(--text-primary)] flex items-center gap-1">
                 AYAN NAGARI
                 <span className="inline-block w-2 h-2 rounded-full bg-[#D4FF00] animate-pulse" />
               </span>
@@ -78,7 +78,7 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme, onOpenKairo 
           </a>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden md:flex items-center gap-1 bg-black/20 dark:bg-black/40 p-1.5 rounded-full border border-white/10 backdrop-blur-md">
+          <nav className="hidden md:flex items-center gap-1 bg-[#12141a]/90 dark:bg-[#0b0c10]/90 p-1.5 rounded-full border border-white/10">
             {navLinks.map((link) => {
               const isActive = activeSection === link.id;
               return (
@@ -116,16 +116,16 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme, onOpenKairo 
               <span className="truncate max-w-[150px]">Available for work</span>
             </div>
 
-            {/* Ask Kairo AI Button */}
+            {/* Ask AZI Assistant Button */}
             <button
-              onClick={onOpenKairo}
+              onClick={onOpenAzi}
               className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#181b22] dark:bg-white/10 hover:bg-[#D4FF00]/20 hover:border-[#D4FF00] border border-white/15 text-xs font-medium text-white transition-all duration-300 shadow-sm"
-              aria-label="Ask Kairo AI assistant"
+              aria-label="Ask AZI technical assistant"
               data-cursor="pointer"
-              data-cursor-text="KAIRO"
+              data-cursor-text="AZI"
             >
               <Bot className="w-3.5 h-3.5 text-[#D4FF00] animate-bounce" />
-              <span className="hidden sm:inline font-mono">Ask Kairo AI</span>
+              <span className="hidden sm:inline font-mono">Ask AZI</span>
               <Sparkles className="w-3 h-3 text-[#D4FF00]" />
             </button>
 
@@ -146,7 +146,7 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme, onOpenKairo 
             {/* Mobile Menu Toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-white hover:text-[#D4FF00] focus-visible:ring-2 focus-visible:ring-[#D4FF00]"
+              className="md:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-[var(--text-primary)] hover:text-[#D4FF00] focus-visible:ring-2 focus-visible:ring-[#D4FF00]"
               aria-label="Toggle Navigation Menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -191,12 +191,12 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme, onOpenKairo 
                 <button
                   onClick={() => {
                     setMobileMenuOpen(false);
-                    onOpenKairo();
+                    onOpenAzi();
                   }}
                   className="flex-1 py-2.5 px-4 rounded-xl bg-[#D4FF00] text-[#0b0c10] font-bold text-xs flex items-center justify-center gap-2"
                 >
                   <Bot className="w-4 h-4" />
-                  Chat with Kairo AI
+                  Chat with AZI
                 </button>
               </div>
             </div>

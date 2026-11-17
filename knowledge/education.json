@@ -1,0 +1,31 @@
+{
+  "degree": "Bachelor of Computer Applications (BCA)",
+  "status": "Currently pursuing (2025 - Present)",
+  "academic_focus_areas": [
+    "Computer Science",
+    "AI Software",
+    "Database Systems",
+    "Web Architecture",
+    "Programming Fundamentals"
+  ],
+  "technologies_and_languages_studied": [
+    "Python",
+    "Java",
+    "JavaScript",
+    "HTML5",
+    "CSS3",
+    "React",
+    "Node.js",
+    "PostgreSQL",
+    "Git & GitHub"
+  ],
+  "academic_learning_approach": "Combining BCA coursework fundamentals (OOP in Java, database systems, algorithms/data structures concepts, and web technologies) with hands-on real-world AI and full-stack software builds.",
+  "undisclosed_fields": {
+    "college_name": null,
+    "current_semester": null,
+    "grades_or_cgpa": null,
+    "graduation_date": null
+  },
+  "accuracy_rule": "Do not invent Ayan's college name, semester, grades, academic awards, or graduation date.",
+  "last_updated": "2026-11-16"
+}

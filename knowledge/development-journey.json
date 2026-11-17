@@ -1,0 +1,32 @@
+{
+  "overview": "Ayan Nagari's development journey reflects a hands-on 'Learn. Build. Experiment. Repeat.' mindset—progressing from core web and programming fundamentals in 2025 to full-stack engineering and personal AI assistants in 2026.",
+  "timeline": [
+    {
+      "period": "2025",
+      "milestone": "Started Coding & Web Development",
+      "details": "Learned programming fundamentals, HTML5, CSS3, JavaScript, and Java. Built foundational interactive frontend web projects without external frameworks (CyberShield, HackVerse Academy) as well as responsive UI demos (EduTrack, Wedding Websites, GrowGen)."
+    },
+    {
+      "period": "2026",
+      "milestone": "Transition to AI-Powered Applications & Personal Assistants",
+      "details": "Expanded into Python, Gemini API, Gemini Live API, React, and Node.js. Built AI-assisted web applications (AI Trade Helper, AgriOne), explored cross-platform multimodal desktop assistants (Shadow AI), and began developing AZI (Advanced Zenith Intelligence)."
+    },
+    {
+      "period": "NOW",
+      "milestone": "Full-Stack Engineering, Native Android & Real-World Products",
+      "details": "Focusing on turning ideas into working full-stack and mobile products—evolving AZI from a Python-priority hybrid design to native Kotlin + Jetpack Compose on Android, building structured RAG intelligence for his portfolio, refining AgriOne's backend/database architecture, and planning Athletix with Next.js and Supabase."
+    }
+  ],
+  "problem_solving_approach": [
+    "Start with a clear real-world problem and user workflow before choosing tools.",
+    "Use deterministic validation (such as AgriOne's agronomic rule engine) when AI outputs alone could be unreliable.",
+    "Pivot architectures pragmatically when needed (e.g., shifting AZI Android from Python-priority hybrid to native Kotlin + Jetpack Compose).",
+    "Document implemented features honestly alongside unresolved challenges and planned work."
+  ],
+  "professional_experience_status": {
+    "employment_history": [],
+    "internships": [],
+    "commercial_client_claims": "None documented. Do not fabricate employment history, internships, or unverified client contracts."
+  },
+  "last_updated": "2026-11-16"
+}

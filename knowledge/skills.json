@@ -1,0 +1,51 @@
+{
+  "languages": [
+    "Python",
+    "Java",
+    "JavaScript",
+    "HTML5",
+    "CSS3"
+  ],
+  "web_and_frameworks": [
+    "React",
+    "Tailwind CSS",
+    "Node.js"
+  ],
+  "ai_and_apis": [
+    "REST APIs",
+    "Gemini API",
+    "OpenAI API"
+  ],
+  "databases_and_tools": [
+    "PostgreSQL",
+    "Supabase",
+    "Git & GitHub",
+    "VS Code",
+    "Vercel"
+  ],
+  "also_used_in_specific_projects": [
+    "Kotlin & Jetpack Compose (Android Studio — AZI Android project)",
+    "Next.js (AgriOne exploration & Athletix planned architecture)",
+    "TypeScript (Portfolio, AI Trade Helper, EduTrack, AgriOne)",
+    "PyQt6 & PyInstaller (Shadow AI desktop components)"
+  ],
+  "service_areas": [
+    {
+      "name": "AI Development",
+      "description": "Building intelligent applications and AI assistants using modern AI APIs, voice interaction, automation, and memory systems."
+    },
+    {
+      "name": "Web Development",
+      "description": "Creating responsive, modern, and interactive websites with clean interfaces, smooth animations, and REST API backends."
+    },
+    {
+      "name": "Software Development",
+      "description": "Developing desktop applications, automation tools, and software solutions for everyday workflows."
+    },
+    {
+      "name": "Digital Experiences",
+      "description": "Combining technology and UI/UX design to build engaging, responsive dark-themed web applications."
+    }
+  ],
+  "last_updated": "2026-11-16"
+}

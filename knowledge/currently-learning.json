@@ -1,0 +1,41 @@
+{
+  "section_name": "Currently Learning",
+  "summary": "Ayan actively learns by building real-world software, shifting toward native Android AI assistants, full-stack Supabase/Next.js apps, multi-agent AI workflows, and production database migrations.",
+  "technologies_currently_learning": [
+    "Kotlin & Jetpack Compose for native Android AI assistant development (AZI)",
+    "Next.js & Supabase full-stack database and authentication workflows (Athletix)",
+    "PostgreSQL cloud migration (Neon) & OAuth persistence (AgriOne)",
+    "Cross-platform Python desktop packaging & PyQt6/Qt6 runtime debugging (Shadow AI)"
+  ],
+  "programming_languages_studying": [
+    "Kotlin (Android development)",
+    "Python (AI services, automation, desktop tooling)",
+    "JavaScript / TypeScript (full-stack web development)"
+  ],
+  "frameworks_exploring": [
+    "Jetpack Compose",
+    "Next.js",
+    "Multi-Agent AI Frameworks"
+  ],
+  "development_tools_in_use": [
+    "VS Code",
+    "Android Studio",
+    "Git & GitHub",
+    "Google AI Studio",
+    "Google Cloud Run",
+    "Vercel"
+  ],
+  "ai_technologies_experimenting_with": [
+    "Gemini API & Gemini Live API (multimodal voice & vision)",
+    "Retrieval-Augmented Generation (RAG) & structured knowledge bases",
+    "Hybrid AI + Deterministic Rule Engine validation pipelines"
+  ],
+  "new_and_active_projects": [
+    "AZI (Android AI Assistant with Kotlin & Jetpack Compose)",
+    "Athletix (Next.js + Supabase sports events platform)",
+    "AgriOne (AI + agronomic rule engine platform & Neon PostgreSQL migration)",
+    "Shadow AI (cross-platform desktop AI assistant)"
+  ],
+  "note": "Not every technology in skills.json is currently being learned from scratch; this file tracks active learning and exploration areas.",
+  "last_updated": "2026-11-16"
+}

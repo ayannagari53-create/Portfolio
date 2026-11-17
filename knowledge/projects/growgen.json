@@ -1,0 +1,52 @@
+{
+  "project_id": "growgen",
+  "project_name": "GrowGen",
+  "aliases": ["growgen", "grow gen", "digital growth"],
+  "category": "Web — Digital Growth Platform Concept",
+  "overview": "GrowGen is a modern digital growth platform concept focusing on business and technology growth, combining clean responsive UI, animated sections, and interactive growth metric visualization.",
+  "problem_statement": "Presenting growth analytics and modern digital services in a clean, engaging landing experience.",
+  "why_built": "Built as an interactive web UI/UX project exploring modern landing pages, responsive layouts, and dynamic metric sliders.",
+  "objectives": [
+    "Create a clean, modern growth-focused web platform concept.",
+    "Demonstrate interactive traffic/conversion scaling UI."
+  ],
+  "features": [
+    "Modern responsive UI",
+    "Animated landing sections",
+    "Interactive growth metrics simulator (traffic scale, monthly visits, conversion, engagement)"
+  ],
+  "implemented_features": [
+    "Responsive web UI concept and interactive Growth Metrics Simulator verified in ProjectDetailModal.tsx."
+  ],
+  "planned_features": [
+    "Concept project — not tied to a live SaaS backend."
+  ],
+  "frontend": "HTML, CSS, JavaScript, responsive web design.",
+  "backend": "None (frontend concept).",
+  "ai_architecture": "None.",
+  "database": "None.",
+  "api_integrations": [
+    "None"
+  ],
+  "authentication": "None.",
+  "security": "Static frontend concept.",
+  "architecture": "Responsive HTML/CSS/JS frontend with interactive metric calculations.",
+  "implementation_details": "Verified in src/data.ts and ProjectDetailModal.tsx.",
+  "development_challenges": [
+    "Balancing visual animation polish with clean readability across viewports."
+  ],
+  "solutions": [
+    "Used clean section hierarchy and lightweight responsive styling."
+  ],
+  "deployment": "Showcased in portfolio.",
+  "current_status": "Completed Frontend Concept.",
+  "future_scope": [
+    "Can be extended with real analytics integrations if developed into a full product."
+  ],
+  "documentation_sources": [
+    "src/data.ts",
+    "src/components/ProjectDetailModal.tsx"
+  ],
+  "links": {},
+  "last_updated": "2026-11-16"
+}

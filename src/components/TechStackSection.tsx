@@ -132,22 +132,6 @@ export const TechStackSection: React.FC = () => {
                   {item.category}
                 </span>
               </div>
-
-              {/* Progress Meter Bar */}
-              <div className="space-y-1 pt-1">
-                <div className="flex justify-between text-[10px] font-mono text-muted">
-                  <span>Proficiency</span>
-                  <span className="text-[#D4FF00] font-bold">{item.level}%</span>
-                </div>
-                <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    animate={{ width: `${item.level}%` }}
-                    transition={{ duration: 0.8, ease: 'easeOut' }}
-                    className="h-full bg-gradient-to-r from-lime-400 to-[#D4FF00] rounded-full shadow-[0_0_8px_#D4FF00]"
-                  />
-                </div>
-              </div>
             </motion.div>
           ))}
         </motion.div>

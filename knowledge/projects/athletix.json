@@ -1,0 +1,67 @@
+{
+  "project_id": "athletix",
+  "project_name": "Athletix",
+  "aliases": ["athletix", "sports events", "sports platform", "student sports", "event calendar"],
+  "category": "Full-Stack Web Application / Sports Events Platform",
+  "overview": "Athletix is a modern, full-stack sports events platform designed for students, athletes, colleges, and sports communities. It simplifies sports event discovery, registration access, and participation tracking through sport/date/location filtering, student accounts, and a responsive event calendar.",
+  "problem_statement": "Students and college sports communities often struggle to discover upcoming tournaments, filter events by sport, date, or location, access verified registration links, and track events they plan to join in one centralized mobile-friendly place.",
+  "why_built": "Ayan designed Athletix to give students, athletes, and campus sports communities a dedicated, dark-themed, responsive hub for discovering and tracking sports events.",
+  "objectives": [
+    "Simplify sports event discovery across colleges and student communities.",
+    "Provide structured browsing by sport, date, location, and calendar view.",
+    "Support student authentication, personal event tracking, and clear registration links."
+  ],
+  "features": [
+    "Sports event discovery",
+    "Events organized by sport",
+    "Event filtering by date and location",
+    "Calendar-based responsive event browsing",
+    "Detailed event information pages",
+    "Registration links & information access",
+    "Student authentication & student accounts",
+    "Personal event tracking",
+    "About Us section & animated landing page",
+    "Responsive mobile-friendly dark interface"
+  ],
+  "implemented_features": [
+    "Project architecture, visual identity (premium dark interface with neon orange and purple direction), and feature specification defined.",
+    "Added to Ayan's portfolio showcase with verified description and stack (Next.js, React, Tailwind CSS, Supabase)."
+  ],
+  "planned_features": [
+    "Full implementation in VS Code using Next.js, React, Tailwind CSS, and a new Supabase project.",
+    "Live Supabase student authentication, event database tables, personal event tracking persistence, and calendar filtering.",
+    "Production deployment on Vercel (no live URL or GitHub repository is published/verified yet)."
+  ],
+  "frontend": "Next.js with React and Tailwind CSS, featuring a responsive desktop/mobile dark interface with lightweight animations and neon orange/purple identity.",
+  "backend": "Next.js server/API capabilities paired with Supabase backend services.",
+  "ai_architecture": "None — Athletix is a traditional full-stack web platform focused on event discovery, authentication, and database-backed tracking rather than AI generation.",
+  "database": "Supabase (PostgreSQL-backed) planned for events, sports categories, student accounts, and personal event tracking.",
+  "api_integrations": [
+    "Supabase Client / Auth / Database APIs (planned)"
+  ],
+  "authentication": "Supabase Auth planned for student login and personal event tracking accounts.",
+  "security": "Row-level security (RLS) and Supabase Auth session management planned for student accounts.",
+  "architecture": "Next.js + React + Tailwind CSS frontend hosted on Vercel, backed by Supabase for PostgreSQL data storage and student authentication.",
+  "implementation_details": "Selected stack is Next.js, React, Tailwind CSS, Supabase, and Vercel deployment, planned for development in VS Code. No external source repository or live URL is linked in this portfolio yet, so live functionality is not yet verified in a repository.",
+  "development_challenges": [
+    "Designing a fast, responsive event calendar and multi-criteria filter (sport, date, location) that works smoothly on mobile screens.",
+    "Structuring Supabase tables and authentication cleanly for student accounts and event tracking."
+  ],
+  "solutions": [
+    "Chose Next.js + Tailwind CSS for responsive UI and lightweight animations, and Supabase for unified PostgreSQL database + authentication.",
+    "Kept live/GitHub links omitted in the portfolio until the repository and Vercel deployment are published."
+  ],
+  "deployment": "Planned for Vercel deployment with a dedicated Supabase backend project (not yet deployed).",
+  "current_status": "Planned / Architecture & Design Defined (Not yet verified as implemented or deployed in a public repository).",
+  "future_scope": [
+    "Complete VS Code implementation and Supabase database/auth setup.",
+    "Deploy to Vercel and add verified live & GitHub repository links.",
+    "Potential team registration or campus organizer dashboards."
+  ],
+  "documentation_sources": [
+    "Portfolio project entry (src/data.ts)",
+    "User-provided Athletix technical specification"
+  ],
+  "links": {},
+  "last_updated": "2026-11-16"
+}

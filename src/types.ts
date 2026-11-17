@@ -10,7 +10,7 @@ export interface Project {
   githubUrl?: string;
   liveUrl?: string;
   featured?: boolean;
-  demoType: 'ai-trade-helper' | 'agrione' | 'kairo' | 'wedding' | 'growgen' | 'shadow' | 'cybershield' | 'hackverse' | 'edutrack' | 'general';
+  demoType: 'ai-trade-helper' | 'agrione' | 'athletix' | 'azi' | 'fruit-elemental-shift' | 'wedding' | 'growgen' | 'shadow' | 'cybershield' | 'hackverse' | 'edutrack' | 'general';
   tagline?: string;
   problemStatement?: string;
   proposedSolution?: string;
@@ -40,16 +40,15 @@ export interface TechItem {
   name: string;
   category: 'Languages' | 'Web & Frameworks' | 'AI & APIs' | 'Databases & Tools';
   icon: string;
-  level: number; // 1-100
   tag: string;
 }
 
 export interface ChatMessage {
   id: string;
-  sender: 'user' | 'kairo';
+  sender: 'user' | 'azi';
   text: string;
   timestamp: string;
-  isOffline?: boolean;
+  isError?: boolean;
 }
 
 export interface ContactFormData {

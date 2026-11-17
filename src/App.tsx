@@ -11,7 +11,7 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { CustomCursor } from './components/CustomCursor';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
-import { KairoChatModal } from './components/KairoChatModal';
+import { AziChatModal } from './components/AziChatModal';
 import { ResumeModal } from './components/ResumeModal';
 import { ProjectDetailModal } from './components/ProjectDetailModal';
 import { SectionDivider } from './components/SectionDivider';
@@ -24,7 +24,7 @@ export default function App() {
     return (saved as 'dark' | 'light') || 'dark';
   });
 
-  const [isKairoOpen, setIsKairoOpen] = useState(false);
+  const [isAziOpen, setIsAziOpen] = useState(false);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
@@ -40,34 +40,17 @@ export default function App() {
     localStorage.setItem('theme', theme);
   }, [theme]);
 
-  // GSAP ScrollTrigger Setup with Scrubbing Opacity/Blur Effects
+  // GSAP ScrollTrigger Setup for Crisp Staggered Entrance Animations
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
-    // Hero Section Scrub Out
-    const heroEl = document.getElementById('home');
-    if (heroEl) {
-      gsap.to(heroEl, {
-        opacity: 0.3,
-        filter: 'blur(8px)',
-        ease: 'power1.in',
-        scrollTrigger: {
-          trigger: heroEl,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 0.8,
-        },
-      });
-    }
-
-    // Main Sections Scrub (Opacity & Blur) & Staggered Reveal
     const sectionIds = ['services', 'about', 'tech-stack', 'projects', 'contact'];
 
     sectionIds.forEach((id) => {
       const sectionEl = document.getElementById(id);
       if (!sectionEl) return;
 
-      // 1. Inner Elements Staggered Reveal on Viewport Entrance
+      // Inner Elements Staggered Reveal on Viewport Entrance (no blur)
       const revealChildren = sectionEl.querySelectorAll('.gsap-reveal');
       if (revealChildren.length > 0) {
         gsap.fromTo(
@@ -92,28 +75,6 @@ export default function App() {
           }
         );
       }
-
-      // 2. Scrubbed Focus Effect (Fades in & clears blur as active, fades & blurs as leaving)
-      const scrubTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionEl,
-          start: 'top bottom', // starts when top of section enters bottom of viewport
-          end: 'bottom top',   // ends when bottom of section leaves top of viewport
-          scrub: 0.8,
-        },
-      });
-
-      scrubTl
-        .fromTo(
-          sectionEl,
-          { opacity: 0.35, filter: 'blur(6px)' },
-          { opacity: 1, filter: 'blur(0px)', duration: 0.35, ease: 'power1.out' }
-        )
-        .to(
-          sectionEl,
-          { opacity: 0.35, filter: 'blur(6px)', duration: 0.35, ease: 'power1.in' },
-          '+=0.3'
-        );
     });
 
     return () => {
@@ -137,14 +98,14 @@ export default function App() {
       <Navbar
         theme={theme}
         toggleTheme={toggleTheme}
-        onOpenKairo={() => setIsKairoOpen(true)}
+        onOpenAzi={() => setIsAziOpen(true)}
       />
 
       {/* Main Page Layout */}
       <main id="main-content">
         <HeroSection
           onOpenResume={() => setIsResumeOpen(true)}
-          onOpenKairo={() => setIsKairoOpen(true)}
+          onOpenAzi={() => setIsAziOpen(true)}
         />
 
         <SectionDivider
@@ -183,7 +144,7 @@ export default function App() {
 
         <ProjectsSection
           onSelectProject={(project) => setSelectedProject(project)}
-          onOpenKairo={() => setIsKairoOpen(true)}
+          onOpenAzi={() => setIsAziOpen(true)}
         />
 
         <SectionDivider
@@ -203,13 +164,13 @@ export default function App() {
       {/* Floating Quick Actions (visible after scrolling past Hero) */}
       <QuickActions
         onOpenResume={() => setIsResumeOpen(true)}
-        onOpenKairo={() => setIsKairoOpen(true)}
+        onOpenAzi={() => setIsAziOpen(true)}
       />
 
       {/* Interactive Modals */}
-      <KairoChatModal
-        isOpen={isKairoOpen}
-        onClose={() => setIsKairoOpen(false)}
+      <AziChatModal
+        isOpen={isAziOpen}
+        onClose={() => setIsAziOpen(false)}
       />
 
       <ResumeModal
@@ -218,11 +179,12 @@ export default function App() {
       />
 
       <ProjectDetailModal
+        key={selectedProject?.id ?? 'closed'}
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
-        onOpenKairo={() => {
+        onOpenAzi={() => {
           setSelectedProject(null);
-          setIsKairoOpen(true);
+          setIsAziOpen(true);
         }}
       />
     </div>

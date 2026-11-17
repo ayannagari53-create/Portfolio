@@ -1,0 +1,55 @@
+{
+  "project_id": "hackverse",
+  "project_name": "HackVerse Academy",
+  "aliases": ["hackverse", "hackverse academy", "ethical hacking", "cybersecurity learning"],
+  "category": "Web — Cybersecurity Learning Platform Prototype",
+  "overview": "HackVerse Academy is a static frontend prototype for a cybersecurity and ethical hacking learning platform, built purely with HTML5, CSS3, and Vanilla JavaScript, featuring a simulated lab terminal, Matrix canvas animation, course curriculum cards, and accessible FAQ accordions.",
+  "problem_statement": "Exploring how an interactive ethical hacking education platform can engage learners with terminal-style feedback using only native browser APIs.",
+  "why_built": "To practice Canvas API rendering, accessible UI components (FAQ accordions, custom cursors), and interactive Vanilla JS state without frameworks.",
+  "objectives": [
+    "Build an interactive terminal simulator (help, scan, analyze, report, clear).",
+    "Render a performant Matrix digital rain effect using HTML5 Canvas.",
+    "Demonstrate course enrollment UI and keyboard-accessible FAQ accordions."
+  ],
+  "features": [
+    "Interactive simulated lab terminal (help, scan, analyze, report, clear)",
+    "HTML5 Canvas Matrix digital rain animation",
+    "Course curriculum cards with simulated enrollment toast feedback",
+    "Custom cursor & hover glow interactions",
+    "Keyboard-accessible FAQ accordion system"
+  ],
+  "implemented_features": [
+    "Complete static frontend UI prototype including interactive terminal simulator, course cards, and FAQ accordions verified in the portfolio modal."
+  ],
+  "planned_features": [
+    "Backend course persistence and real lab sandboxes are outside the scope of this static frontend prototype."
+  ],
+  "frontend": "Semantic HTML5, CSS3 animations, HTML5 Canvas API, and Vanilla JavaScript.",
+  "backend": "None (static client-side prototype).",
+  "ai_architecture": "None.",
+  "database": "None.",
+  "api_integrations": [
+    "None (simulated terminal & enrollment feedback only)"
+  ],
+  "authentication": "None.",
+  "security": "Strictly simulated client-side terminal commands—performs no real network probing or scanning.",
+  "architecture": "Static HTML5 + CSS3 + Canvas API + Vanilla JS.",
+  "implementation_details": "Verified in src/data.ts and ProjectDetailModal.tsx.",
+  "development_challenges": [
+    "Synchronizing Matrix canvas animation smoothness alongside interactive terminal DOM updates."
+  ],
+  "solutions": [
+    "Used requestAnimationFrame for the Canvas loop and clean client-side command parsing."
+  ],
+  "deployment": "Static frontend prototype (no live URL linked).",
+  "current_status": "Completed Frontend Prototype.",
+  "future_scope": [
+    "Could be connected to a backend LMS if expanded beyond a UI prototype."
+  ],
+  "documentation_sources": [
+    "src/data.ts",
+    "src/components/ProjectDetailModal.tsx"
+  ],
+  "links": {},
+  "last_updated": "2026-11-16"
+}

@@ -1,0 +1,39 @@
+{
+  "instagram": {
+    "platform": "Instagram",
+    "username": "web_hunter.03",
+    "handle": "@web_hunter.03",
+    "url": "https://www.instagram.com/web_hunter.03",
+    "source_in_portfolio": "src/data.ts (DEVELOPER_INFO.socialLinks), ContactSection.tsx, Footer.tsx, ResumeModal.tsx"
+  },
+  "linkedin": {
+    "platform": "LinkedIn",
+    "username": "ayan-nagari-429162377",
+    "url": "https://www.linkedin.com/in/ayan-nagari-429162377",
+    "description": "Ayan Nagari's official LinkedIn profile for professional networking, project collaborations, and developer connections.",
+    "source_in_portfolio": "src/data.ts (DEVELOPER_INFO.socialLinks), ContactSection.tsx, Footer.tsx, ResumeModal.tsx"
+  },
+  "github": {
+    "platform": "GitHub",
+    "username": "ayannagari53-create",
+    "url": "https://github.com/ayannagari53-create",
+    "notable_repositories_in_portfolio": [
+      "https://github.com/ayannagari53-create/agrione",
+      "https://github.com/ayannagari53-create/ai-trade-helper"
+    ],
+    "source_in_portfolio": "src/data.ts (PROJECTS githubUrl links)"
+  },
+  "discord": {
+    "platform": "Discord",
+    "handle": "ayannagari_110",
+    "source_in_portfolio": "src/data.ts (DEVELOPER_INFO.socialLinks.discordHandle) and QuickActions.tsx"
+  },
+  "public_contact_methods": [
+    "Portfolio Contact Form (#contact section) for AI Development, Web Development, Software Development, Digital Experiences, or General Inquiries",
+    "Instagram: https://www.instagram.com/web_hunter.03 (@web_hunter.03)",
+    "LinkedIn: https://www.linkedin.com/in/ayan-nagari-429162377",
+    "Discord: @ayannagari_110"
+  ],
+  "non_public_info_note": "No direct personal phone number or private email address is published in the public portfolio UI; never fabricate or expose private contact details.",
+  "last_updated": "2026-11-16"
+}

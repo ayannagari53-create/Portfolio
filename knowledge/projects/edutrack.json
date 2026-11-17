@@ -1,0 +1,56 @@
+{
+  "project_id": "edutrack",
+  "project_name": "EduTrack",
+  "aliases": ["edutrack", "edu track", "school management", "college portal", "attendance", "gpa"],
+  "category": "Web — Academic Portal Frontend Demo",
+  "overview": "EduTrack is a single-page, accessible frontend demo for a school/college management portal featuring a Student/Teacher role toggle, interactive attendance tracker with dynamic percentage calculation, automatic GPA/grade scorecard, weekly timetable grid, campus notice board, and teacher administration forms using in-memory client state.",
+  "problem_statement": "Academic portals are often cluttered and hard to navigate; Ayan wanted to prototype a clean, accessible, role-based Student & Teacher dashboard.",
+  "why_built": "Built to practice React + TypeScript state management, real-time GPA/attendance calculations, ARIA accessibility, and role-based UI views.",
+  "objectives": [
+    "Support seamless switching between Student View and Teacher View.",
+    "Compute attendance percentages and weighted cumulative GPA dynamically from client state.",
+    "Provide teacher forms to publish notices and enroll students in session state."
+  ],
+  "features": [
+    "Role-based portal switching (Student View / Teacher View)",
+    "Interactive attendance tracker with real-time percentage calculation",
+    "Academic results scorecard with automatic weighted GPA calculation",
+    "Weekly timetable schedule grid",
+    "Campus notice board with tags and priority labels",
+    "Teacher administration console (add notices, enroll students in UI state)"
+  ],
+  "implemented_features": [
+    "All dashboard, attendance, GPA results, timetable, notice board, and teacher console tabs implemented in React + TypeScript + Tailwind CSS with in-memory state (verified directly in ProjectDetailModal.tsx)."
+  ],
+  "planned_features": [
+    "Backend database persistence is intentionally omitted because EduTrack is a frontend-only demo."
+  ],
+  "frontend": "React, TypeScript, Tailwind CSS, Framer Motion, accessible ARIA landmarks.",
+  "backend": "None (in-memory client state frontend demo).",
+  "ai_architecture": "None.",
+  "database": "In-memory client React state only.",
+  "api_integrations": [
+    "None"
+  ],
+  "authentication": "Client-side role switcher (Student / Teacher demo state).",
+  "security": "Client-side demonstration only.",
+  "architecture": "Single-page React + TypeScript component architecture with reactive attendance and GPA state calculations.",
+  "implementation_details": "Verified directly in ProjectDetailModal.tsx (calculateAttendancePercentage, calculateOverallGPA, and interactive Student/Teacher tabs).",
+  "development_challenges": [
+    "Managing interconnected in-memory state updates (attendance %, GPA computation, notice publishing) cleanly across role switches."
+  ],
+  "solutions": [
+    "Used derived calculation helpers (calculateAttendancePercentage, calculateOverallGPA) and unified React state."
+  ],
+  "deployment": "Showcased interactively inside the portfolio.",
+  "current_status": "Completed Frontend Demo.",
+  "future_scope": [
+    "Add backend API + PostgreSQL/Supabase persistence if converted into a production campus portal."
+  ],
+  "documentation_sources": [
+    "src/data.ts",
+    "src/components/ProjectDetailModal.tsx"
+  ],
+  "links": {},
+  "last_updated": "2026-11-16"
+}

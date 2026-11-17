@@ -1,0 +1,54 @@
+{
+  "project_id": "wedding-websites",
+  "project_name": "Wedding Websites",
+  "aliases": ["wedding", "wedding websites", "rsvp"],
+  "category": "Web — Custom Interactive Digital Experiences",
+  "overview": "Custom responsive wedding platforms uniting couple stories, multi-day event schedules, integrated venue maps, RSVP management, photo galleries, and smooth motion animations.",
+  "problem_statement": "Traditional wedding invitations are static and hard to update when schedules, directions, or guest RSVPs change.",
+  "why_built": "To craft memorable, mobile-responsive digital experiences for couples and guests combining clean UI/UX with practical RSVP and schedule tools.",
+  "objectives": [
+    "Deliver mobile-first responsive wedding sites with interactive event timelines and RSVP management.",
+    "Integrate venue maps, galleries, and smooth animations."
+  ],
+  "features": [
+    "Interactive multi-day event schedule & timelines",
+    "Integrated venue maps & directions",
+    "Instant RSVP management",
+    "Photo gallery & wishing well",
+    "Smooth animations & mobile-responsive design"
+  ],
+  "implemented_features": [
+    "Custom responsive templates and interactive RSVP simulator verified in the portfolio."
+  ],
+  "planned_features": [
+    "Customized per couple/project requirements."
+  ],
+  "frontend": "HTML, CSS, JavaScript, React, Tailwind CSS.",
+  "backend": "Client-customizable RSVP/form handling.",
+  "ai_architecture": "None.",
+  "database": "Guest RSVP list storage depending on deployment.",
+  "api_integrations": [
+    "Maps & form/RSVP integrations"
+  ],
+  "authentication": "Optional guest access.",
+  "security": "Basic form validation.",
+  "architecture": "Responsive React + Tailwind CSS SPA.",
+  "implementation_details": "Documented in src/data.ts with interactive RSVP test simulator in ProjectDetailModal.tsx.",
+  "development_challenges": [
+    "Ensuring flawless responsiveness across diverse guest mobile devices."
+  ],
+  "solutions": [
+    "Mobile-first Tailwind CSS layouts and lightweight motion transitions."
+  ],
+  "deployment": "Built as custom interactive web experiences (no single public live URL linked).",
+  "current_status": "Completed / Service Offering.",
+  "future_scope": [
+    "Custom event themes and automated guest reminders."
+  ],
+  "documentation_sources": [
+    "src/data.ts",
+    "src/components/ProjectDetailModal.tsx"
+  ],
+  "links": {},
+  "last_updated": "2026-11-16"
+}

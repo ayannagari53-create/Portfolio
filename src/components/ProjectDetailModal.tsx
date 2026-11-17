@@ -53,17 +53,18 @@ import {
   Wind,
   AlertTriangle,
   Globe2,
-  Layers
+  Layers,
+  Gamepad2
 } from 'lucide-react';
 import { Project } from '../types';
 
 interface ProjectDetailModalProps {
   project: Project | null;
   onClose: () => void;
-  onOpenKairo: () => void;
+  onOpenAzi: () => void;
 }
 
-export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project, onClose, onOpenKairo }) => {
+export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project, onClose, onOpenAzi }) => {
   const [rsvpSubmitted, setRsvpSubmitted] = useState(false);
   const [guestName, setGuestName] = useState('');
   const [attending, setAttending] = useState(true);
@@ -270,7 +271,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
+      <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/90 overflow-y-auto">
         <motion.div
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -1088,19 +1089,19 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
                   </div>
                 </div>
               </div>
-            ) : project.demoType === 'kairo' ? (
+            ) : project.demoType === 'azi' ? (
               <div className="p-6 rounded-2xl bg-[#181b22] border border-[#D4FF00]/40 space-y-4">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between flex-wrap gap-3">
                   <div className="flex items-center gap-2 text-sm font-bold font-heading text-white">
                     <Sparkles className="w-4 h-4 text-[#D4FF00]" />
-                    <span>Kairo AI Assistant — Voice & System Playground</span>
+                    <span>AZI (Advanced Zenith Intelligence) — AI & Voice Playground</span>
                   </div>
                   <button
-                    onClick={onOpenKairo}
+                    onClick={onOpenAzi}
                     className="px-4 py-2 rounded-xl bg-[#D4FF00] text-[#0b0c10] font-bold text-xs font-mono flex items-center gap-2 shadow-[0_0_15px_#D4FF00]"
                   >
                     <Mic className="w-4 h-4" />
-                    <span>Launch Full Assistant Chat</span>
+                    <span>Launch Full AZI Chat</span>
                   </button>
                 </div>
 
@@ -1928,7 +1929,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
                   </div>
                 )}
               </div>
-            ) : (
+            ) : project.demoType === 'wedding' ? (
               <div className="p-6 rounded-2xl bg-[#181b22] border border-emerald-500/40 space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 text-sm font-bold font-heading text-white">
@@ -1974,7 +1975,43 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
                   </form>
                 )}
               </div>
-            )}
+            ) : project.demoType === 'fruit-elemental-shift' ? (
+              <div className="p-6 rounded-2xl bg-[#181b22] border border-[#D4FF00]/40 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-sm font-bold font-heading text-white">
+                    <Gamepad2 className="w-4 h-4 text-[#D4FF00]" />
+                    <span>Fruit Elemental Shift — Verified Documentation Status</span>
+                  </div>
+                  <span className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                    SOURCE NOT LINKED IN PORTFOLIO
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-sans">
+                  <div className="p-4 rounded-xl bg-black/50 border border-emerald-500/30 space-y-2">
+                    <div className="font-mono font-bold text-emerald-400 uppercase text-[11px]">
+                      Verified Details
+                    </div>
+                    <ul className="space-y-1.5 text-slate-300 list-disc list-inside">
+                      <li>Interactive fruit-based game by Ayan Nagari.</li>
+                      <li>Fruits appear and fly through the game environment.</li>
+                      <li>Players interact with flying fruits through the game&apos;s mechanics.</li>
+                    </ul>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-black/50 border border-amber-500/30 space-y-2">
+                    <div className="font-mono font-bold text-amber-300 uppercase text-[11px]">
+                      Missing / Unverified in Workspace
+                    </div>
+                    <ul className="space-y-1.5 text-slate-300 list-disc list-inside">
+                      <li>Game source code, language, framework, and engine details.</li>
+                      <li>Exact elemental abilities, scoring rules, and level structure.</li>
+                      <li>Actual gameplay screenshots, recordings, and live/repo links.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            ) : null}
 
           </div>
 
