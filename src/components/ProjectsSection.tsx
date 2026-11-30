@@ -391,6 +391,11 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                 <h3 className="text-3xl sm:text-4xl lg:text-5xl font-black font-heading text-white tracking-tight leading-tight">
                   {currentProject.title}
                 </h3>
+                {currentProject.demoType === 'athletix' && currentProject.tagline && (
+                  <p className="text-xs sm:text-sm font-mono font-bold text-[#D4FF00] tracking-wide uppercase pt-1">
+                    {currentProject.tagline}
+                  </p>
+                )}
               </div>
 
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed font-sans">
@@ -453,7 +458,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                       : currentProject.demoType === 'cybershield'
                       ? 'View Experience'
                       : currentProject.demoType === 'athletix'
-                      ? 'Project Details'
+                      ? 'View Project'
                       : currentProject.demoType === 'fruit-elemental-shift'
                       ? 'Project Details'
                       : 'View Websites'}
@@ -708,7 +713,13 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                           ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30'
                           : 'bg-[#D4FF00]/10 text-[#D4FF00] border border-[#D4FF00]/20'
                       }`}>
-                        {project.category === 'fintech' ? 'AI & FINTECH' : project.category === 'agritech' ? 'AI & AGRITECH' : project.category}
+                        {project.demoType === 'athletix'
+                          ? 'MULTI-SPORT PLATFORM'
+                          : project.category === 'fintech'
+                          ? 'AI & FINTECH'
+                          : project.category === 'agritech'
+                          ? 'AI & AGRITECH'
+                          : project.category}
                       </span>
                       {project.githubUrl && (
                         <span className="text-[10px] font-mono text-slate-500">
@@ -719,23 +730,40 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                     <h4 className="text-lg font-black font-heading text-white tracking-tight leading-snug line-clamp-1 group-hover:text-[#D4FF00] transition-colors">
                       {project.title.replace('—', '•')}
                     </h4>
+                    {project.demoType === 'athletix' && project.tagline && (
+                      <p className="text-[11px] font-mono font-semibold text-[#D4FF00]/90 truncate">
+                        {project.tagline}
+                      </p>
+                    )}
                     <p className="text-xs text-slate-400 line-clamp-2 font-sans leading-relaxed">
                       {project.overview}
                     </p>
+                    {project.demoType === 'athletix' && (
+                      <div className="flex flex-wrap gap-1 pt-1">
+                        {['Student', 'Athlete', 'Organizer', 'Admin'].map((role) => (
+                          <span
+                            key={role}
+                            className="px-1.5 py-0.5 rounded bg-[#D4FF00]/10 border border-[#D4FF00]/25 text-[9px] font-mono font-bold text-[#D4FF00] uppercase"
+                          >
+                            {role}
+                          </span>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
 
                 {/* Tech Tags & CTA with 3D Layering */}
                 <div className="space-y-3 pt-2 border-t border-white/10 relative z-10 [transform:translateZ(22px)]">
                   <div className="flex flex-wrap gap-1.5">
-                    {project.techStack.slice(0, 3).map((tech, tIdx) => (
+                    {project.techStack.slice(0, project.demoType === 'athletix' ? 4 : 3).map((tech, tIdx) => (
                       <span key={tIdx} className="px-2 py-0.5 rounded bg-white/5 text-[10px] font-mono text-slate-300 border border-white/5">
                         {tech}
                       </span>
                     ))}
-                    {project.techStack.length > 3 && (
+                    {project.techStack.length > (project.demoType === 'athletix' ? 4 : 3) && (
                       <span className="px-2 py-0.5 rounded bg-white/5 text-[10px] font-mono text-slate-400 border border-white/5">
-                        +{project.techStack.length - 3}
+                        +{project.techStack.length - (project.demoType === 'athletix' ? 4 : 3)}
                       </span>
                     )}
                   </div>
@@ -743,7 +771,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                   <div className="flex items-center justify-between text-xs font-mono font-bold text-[#D4FF00] group">
                     <span className="flex items-center gap-1.5">
                       <Play className="w-3 h-3 fill-current" />
-                      <span>EXPLORE PROJECT</span>
+                      <span>{project.demoType === 'athletix' ? 'VIEW PROJECT' : 'EXPLORE PROJECT'}</span>
                     </span>
                     <ExternalLink className="project-card-arrow w-3.5 h-3.5 opacity-80 transition-transform" />
                   </div>

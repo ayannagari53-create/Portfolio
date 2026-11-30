@@ -384,19 +384,30 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "athletix",
-    title: "🏆 ATHLETIX — Sports Events Platform",
-    subtitle: "Full-Stack Sports Events & Community Platform",
+    title: "🏆 ATHLETIX — Multi-Sport Management Platform",
+    subtitle: "Full-Stack Multi-Sport Management Platform",
+    tagline: "One Platform. Every Sport. Every Athlete.",
     category: "web",
-    overview: "A modern, full-stack sports events platform designed for students and sports communities. It allows users to discover sports events, explore event details, browse events by sport, date, and location, and access registration information. It also includes student login functionality, event tracking, and a responsive event calendar.",
+    overview: "ATHLETIX is a full-stack, multi-sport digital platform designed to connect students, athletes, and sports organizers through a unified sports management ecosystem. Featuring four role-based experiences—Student, Athlete, Organizer, and Admin—it supports Cricket, Football, Basketball, Volleyball, Badminton, Tennis, Kabaddi, Athletics, Hockey, and more.",
     highlights: [
-      "Discover Sports Events & Explore Event Details",
-      "Browse Events by Sport, Date & Location",
-      "Access Event Registration Information",
-      "Student Login Functionality",
-      "Event Tracking for Participants",
-      "Responsive Event Calendar"
+      "4 Role-Based Dashboards (Student, Athlete, Organizer & Admin)",
+      "Multi-Sport Support (Cricket, Football, Basketball, Athletics & More)",
+      "Protected Routes & Supabase Row Level Security (RBAC)",
+      "Live Scoreboard, Match Scheduling & Fixture Management",
+      "Athlete Stats, Head-to-Head Records & Player Comparisons",
+      "Light/Dark Mode, Recharts Analytics & Responsive Design"
     ],
-    techStack: ["Next.js", "React", "Tailwind CSS", "Supabase"],
+    techStack: [
+      "Next.js",
+      "React.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase Authentication",
+      "Supabase PostgreSQL",
+      "Supabase Storage",
+      "Framer Motion",
+      "Recharts"
+    ],
     image: athletixPreview,
     featured: true,
     demoType: "athletix"

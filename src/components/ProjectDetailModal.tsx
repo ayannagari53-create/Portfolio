@@ -54,7 +54,11 @@ import {
   AlertTriangle,
   Globe2,
   Layers,
-  Gamepad2
+  Gamepad2,
+  Trophy,
+  Target,
+  ClipboardList,
+  Database
 } from 'lucide-react';
 import { Project } from '../types';
 
@@ -279,19 +283,19 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
           className="w-full max-w-4xl bg-[#12141a] border border-[#D4FF00]/40 rounded-3xl shadow-[0_0_60px_rgba(212,255,0,0.2)] overflow-hidden my-8"
         >
           {/* Header */}
-          <div className="p-5 bg-[#181b22] border-b border-white/10 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <span className="px-3 py-1 rounded-md bg-[#D4FF00]/20 text-[#D4FF00] text-xs font-mono font-bold uppercase">
-                {project.category}
+          <div className="p-4 sm:p-5 bg-[#181b22] border-b border-white/10 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+              <span className="shrink-0 px-2.5 sm:px-3 py-1 rounded-md bg-[#D4FF00]/20 text-[#D4FF00] text-[10px] sm:text-xs font-mono font-bold uppercase">
+                {project.demoType === 'athletix' ? 'MULTI-SPORT' : project.category}
               </span>
-              <h3 className="font-heading font-black text-white text-lg tracking-tight truncate max-w-md">
+              <h3 className="font-heading font-black text-white text-sm sm:text-lg tracking-tight truncate">
                 {project.title}
               </h3>
             </div>
 
             <button
               onClick={onClose}
-              className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors"
+              className="shrink-0 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors"
               aria-label="Close Project Detail Modal"
             >
               <X className="w-5 h-5" />
@@ -312,38 +316,40 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
               <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60" />
             </div>
 
-            {/* Overview & Highlights */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="space-y-3">
-                <h4 className="text-xs font-mono text-[#D4FF00] uppercase font-bold tracking-widest">
-                  PROJECT OVERVIEW
-                </h4>
-                <p className="text-sm text-slate-300 leading-relaxed font-sans">
-                  {project.overview}
-                </p>
-                <div className="flex flex-wrap gap-2 pt-2">
-                  {project.techStack.map((tech, idx) => (
-                    <span key={idx} className="px-3 py-1 rounded-lg bg-white/10 text-xs font-mono text-white border border-white/10 font-medium">
-                      {tech}
-                    </span>
-                  ))}
+            {/* Overview & Highlights (skipped for ATHLETIX which renders its dedicated 9-section ecosystem layout below) */}
+            {project.demoType !== 'athletix' && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-3">
+                  <h4 className="text-xs font-mono text-[#D4FF00] uppercase font-bold tracking-widest">
+                    PROJECT OVERVIEW
+                  </h4>
+                  <p className="text-sm text-slate-300 leading-relaxed font-sans">
+                    {project.overview}
+                  </p>
+                  <div className="flex flex-wrap gap-2 pt-2">
+                    {project.techStack.map((tech, idx) => (
+                      <span key={idx} className="px-3 py-1 rounded-lg bg-white/10 text-xs font-mono text-white border border-white/10 font-medium">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
 
-              <div className="space-y-3">
-                <h4 className="text-xs font-mono text-[#D4FF00] uppercase font-bold tracking-widest">
-                  KEY FEATURES
-                </h4>
-                <div className="space-y-2">
-                  {project.highlights.map((h, idx) => (
-                    <div key={idx} className="flex items-center gap-2 text-xs text-slate-200 bg-white/5 p-2.5 rounded-xl border border-white/10">
-                      <CheckCircle2 className="w-4 h-4 text-[#D4FF00] shrink-0" />
-                      <span>{h}</span>
-                    </div>
-                  ))}
+                <div className="space-y-3">
+                  <h4 className="text-xs font-mono text-[#D4FF00] uppercase font-bold tracking-widest">
+                    KEY FEATURES
+                  </h4>
+                  <div className="space-y-2">
+                    {project.highlights.map((h, idx) => (
+                      <div key={idx} className="flex items-center gap-2 text-xs text-slate-200 bg-white/5 p-2.5 rounded-xl border border-white/10">
+                        <CheckCircle2 className="w-4 h-4 text-[#D4FF00] shrink-0" />
+                        <span>{h}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
 
             {/* Deep Architectural & Engineering Details */}
             {project.problemStatement && (
@@ -2008,6 +2014,314 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
                       <li>Exact elemental abilities, scoring rules, and level structure.</li>
                       <li>Actual gameplay screenshots, recordings, and live/repo links.</li>
                     </ul>
+                  </div>
+                </div>
+              </div>
+            ) : project.demoType === 'athletix' ? (
+              <div className="space-y-6">
+                {/* 1. Project Overview */}
+                <div className="p-5 sm:p-6 rounded-2xl bg-[#181b22] border border-[#D4FF00]/40 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                      <div className="p-2 rounded-xl bg-[#D4FF00]/15 border border-[#D4FF00]/30 text-[#D4FF00]">
+                        <Trophy className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <span className="text-[10px] font-mono font-bold text-[#D4FF00] uppercase tracking-widest block">
+                          1. PROJECT OVERVIEW
+                        </span>
+                        <h4 className="text-base sm:text-lg font-black font-heading text-white">
+                          ATHLETIX — One Platform. Every Sport. Every Athlete.
+                        </h4>
+                      </div>
+                    </div>
+                    <span className="text-[10px] font-mono font-bold px-2.5 py-1 rounded-md bg-white/5 text-slate-300 border border-white/15 uppercase">
+                      In Active Development • RBAC Ecosystem
+                    </span>
+                  </div>
+
+                  <p className="text-xs sm:text-sm text-slate-300 font-sans leading-relaxed">
+                    ATHLETIX is a full-stack, multi-sport digital platform designed to connect students, athletes, and sports organizers through a unified sports management ecosystem. Each user receives a dedicated dashboard, navigation system, and permission-scoped features based on their assigned account role.
+                  </p>
+
+                  <div className="space-y-2">
+                    <span className="text-[11px] font-mono font-bold text-slate-400 uppercase tracking-wider block">
+                      Supported Sports Ecosystem
+                    </span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {[
+                        'Cricket',
+                        'Football',
+                        'Basketball',
+                        'Volleyball',
+                        'Badminton',
+                        'Tennis',
+                        'Kabaddi',
+                        'Athletics',
+                        'Hockey',
+                        '& More',
+                      ].map((sport) => (
+                        <span
+                          key={sport}
+                          className="px-2.5 py-1 rounded-lg bg-black/50 border border-white/10 text-[11px] font-mono text-slate-200"
+                        >
+                          {sport}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* 2. Project Objectives */}
+                <div className="p-5 sm:p-6 rounded-2xl bg-[#181b22] border border-white/10 space-y-3">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#D4FF00] uppercase tracking-widest">
+                    <Target className="w-4 h-4 text-[#D4FF00]" />
+                    <span>2. PROJECT OBJECTIVES</span>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs font-sans">
+                    {[
+                      {
+                        title: 'Unified Multi-Sport Hub',
+                        desc: 'Replace fragmented event pages with one centralized platform covering event discovery, teams, tournaments, and live scoreboards across multiple sports.',
+                      },
+                      {
+                        title: 'Strict Role Separation',
+                        desc: 'Deliver tailored experiences for Student, Athlete, Organizer, and Admin accounts with protected routes and Supabase Row Level Security.',
+                      },
+                      {
+                        title: 'Structured Sports Analytics',
+                        desc: 'Track match histories, player comparisons, head-to-head statistics, team trends, and historical records using clean data visualization.',
+                      },
+                    ].map((obj) => (
+                      <div key={obj.title} className="p-3.5 rounded-xl bg-black/45 border border-white/10 space-y-1.5">
+                        <div className="font-mono font-bold text-white text-xs">{obj.title}</div>
+                        <p className="text-slate-300 leading-relaxed">{obj.desc}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* 3. Role-Based Architecture */}
+                <div className="p-5 sm:p-6 rounded-2xl bg-[#181b22] border border-white/10 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#D4FF00] uppercase tracking-widest">
+                      <ShieldCheck className="w-4 h-4 text-[#D4FF00]" />
+                      <span>3. ROLE-BASED ARCHITECTURE (RBAC)</span>
+                    </div>
+                    <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 rounded">
+                      Protected Routes & Supabase RLS
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+                    {[
+                      'Four separate account types: Student, Athlete, Organizer, and Admin',
+                      'Dedicated dashboards for every role',
+                      'Role-specific navigation and functionality',
+                      'Protected routes and permission-based access',
+                      'Backend authorization and Supabase Row Level Security',
+                    ].map((item) => (
+                      <div
+                        key={item}
+                        className="p-3 rounded-xl bg-black/45 border border-white/10 flex items-start gap-2 text-xs text-slate-200 font-sans"
+                      >
+                        <Lock className="w-3.5 h-3.5 text-[#D4FF00] shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* 4, 5, 6, 7. Four Role Dashboards */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {/* 4. Student Features */}
+                  <div className="p-5 rounded-2xl bg-[#181b22] border border-cyan-500/30 space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 text-xs font-mono font-bold text-cyan-400 uppercase tracking-wider">
+                        <GraduationCap className="w-4 h-4" />
+                        <span>4. STUDENT FEATURES</span>
+                      </div>
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">
+                        Student Dashboard
+                      </span>
+                    </div>
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-200 font-sans">
+                      {[
+                        'Sports event discovery',
+                        'Event registration',
+                        'Registration tracking',
+                        'Team exploration',
+                        'Tournament discovery',
+                        'Live scoreboard',
+                        'Athlete community',
+                      ].map((feat) => (
+                        <li key={feat} className="flex items-center gap-2 bg-black/40 p-2 rounded-lg border border-white/5">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* 5. Athlete Features */}
+                  <div className="p-5 rounded-2xl bg-[#181b22] border border-[#D4FF00]/30 space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#D4FF00] uppercase tracking-wider">
+                        <Award className="w-4 h-4" />
+                        <span>5. ATHLETE FEATURES</span>
+                      </div>
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#D4FF00]/10 text-[#D4FF00] border border-[#D4FF00]/20">
+                        Athlete Dashboard
+                      </span>
+                    </div>
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-200 font-sans">
+                      {[
+                        'Personalized athlete profile',
+                        'Performance statistics',
+                        'Match history',
+                        'Sports achievements',
+                        'Team information',
+                        'Player comparisons',
+                        'Head-to-head statistics',
+                        'Historical sports records',
+                      ].map((feat) => (
+                        <li key={feat} className="flex items-center gap-2 bg-black/40 p-2 rounded-lg border border-white/5">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#D4FF00] shrink-0" />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* 6. Organizer Features */}
+                  <div className="p-5 rounded-2xl bg-[#181b22] border border-emerald-500/30 space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider">
+                        <ClipboardList className="w-4 h-4" />
+                        <span>6. ORGANIZER FEATURES</span>
+                      </div>
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+                        Organizer Dashboard
+                      </span>
+                    </div>
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-200 font-sans">
+                      {[
+                        'Sports event creation & management',
+                        'Tournament management',
+                        'Player and team registrations',
+                        'Registration approvals',
+                        'Match scheduling',
+                        'Fixture management',
+                        'Live score management',
+                        'Tournament standings',
+                        'Event analytics',
+                      ].map((feat) => (
+                        <li key={feat} className="flex items-center gap-2 bg-black/40 p-2 rounded-lg border border-white/5">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* 7. Admin Features */}
+                  <div className="p-5 rounded-2xl bg-[#181b22] border border-purple-500/30 space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 text-xs font-mono font-bold text-purple-400 uppercase tracking-wider">
+                        <Users className="w-4 h-4" />
+                        <span>7. ADMIN FEATURES</span>
+                      </div>
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20">
+                        Admin Dashboard
+                      </span>
+                    </div>
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-200 font-sans">
+                      {[
+                        'User management',
+                        'Student, athlete & organizer accounts',
+                        'Event monitoring',
+                        'Tournament monitoring',
+                        'Community moderation',
+                        'Platform analytics',
+                        'System activity logs',
+                      ].map((feat) => (
+                        <li key={feat} className="flex items-center gap-2 bg-black/40 p-2 rounded-lg border border-white/5">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-purple-400 shrink-0" />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                {/* 8. Additional Platform Features */}
+                <div className="p-5 sm:p-6 rounded-2xl bg-[#181b22] border border-white/10 space-y-3">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#D4FF00] uppercase tracking-widest">
+                    <Layers className="w-4 h-4 text-[#D4FF00]" />
+                    <span>8. ADDITIONAL PLATFORM FEATURES</span>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 text-xs font-sans">
+                    {[
+                      'Multi-sport support',
+                      'Sports Event Discovery',
+                      'Team Management',
+                      'Tournament Management',
+                      'Athlete Community',
+                      'Live Scoreboard',
+                      'Historical Sports Analytics',
+                      'Player Comparison',
+                      'Team Trends',
+                      'Head-to-Head Records',
+                      'Light Mode and Dark Mode',
+                      'Fully Responsive Design',
+                    ].map((feature) => (
+                      <div
+                        key={feature}
+                        className="flex items-center gap-2 p-2.5 rounded-xl bg-black/45 border border-white/10 text-slate-200"
+                      >
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#D4FF00] shrink-0" />
+                        <span>{feature}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* 9. Technology Stack */}
+                <div className="p-5 sm:p-6 rounded-2xl bg-[#181b22] border border-white/10 space-y-3">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#D4FF00] uppercase tracking-widest">
+                    <Database className="w-4 h-4 text-[#D4FF00]" />
+                    <span>9. TECHNOLOGY STACK</span>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
+                    <div className="p-3.5 rounded-xl bg-black/45 border border-white/10 space-y-2">
+                      <span className="text-[10px] text-slate-400 uppercase font-bold block">Frontend & UI</span>
+                      <div className="flex flex-wrap gap-1.5">
+                        {['Next.js', 'React.js', 'TypeScript', 'Tailwind CSS'].map((t) => (
+                          <span key={t} className="px-2.5 py-1 rounded-md bg-white/10 text-white border border-white/10">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="p-3.5 rounded-xl bg-black/45 border border-white/10 space-y-2">
+                      <span className="text-[10px] text-slate-400 uppercase font-bold block">Backend & Security (Supabase)</span>
+                      <div className="flex flex-wrap gap-1.5">
+                        {['Supabase Authentication', 'Supabase PostgreSQL', 'Supabase Storage'].map((t) => (
+                          <span key={t} className="px-2.5 py-1 rounded-md bg-white/10 text-white border border-white/10">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="p-3.5 rounded-xl bg-black/45 border border-white/10 space-y-2">
+                      <span className="text-[10px] text-slate-400 uppercase font-bold block">Motion & Data Visualization</span>
+                      <div className="flex flex-wrap gap-1.5">
+                        {['Framer Motion', 'Recharts'].map((t) => (
+                          <span key={t} className="px-2.5 py-1 rounded-md bg-white/10 text-white border border-white/10">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
