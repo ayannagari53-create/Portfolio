@@ -1,9 +1,9 @@
 {
   "instagram": {
     "platform": "Instagram",
-    "username": "web_hunter.03",
-    "handle": "@web_hunter.03",
-    "url": "https://www.instagram.com/web_hunter.03",
+    "username": "ayan_nagari__110",
+    "handle": "@ayan_nagari__110",
+    "url": "https://www.instagram.com/ayan_nagari__110",
     "source_in_portfolio": "src/data.ts (DEVELOPER_INFO.socialLinks), ContactSection.tsx, Footer.tsx, ResumeModal.tsx"
   },
   "linkedin": {
@@ -30,10 +30,10 @@
   },
   "public_contact_methods": [
     "Portfolio Contact Form (#contact section) for AI Development, Web Development, Software Development, Digital Experiences, or General Inquiries",
-    "Instagram: https://www.instagram.com/web_hunter.03 (@web_hunter.03)",
+    "Instagram: https://www.instagram.com/ayan_nagari__110 (@ayan_nagari__110)",
     "LinkedIn: https://www.linkedin.com/in/ayan-nagari-429162377",
     "Discord: @ayannagari_110"
   ],
   "non_public_info_note": "No direct personal phone number or private email address is published in the public portfolio UI; never fabricate or expose private contact details.",
-  "last_updated": "2026-11-16"
+  "last_updated": "2026-12-14"
 }

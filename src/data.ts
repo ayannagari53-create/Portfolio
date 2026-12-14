@@ -1,6 +1,6 @@
 import { Project, ServiceItem, TimelineItem, TechItem } from './types';
 import ayanPortrait from './assets/images/ayan_portrait_1786554698643.jpg';
-import aziPreview from './assets/images/azi_preview_1786554714938.jpg';
+import aziPreview from './assets/images/azi_assistant_preview_1797269946853.jpg';
 import weddingPreview from './assets/images/wedding_sites_preview_1786554731522.jpg';
 import growgenPreview from './assets/images/growgen_platform_preview_1786639275718.jpg';
 import shadowPreview from './assets/images/shadow_ai_preview_1786808781735.jpg';
@@ -24,8 +24,8 @@ export const DEVELOPER_INFO = {
   corePhilosophy: "Learn. Build. Experiment. Repeat. I don't want to just learn technologies — I want to build with them.",
   currentlyExploring: ["AI", "Full-Stack Development", "Automation", "Modern Web Experiences"],
   socialLinks: {
-    instagram: "https://www.instagram.com/web_hunter.03",
-    instagramHandle: "web_hunter.03",
+    instagram: "https://www.instagram.com/ayan_nagari__110",
+    instagramHandle: "ayan_nagari__110",
     linkedin: "https://www.linkedin.com/in/ayan-nagari-429162377",
     linkedinHandle: "ayan-nagari-429162377",
     discordHandle: "ayannagari_110"

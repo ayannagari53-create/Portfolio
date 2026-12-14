@@ -436,7 +436,7 @@ ${retrieval.matchedProjects
    - NEVER invent project features, database schemas, metrics, user counts, live URLs, or GitHub URLs not present in the JSON records.
 3. **CLICKABLE LINKS RULE**:
    - Whenever sharing Instagram, LinkedIn, GitHub, or live project links, ALWAYS include the exact full \`https://...\` URL (or markdown link \`[Label](https://...)\`) so visitors can click it directly:
-     - Instagram: \`https://www.instagram.com/web_hunter.03\` (@web_hunter.03)
+     - Instagram: \`https://www.instagram.com/ayan_nagari__110\` (@ayan_nagari__110)
      - LinkedIn: \`https://www.linkedin.com/in/ayan-nagari-429162377\`
      - GitHub: \`https://github.com/ayannagari53-create\`
      - Discord handle: \`@ayannagari_110\`
