@@ -386,9 +386,7 @@ ${retrieval.matchedPersonalSections
   .map(
     (section) =>
       `#### ${personalCategoryLabels[section]}\n${JSON.stringify(
-        personalKnowledge[section],
-        null,
-        2
+        personalKnowledge[section]
       )}`
   )
   .join("\n\n")}
@@ -399,9 +397,7 @@ ${retrieval.matchedPersonalSections
     retrieval.matchedProjects.length > 0
       ? `
 ### RETRIEVED PROJECT KNOWLEDGE RECORDS (GROUND TRUTH — DYNAMICALLY LOADED FROM /knowledge/projects/*.json)
-${retrieval.matchedProjects
-  .map((p) => JSON.stringify(p, null, 2))
-  .join("\n\n---\n\n")}
+${retrieval.matchedProjects.map((p) => JSON.stringify(p)).join("\n---\n")}
 `
       : "";
 
@@ -439,7 +435,6 @@ ${retrieval.matchedProjects
      - Instagram: \`https://www.instagram.com/ayan_nagari__110\` (@ayan_nagari__110)
      - LinkedIn: \`https://www.linkedin.com/in/ayan-nagari-429162377\`
      - GitHub: \`https://github.com/ayannagari53-create\`
-     - Discord handle: \`@ayannagari_110\`
      - Portfolio Contact Form: direct visitors to the **Contact section (\`#contact\`)** on this page for project inquiries.
 4. **PROJECT-SPECIFIC GUARDRAILS**:
    - **AgriOne**: Explain its philosophy ("AI interprets -> Rule Engine validates and calculates -> User receives actionable decision support"), React/Next.js + Node.js/Express + separate Python AI/processing service, SQLite & planned Neon PostgreSQL migration, Google OAuth investigation, Google AI Studio / Cloud Run workflow, and the 16 agricultural modules—while clearly noting which parts are verified in the portfolio vs. still under development or unverified in the external repo.

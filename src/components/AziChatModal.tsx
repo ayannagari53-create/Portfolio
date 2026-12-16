@@ -134,7 +134,9 @@ export const AziChatModal: React.FC<AziChatModalProps> = ({ isOpen, onClose }) =
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     };
 
-    const historySnapshot = messages.filter((m) => !m.isError);
+    const historySnapshot = messages.filter(
+      (m) => !m.isError && m.id !== 'welcome'
+    );
     setMessages((prev) => [...prev, userMsg]);
     setInput('');
     setIsLoading(true);

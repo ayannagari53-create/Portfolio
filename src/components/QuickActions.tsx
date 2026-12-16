@@ -3,16 +3,12 @@ import { motion, AnimatePresence } from 'motion/react';
 import confetti from 'canvas-confetti';
 import {
   FileDown,
-  MessageSquare,
-  Copy,
-  Check,
   Zap,
   Bot,
   ArrowUp,
   X,
   Sparkles,
 } from 'lucide-react';
-import { DEVELOPER_INFO } from '../data';
 
 interface QuickActionsProps {
   onOpenResume: () => void;
@@ -25,9 +21,6 @@ export const QuickActions: React.FC<QuickActionsProps> = ({
 }) => {
   const [isVisible, setIsVisible] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
-  const [copiedAction, setCopiedAction] = useState<string | null>(null);
-
-  const discordId = DEVELOPER_INFO.socialLinks.discordHandle;
 
   // Track scroll position to reveal when scrolled past the Hero section
   useEffect(() => {
@@ -47,18 +40,6 @@ export const QuickActions: React.FC<QuickActionsProps> = ({
 
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  const handleCopy = async (text: string, actionKey: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopiedAction(actionKey);
-      setTimeout(() => {
-        setCopiedAction((prev) => (prev === actionKey ? null : prev));
-      }, 2200);
-    } catch (err) {
-      console.error('Failed to copy to clipboard', err);
-    }
-  };
 
   const handleDownloadCV = () => {
     confetti({
@@ -132,33 +113,7 @@ export const QuickActions: React.FC<QuickActionsProps> = ({
                   </span>
                 </button>
 
-                {/* 2. Copy Discord ID */}
-                <button
-                  id="qa-copy-discord"
-                  onClick={() => handleCopy(discordId, 'discord')}
-                  className="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl bg-white/5 hover:bg-[#D4FF00]/10 hover:border-[#D4FF00]/40 border border-white/5 text-left text-xs font-mono transition-all group"
-                >
-                  <div className="flex items-center gap-2.5 text-slate-200 group-hover:text-white">
-                    <div className="p-1.5 rounded-lg bg-white/5 text-indigo-400 group-hover:bg-indigo-400 group-hover:text-[#0b0c10] transition-colors">
-                      <MessageSquare className="w-3.5 h-3.5" />
-                    </div>
-                    <div className="flex flex-col">
-                      <span className="font-bold">Copy Discord ID</span>
-                      <span className="text-[10px] text-slate-400 font-sans">
-                        @{discordId}
-                      </span>
-                    </div>
-                  </div>
-                  {copiedAction === 'discord' ? (
-                    <span className="flex items-center gap-1 text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-500/20 animate-pulse">
-                      <Check className="w-3 h-3" /> Copied!
-                    </span>
-                  ) : (
-                    <Copy className="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-400 transition-colors" />
-                  )}
-                </button>
-
-                {/* 3. Chat with AZI */}
+                {/* 2. Chat with AZI */}
                 <button
                   id="qa-open-azi"
                   onClick={() => {
@@ -213,25 +168,6 @@ export const QuickActions: React.FC<QuickActionsProps> = ({
               {/* Tooltip */}
               <span className="absolute bottom-full right-1/2 translate-x-1/2 mb-2 px-2 py-1 rounded bg-black/90 text-[10px] font-mono text-white whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none border border-white/10">
                 Download CV
-              </span>
-            </button>
-
-            {/* Direct Quick Copy Discord Button */}
-            <button
-              id="fab-copy-discord"
-              onClick={() => handleCopy(discordId, 'discord')}
-              className="p-2.5 rounded-full bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white transition-all relative group"
-              title="Copy Discord ID"
-              aria-label="Copy Discord ID"
-            >
-              {copiedAction === 'discord' ? (
-                <Check className="w-4 h-4 text-emerald-400" />
-              ) : (
-                <MessageSquare className="w-4 h-4 text-indigo-400" />
-              )}
-              {/* Tooltip */}
-              <span className="absolute bottom-full right-1/2 translate-x-1/2 mb-2 px-2 py-1 rounded bg-black/90 text-[10px] font-mono text-white whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none border border-white/10">
-                {copiedAction === 'discord' ? 'Discord Copied!' : 'Copy Discord ID'}
               </span>
             </button>
 

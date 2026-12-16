@@ -27,8 +27,7 @@ export const DEVELOPER_INFO = {
     instagram: "https://www.instagram.com/ayan_nagari__110",
     instagramHandle: "ayan_nagari__110",
     linkedin: "https://www.linkedin.com/in/ayan-nagari-429162377",
-    linkedinHandle: "ayan-nagari-429162377",
-    discordHandle: "ayannagari_110"
+    linkedinHandle: "ayan-nagari-429162377"
   }
 };
 

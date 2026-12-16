@@ -23,17 +23,11 @@
     ],
     "source_in_portfolio": "src/data.ts (PROJECTS githubUrl links)"
   },
-  "discord": {
-    "platform": "Discord",
-    "handle": "ayannagari_110",
-    "source_in_portfolio": "src/data.ts (DEVELOPER_INFO.socialLinks.discordHandle) and QuickActions.tsx"
-  },
   "public_contact_methods": [
     "Portfolio Contact Form (#contact section) for AI Development, Web Development, Software Development, Digital Experiences, or General Inquiries",
     "Instagram: https://www.instagram.com/ayan_nagari__110 (@ayan_nagari__110)",
-    "LinkedIn: https://www.linkedin.com/in/ayan-nagari-429162377",
-    "Discord: @ayannagari_110"
+    "LinkedIn: https://www.linkedin.com/in/ayan-nagari-429162377"
   ],
   "non_public_info_note": "No direct personal phone number or private email address is published in the public portfolio UI; never fabricate or expose private contact details.",
-  "last_updated": "2026-12-14"
+  "last_updated": "2026-12-16"
 }

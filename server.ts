@@ -1,7 +1,7 @@
 import express from "express";
 import path from "path";
 import { createServer as createViteServer } from "vite";
-import { GoogleGenAI, ThinkingLevel } from "@google/genai";
+import { GoogleGenAI } from "@google/genai";
 import dotenv from "dotenv";
 import {
   retrieveAziKnowledge,
@@ -146,6 +146,7 @@ async function startServer() {
         return res.status(400).json({ error: "Message is required." });
       }
 
+      const trimmedMessage = message.trim();
       const apiKey = process.env.GEMINI_API_KEY;
       if (!apiKey) {
         return res.status(503).json({
@@ -155,37 +156,62 @@ async function startServer() {
       }
 
       // 1. Dynamically retrieve structured personal & project JSON knowledge before generation
-      const history: ConversationTurn[] = Array.isArray(conversationHistory)
+      const rawHistory: ConversationTurn[] = Array.isArray(conversationHistory)
         ? conversationHistory.slice(-10)
         : [];
-      const retrieval = retrieveAziKnowledge(message, history);
+      const retrieval = retrieveAziKnowledge(trimmedMessage, rawHistory);
       const systemInstruction = buildAziSystemInstruction(
         retrieval,
         depth || "auto"
       );
 
-      // 2. Build multi-turn conversation contents (visitor history stays separate from knowledge store)
-      const contents = [
-        ...history
-          .filter(
-            (turn) =>
-              turn &&
-              typeof turn.text === "string" &&
-              turn.text.trim() &&
-              turn.text !== message
-          )
-          .slice(-8)
-          .map((turn) => ({
-            role: turn.sender === "user" ? ("user" as const) : ("model" as const),
-            parts: [{ text: turn.text }],
-          })),
-        {
-          role: "user" as const,
-          parts: [{ text: message.trim() }],
-        },
-      ];
+      // 2. Normalize multi-turn history into strictly alternating user_input -> model_output turns
+      //    (strips leading UI greeting/model messages and merges consecutive same-role entries)
+      const normalizedTurns: Array<{ role: "user" | "model"; text: string }> = [];
+      for (const turn of rawHistory) {
+        if (!turn || typeof turn.text !== "string" || !turn.text.trim()) continue;
+        const role: "user" | "model" = turn.sender === "user" ? "user" : "model";
+        const text = turn.text.trim();
+        // Never start multi-turn history with an assistant/welcome turn
+        if (normalizedTurns.length === 0 && role === "model") continue;
+        const prev = normalizedTurns[normalizedTurns.length - 1];
+        if (prev && prev.role === role) {
+          prev.text = `${prev.text}\n\n${text}`;
+        } else {
+          normalizedTurns.push({ role, text });
+        }
+      }
+      // Keep the most recent 6 prior turns (up to 3 Q&A exchanges), ensuring it ends on a model turn before appending the current user turn
+      const recentTurns = normalizedTurns.slice(-6);
+      if (recentTurns.length > 0 && recentTurns[0].role === "model") {
+        recentTurns.shift();
+      }
+      if (recentTurns.length > 0 && recentTurns[recentTurns.length - 1].role === "user") {
+        recentTurns.pop();
+      }
 
-      // 3. Call Gemini API server-side via @google/genai with bounded exponential backoff on transient 503 errors
+      const interactionInput =
+        recentTurns.length === 0
+          ? trimmedMessage
+          : [
+              ...recentTurns.map((t) =>
+                t.role === "user"
+                  ? {
+                      type: "user_input" as const,
+                      content: [{ type: "text" as const, text: t.text }],
+                    }
+                  : {
+                      type: "model_output" as const,
+                      content: [{ type: "text" as const, text: t.text }],
+                    }
+              ),
+              {
+                type: "user_input" as const,
+                content: [{ type: "text" as const, text: trimmedMessage }],
+              },
+            ];
+
+      // 3. Call Gemini Interactions API server-side with retry + fallback on transient 503 spikes
       const ai = new GoogleGenAI({
         apiKey,
         httpOptions: {
@@ -195,45 +221,105 @@ async function startServer() {
         },
       });
 
-      let response: Awaited<ReturnType<typeof ai.models.generateContent>> | undefined;
-      const thinkingLevel =
-        depth === "technical" ? ThinkingLevel.MEDIUM : ThinkingLevel.LOW;
-      for (let attempt = 0; attempt < 2; attempt++) {
+      const isTransientError = (err: any): boolean => {
+        const statusCode =
+          typeof err?.status === "number"
+            ? err.status
+            : typeof err?.statusCode === "number"
+            ? err.statusCode
+            : 0;
+        if ([429, 500, 502, 503, 504].includes(statusCode)) return true;
+        const msg = String(err?.message || err?.cause?.message || "");
+        return /UNAVAILABLE|service_unavailable|high demand|overloaded|503|502|504|ETIMEDOUT|ECONNRESET|fetch failed|aborted|timeout/i.test(
+          msg
+        );
+      };
+
+      const callInteraction = async (
+        model: "gemini-4-hydrogen" | "gemini-3.5-flash-lite",
+        timeoutMs: number
+      ) => {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
         try {
-          response = await ai.models.generateContent({
-            model: "gemini-4-hydrogen",
-            contents,
-            config: {
-              systemInstruction,
-              thinkingConfig: { thinkingLevel },
+          return await ai.interactions.create(
+            {
+              model,
+              input: interactionInput,
+              system_instruction: systemInstruction,
+              ...(model === "gemini-4-hydrogen"
+                ? {
+                    generation_config: {
+                      thinking_level: depth === "technical" ? "medium" : "low",
+                    },
+                  }
+                : {}),
+              store: false,
             },
-          });
-          break;
-        } catch (err: any) {
-          const errStatus = typeof err?.status === "number" ? err.status : 0;
-          const isTransient = errStatus === 503 || /UNAVAILABLE|503/i.test(String(err?.message || ""));
-          if (!isTransient || attempt === 1) {
-            throw err;
-          }
-          await new Promise((r) => setTimeout(r, 800));
+            { signal: controller.signal }
+          );
+        } finally {
+          clearTimeout(timer);
         }
+      };
+
+      const modelPlans: Array<{
+        model: "gemini-4-hydrogen" | "gemini-3.5-flash-lite";
+        attempts: number;
+        timeoutMs: number;
+      }> = [
+        { model: "gemini-4-hydrogen", attempts: 1, timeoutMs: 9000 },
+        { model: "gemini-3.5-flash-lite", attempts: 2, timeoutMs: 20000 },
+      ];
+
+      let replyText = "";
+      let lastError: any = null;
+
+      for (const plan of modelPlans) {
+        let succeeded = false;
+        for (let attempt = 0; attempt < plan.attempts; attempt++) {
+          try {
+            const interaction = await callInteraction(plan.model, plan.timeoutMs);
+            const candidateText = interaction?.output_text?.trim() || "";
+            if (candidateText) {
+              replyText = candidateText;
+              succeeded = true;
+              break;
+            }
+          } catch (err: any) {
+            lastError = err;
+            if (!isTransientError(err)) {
+              throw err;
+            }
+            if (attempt < plan.attempts - 1) {
+              const backoffMs = 600 * Math.pow(2, attempt) + Math.floor(Math.random() * 250);
+              await new Promise((r) => setTimeout(r, backoffMs));
+            }
+          }
+        }
+        if (succeeded) break;
       }
 
-      const reply = response?.text?.trim();
-      if (!reply) {
+      if (!replyText) {
+        if (lastError) throw lastError;
         return res.status(502).json({
           error: "AZI received an empty response from the Gemini API. Please try again.",
         });
       }
 
       return res.json({
-        reply,
+        reply: replyText,
         retrievedProjects: retrieval.resolvedProjectIds,
         retrievedPersonalSections: retrieval.matchedPersonalSections,
       });
     } catch (error: any) {
       console.error("Error in /api/chat (AZI):", error);
-      const status = typeof error?.status === "number" ? error.status : 500;
+      const status =
+        typeof error?.status === "number"
+          ? error.status
+          : typeof error?.statusCode === "number"
+          ? error.statusCode
+          : 500;
       const errMsg = error?.message || "Failed to generate AZI response.";
 
       if (status === 403 || status === 400) {
@@ -249,7 +335,10 @@ async function startServer() {
           details: errMsg,
         });
       }
-      if (status === 503 || /UNAVAILABLE|503/i.test(String(errMsg))) {
+      if (
+        status === 503 ||
+        /UNAVAILABLE|service_unavailable|high demand|503|aborted/i.test(String(errMsg))
+      ) {
         return res.status(503).json({
           error:
             "Gemini API is temporarily experiencing high demand (503). Please try again in a few seconds.",
